@@ -4,11 +4,31 @@ Personal RimWorld **1.7** mod (`vagrant.vagranttweaks`, author "Vagrant"). It ch
 (Harmony + reflection + editing loaded Defs) instead of editing their files. Every tweak is a Mod Settings entry,
 and every target mod is optional: if it isn't loaded, its tweaks are skipped silently.
 
+## Repository layout
+
+```
+Vagrant-Tweaks/              ← this repo (git, branch main, no remote yet)
+├─ CLAUDE.md                 ← this guide (not part of the mod)
+├─ .gitignore / .gitattributes
+└─ VagrantTweaks/            ← the mod itself; this folder is what RimWorld loads
+   ├─ About/About.xml
+   ├─ LoadFolders.xml
+   ├─ 1.7/Assemblies/VagrantTweaks.dll   ← built output, committed on purpose
+   ├─ Source/                ← C# project (Source/obj is ignored)
+   └─ Textures/VagrantTweaks/
+```
+
+The game runs the **installed copy** at
+`C:\Program Files (x86)\Steam\steamapps\common\RimWorld\Mods\VagrantTweaks`, which is a plain copy of
+`VagrantTweaks/` (not a link). Changes made in the repo do nothing in-game until they're deployed (see below).
+
 ## Ground rules
 
-- **This folder is the master copy.** It's the installed mod: there's no git and no other source of truth. The user
-  edits files here by hand (for example, they retouched `Textures/VagrantTweaks/Gravtech/*.png` after they were
-  generated). Read the current file before changing it, and never regenerate or overwrite assets without asking.
+- **The repo is the master copy.** Make every change here, then deploy it to the installed folder.
+- **The user sometimes edits the installed copy by hand.** For example, they retouched the
+  `Textures/VagrantTweaks/Gravtech/*.png` textures there after generation. **Before deploying, compare the two
+  copies.** If the installed copy has changes that aren't in the repo, tell the user and ask before overwriting. If
+  they want to keep the changes, copy them into the repo first. Never regenerate or overwrite assets without asking.
 - **Never edit the target mods' files** (Steam workshop folders). Patch them at runtime from here. Some target mods
   have an `_edited_backup/` folder holding the user's old hand edits; leave those alone.
 - **Ask before making changes the user didn't ask for** (behaviour changes, extra rules, side effects of a request).
@@ -17,28 +37,55 @@ and every target mod is optional: if it isn't loaded, its tweaks are skipped sil
   user's wording for labels; fix only obvious typos, and say that you did.
 - **Never rename a settings key or a saved-data key.** Keys are stored in the user's config and saves, so renaming one
   silently resets the value. Labels can change freely.
+- **Git:** commit only when the user asks, and never push unless asked (there's no remote yet). Commit the rebuilt
+  `VagrantTweaks/1.7/Assemblies/VagrantTweaks.dll` together with the source changes that produced it, so a clone is
+  always a working mod.
 
-## Build and install
+## Build, deploy, test
+
+Build (from the repo root):
 
 ```bash
-dotnet build "Source/VagrantTweaks.csproj" -c Release -v q -nologo
+dotnet build "VagrantTweaks/Source/VagrantTweaks.csproj" -c Release -v q -nologo
 ```
 
-- The output goes **straight into `1.7/Assemblies/VagrantTweaks.dll`**, so building here installs the mod.
-- **RimWorld must be closed.** While the game runs, the DLL is locked, and copying or building fails with
-  "Device or resource busy" / "file in use". Ask the user to close the game, then retry.
-- The project compiles against the game's own .NET 10 runtime DLLs (`System.Private.CoreLib`, `System.Runtime`,
-  `System.Collections`, `System.Linq`, …), Unity stubs and Harmony's 1.7 build. Anything outside those references
-  won't compile. For example, `System.Text.RegularExpressions` isn't referenced, so parse strings by hand or add the
-  reference from the RimWorld folder.
-- Changes take effect on the next game start. Settings changes apply live when the settings window closes.
-- Nothing can be tested from here. After building, tell the user exactly what to check in-game, and say plainly
-  that it hasn't been verified in-game.
-- **Line endings:** most `.cs` files are CRLF; `AirlockPatches.cs`, `PointDefensePatches.cs`, `ScannerPatches.cs`,
-  `VacRoofPatches.cs` and `About/About.xml` are LF. Keep each file's existing style; scripted edits that change line
-  endings make the whole file look rewritten.
+The DLL goes to `VagrantTweaks/1.7/Assemblies/VagrantTweaks.dll`, inside the repo, not the game.
 
-## Layout
+Deploy to the game. First check for hand edits in the installed copy:
+
+```bash
+M="/c/Program Files (x86)/Steam/steamapps/common/RimWorld/Mods/VagrantTweaks"
+diff -rq --exclude=obj VagrantTweaks "$M"
+```
+
+Any difference other than the files you just changed, or a leftover `CLAUDE.md` (see below), means the installed
+copy was edited; ask the user before continuing. Then copy the mod over, skipping build intermediates and any `CLAUDE.md`, and check the result:
+
+```bash
+tar --exclude=obj --exclude=CLAUDE.md -cf - -C VagrantTweaks . | tar -xf - -C "$M"
+rm -f "$M/CLAUDE.md"
+diff -rq --exclude=obj VagrantTweaks "$M"
+```
+
+- **Keep `CLAUDE.md` out of the installed mod folder.** The guide belongs only at the repo root, so never put a
+  `CLAUDE.md` inside `VagrantTweaks/` or copy one into the installed folder. If the installed folder has one (an
+  old guide from before the repo existed), delete it when deploying, as above, and say that you did.
+- **RimWorld must be closed** to deploy. While the game runs, the DLL is locked, and copying fails with
+  "Device or resource busy". Ask the user to close the game, then retry.
+- Deploying only adds and overwrites files. If a file was deleted or renamed in the repo, delete the old one from the
+  installed folder too.
+- The project compiles against the game's own .NET 10 runtime DLLs (`System.Private.CoreLib`, `System.Runtime`,
+  `System.Collections`, `System.Linq`, …), Unity stubs and Harmony's 1.7 build, all referenced from the RimWorld
+  install. Anything outside those references won't compile. For example, `System.Text.RegularExpressions` isn't
+  referenced, so parse strings by hand or add the reference from the RimWorld folder.
+- Changes take effect on the next game start. Settings changes apply live when the settings window closes.
+- Nothing can be tested from here. After deploying, tell the user exactly what to check in-game, and say plainly that
+  it hasn't been verified in-game.
+- **Line endings:** `.gitattributes` has `* text=auto`, so git stores text files with LF. Working copies on Windows
+  may be CRLF. Keep each file's existing style when editing; scripted edits that flip line endings make the whole
+  file look rewritten in diffs.
+
+## Mod files (paths inside `VagrantTweaks/`)
 
 | File | Purpose |
 |---|---|
@@ -49,7 +96,7 @@ dotnet build "Source/VagrantTweaks.csproj" -c Release -v q -nologo
 | `Source/VagrantTweaksMod.cs` | Settings UI (scroll view, sections, widgets). |
 | `Source/*Patches.cs` | One static class per feature area (see the feature map below). |
 | `Source/Tools/` | Asset generators: `GenResetIcon.py`, `GenSlimFrameTextures.py`, `GenVacRoofTextures.ps1`. |
-| `Textures/VagrantTweaks/` | The mod's own textures: `UI/ResetField.png`, `VacRoof/`, `Gravtech/`. |
+| `Textures/VagrantTweaks/` | The mod's own textures: `UI/ResetField.png`, `VacRoof/`, `Gravtech/`. The `Gravtech/` ones were hand-edited after generation, so the generator's output no longer matches them. |
 
 ## Adding a tweak (checklist)
 
@@ -71,7 +118,7 @@ dotnet build "Source/VagrantTweaks.csproj" -c Release -v q -nologo
 5. Add the UI row in `VagrantTweaksMod.cs`, in the target mod's section, inside the right `H2` subsection. Guard it
    with the patch's `Available` flag.
 6. Update the description in `About/About.xml`.
-7. Build, then tell the user what to check in-game.
+7. Build, deploy, then tell the user what to check in-game.
 
 ## Conventions and patterns
 
@@ -147,8 +194,8 @@ Workshop folder: `C:\Program Files (x86)\Steam\steamapps\workshop\content\294100
 ## Researching target mods
 
 - Decompile with ILSpy's CLI: install it with `dotnet tool install -g ilspycmd`, then run
-  `ilspycmd -p -o <temp folder> <mod>\1.7\Assemblies\<Mod>.dll`. Decompile the game too (`Assembly-CSharp.dll` in the RimWorld folder) to see
-  base classes. Put decompiled output in a temp folder, **not** in this mod.
+  `ilspycmd -p -o <temp folder> <mod>\1.7\Assemblies\<Mod>.dll`. Decompile the game too (`Assembly-CSharp.dll` in
+  the RimWorld folder) to see base classes. Put decompiled output in a temp folder, **never** in this repo.
 - Look in both the mod's `1.7/Defs` and its `Patches` folders; XML patches often change the vanilla defs. VGE, for
   instance, patches the vanilla `VacBarrier` texture, draw size, colour and `thingClass`.
 - Texture zips that use zstd compression open with Windows' `tar.exe`, not `unzip`. Odyssey's `.dds.split`
