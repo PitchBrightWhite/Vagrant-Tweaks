@@ -10,6 +10,9 @@
     <TargetFramework>net8.0</TargetFramework>
     <AssemblyName>VagrantTweaks</AssemblyName>
     <RootNamespace>VagrantTweaks</RootNamespace>
+    <!-- Keep in sync with <modVersion> in About/About.xml (see CLAUDE.md, "Versioning"). -->
+    <Version>1.0</Version>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
     <LangVersion>latest</LangVersion>
     <Nullable>disable</Nullable>
     <ImplicitUsings>disable</ImplicitUsings>

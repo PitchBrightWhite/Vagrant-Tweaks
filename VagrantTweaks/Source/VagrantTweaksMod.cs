@@ -59,6 +59,8 @@ namespace VagrantTweaks
             DrawGravshipChapter2(l);
             l.Gap(24f);
             DrawStorage(l);
+            l.Gap(24f);
+            DrawVoidUniverse(l);
 
             viewHeight = l.CurHeight + 40f;
             l.End();
@@ -69,7 +71,7 @@ namespace VagrantTweaks
 
         private static void DrawLimbus(Listing_Standard l)
         {
-            H1(l, "Limbus Relic tweaks");
+            H1(l, "Limbus Relic Weapons - Tweaks");
             if (!LimbusPatches.Present)
             {
                 Note(l, "Limbus Relic Weapons is not active. These tweaks are skipped.");
@@ -165,7 +167,7 @@ namespace VagrantTweaks
 
         private static void DrawGravshipChapter1(Listing_Standard l)
         {
-            H1(l, "VE Gravship Chapter 1 Tweaks");
+            H1(l, "Vanilla Gravship Expanded - Chapter 1 - Tweaks");
             if (!ModActive("vanillaexpanded.gravship"))
             {
                 Note(l, "Vanilla Gravship Expanded - Chapter 1 is not active. These tweaks are skipped.");
@@ -233,7 +235,7 @@ namespace VagrantTweaks
 
         private static void DrawGravshipChapter2(Listing_Standard l)
         {
-            H1(l, "VE Gravship Chapter 2 Tweaks");
+            H1(l, "Vanilla Gravship Expanded - Chapter 2 - Tweaks");
             if (!ModActive("vanillaexpanded.gravship2"))
             {
                 Note(l, "Vanilla Gravship Expanded - Chapter 2 is not active. These tweaks are skipped.");
@@ -259,7 +261,7 @@ namespace VagrantTweaks
 
         private static void DrawStorage(Listing_Standard l)
         {
-            H1(l, "[sbz] Gravship Storage Tweaks");
+            H1(l, "[sbz] Gravship Storage - Tweaks");
             if (!StoragePatches.Available)
             {
                 Note(l, "[sbz] Gravship Storage is not active. These tweaks are skipped.");
@@ -268,6 +270,37 @@ namespace VagrantTweaks
             l.Indent(Indent);
             Toggle(l, Tweaks.TierOneShelfBuff);
             l.Outdent(Indent);
+        }
+
+        // ───────────────────────── Dlc collaboration - Void universe ─────────────────────────
+
+        private static void DrawVoidUniverse(Listing_Standard l)
+        {
+            H1(l, "Dlc collaboration Void universe - Tweaks");
+            if (!VoidUniversePatches.Present)
+            {
+                Note(l, "Dlc collaboration - Void universe is not active. These tweaks are skipped.");
+                return;
+            }
+
+            if (VoidUniversePatches.ThrusterAvailable)
+            {
+                H2(l, "Void thruster");
+                l.Indent(Indent);
+                IntField(l, Tweaks.VoidThrusterMaxPerShip);
+                l.Outdent(Indent);
+            }
+
+            if (VoidUniversePatches.ExtenderAvailable || VoidUniversePatches.ExtenderNeedsVge)
+            {
+                H2(l, "Void grav field extender");
+                l.Indent(Indent);
+                if (VoidUniversePatches.ExtenderAvailable)
+                    Toggle(l, Tweaks.GravExtendersInVoidRadius);
+                else
+                    Note(l, "Allowing grav field extenders in the extended radius needs Vanilla Gravship Expanded - Chapter 1 (not active).");
+                l.Outdent(Indent);
+            }
         }
 
         // ───────────────────────── Widgets ─────────────────────────

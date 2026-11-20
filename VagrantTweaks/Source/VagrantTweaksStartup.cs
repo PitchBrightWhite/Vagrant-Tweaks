@@ -27,6 +27,7 @@ namespace VagrantTweaks
             Safe("Vanilla Gravship Expanded (gravtech)", () => GravtechPatches.Init(harmony));
             Safe("Vanilla Gravship Expanded (point defense)", () => PointDefensePatches.Init(harmony));
             Safe("[sbz] Gravship Storage", () => StoragePatches.Init(harmony));
+            Safe("Void universe", () => VoidUniversePatches.Init(harmony));
 
             initialized = true;
             ApplyAll();
@@ -44,6 +45,7 @@ namespace VagrantTweaks
             if (PointDefensePatches.Available)
                 Safe("Vanilla Gravship Expanded (point defense)", PointDefensePatches.ApplySettings);
             if (StoragePatches.Available) Safe("[sbz] Gravship Storage", StoragePatches.ApplySettings);
+            if (VoidUniversePatches.ThrusterAvailable) Safe("Void universe", VoidUniversePatches.ApplySettings);
         }
 
         internal static void Safe(string what, Action action)

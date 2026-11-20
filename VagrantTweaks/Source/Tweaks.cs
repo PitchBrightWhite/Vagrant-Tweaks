@@ -265,6 +265,27 @@ namespace VagrantTweaks
             "Descriptions and item layout are updated to match. Shelves that are already built pick up the new " +
             "capacity when the save is reloaded; if you turn this off, stacks over the old limit are hauled away.");
 
+        // ───────────────────────── Dlc collaboration - Void universe ─────────────────────────
+
+        public const string VoidThrusterDef = "UV_VoidThruster";
+        public const string GravFieldAmplifierDef = "VGE_GravFieldAmplifier";
+        public const string FloorGravFieldAmplifierDef = "FMGA_GravFieldAmplifier";
+
+        public static readonly FloatTweak VoidThrusterMaxPerShip = new FloatTweak(
+            "voidUniverse.voidThruster.maxPerShip", "Max per gravship", 2f, 1f, 100f,
+            "How many void thrusters a single gravship can have connected to its engine. The description is updated " +
+            "to match. Original mod: 1.\n\nIf you lower it, extra thrusters that are already connected may stay " +
+            "connected until they are rebuilt or the save is reloaded.");
+
+        public static readonly BoolTweak GravExtendersInVoidRadius = new BoolTweak(
+            "voidUniverse.voidExtender.gravExtendersInVoidRadius", "Allow grav field extenders in the extended radius", true,
+            "Grav field extenders and amplifiers can be placed anywhere inside the purple radius that void grav field " +
+            "extenders add around a grav engine (+1 tile per void extender), not only inside the engine's normal " +
+            "radius. The placement lines turn green to match.\n\nApplies to every building that extends the " +
+            "substructure area and must be placed near a grav engine: the grav field extender, the grav field " +
+            "amplifier, and the floor-mounted extender and amplifier.\n\nNeeds Vanilla Gravship Expanded - Chapter 1, " +
+            "which lets these buildings connect to the engine from that far.");
+
         public static IEnumerable<AttackTweak> AllLimbusAttacks()
         {
             foreach (var list in new[] { LaevateinnAttacks, DihuiAttacks, ArayashikiAttacks })

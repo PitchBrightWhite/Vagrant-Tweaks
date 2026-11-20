@@ -41,6 +41,15 @@ The game runs the **installed copy** at
   `VagrantTweaks/1.7/Assemblies/VagrantTweaks.dll` together with the source changes that produced it, so a clone is
   always a working mod.
 
+## Versioning
+
+- The mod's version lives in two places, which must match: `<modVersion>` in `VagrantTweaks/About/About.xml` (shown
+  in RimWorld's mod list) and `<Version>` in `VagrantTweaks/Source/VagrantTweaks.csproj` (stamped on the DLL).
+- **1.0** is the first published release (the user's choice). It covers everything up to and including the Void
+  universe tweaks and the section renames.
+- Change the version only when the user asks (they decide what a release is). Bump both places, rebuild, and when the
+  user asks for the release commit, tag it `v<version>` (for example `v1.0`) on that commit.
+
 ## Build, deploy, test
 
 Build (from the repo root):
@@ -144,26 +153,28 @@ diff -rq --exclude=obj VagrantTweaks "$M"
   and prefix its Scribe keys with `vagrantTweaks_`. Example: `CompAirlockBarrier` stores the airlock barrier colour.
   Saves stay loadable if the mod is removed.
 - **Errors:** inside per-frame or per-tick patches, wrap the body in try/catch and use `Log.ErrorOnce(msg, id)`.
-  The ids `0x56A61A01`–`0x56A61A06` are taken (Limbus seal ×2, vac roof, scanner, airlock, and the airlock colour
-  button's `groupKey`). Use `0x56A61A07` next.
+  The ids `0x56A61A01`–`0x56A61A08` are taken (Limbus seal ×2, vac roof, scanner, airlock, the airlock colour
+  button's `groupKey`, and the Void universe extender placement check and ghost lines). Use `0x56A61A09` next.
 - **Range caps:** `GenDraw.DrawRadiusRing` can't draw past `GenRadial.MaxRadialPatternRadius` (about 79), so cap
   range fields at 79 and clamp when applying.
 
 ## Settings UI conventions (`VagrantTweaksMod.cs`)
 
 - **Section order and names:**
-  1. "Limbus Relic tweaks"
-  2. "VE Gravship Chapter 1 Tweaks"
-  3. "VE Gravship Chapter 2 Tweaks"
-  4. "[sbz] Gravship Storage Tweaks"
+  1. "Limbus Relic Weapons - Tweaks"
+  2. "Vanilla Gravship Expanded - Chapter 1 - Tweaks"
+  3. "Vanilla Gravship Expanded - Chapter 2 - Tweaks"
+  4. "[sbz] Gravship Storage - Tweaks"
+  5. "Dlc collaboration Void universe - Tweaks"
 
-  Each `H1` section belongs to one target mod. A tweak goes in the section of the mod that **owns the thing it
+  Names follow the pattern "mod name - Tweaks" (the user's choice). Each `H1` section belongs to one target mod. A tweak goes in the section of the mod that **owns the thing it
   changes**. For example, the warcomputer is a Chapter 2 building, so its point-defence setting lives in Chapter 2
   even though the turret is from Chapter 1.
 - **Missing mod:** show a `Note(...)` ("… is not active. These tweaks are skipped.") and skip the section. Detect the
   mod with `ModActive(packageId)`, which also matches the `_steam` suffix, or with the patch class's `Present` flag.
 - **Subsections:** `H2` subsections are named after the in-game thing ("Subpersona cores", "Scanner cluster",
-  "Point defense turret", "Floor buildings", "Gravhulk engine", "Warcomputer"). Draw one only when its patch is
+  "Point defense turret", "Floor buildings", "Gravhulk engine", "Warcomputer", "Void thruster",
+  "Void grav field extender"). Draw one only when its patch is
   `Available`.
 - **Widgets:**
   - `Field` and `IntField` for numbers, `Toggle` for booleans, `Foldout` for the Limbus weapon groups.
@@ -187,6 +198,7 @@ diff -rq --exclude=obj VagrantTweaks "$M"
 | VE Gravship Chapter 2 (`vanillaexpanded.gravship2`, 3799737423) | `AirlockPatches.cs` | Draws the vac barrier forcefield in open, active airlocks, using the vac barrier texture of matching width. Per-airlock colour (`CompAirlockBarrier`) with change, copy and paste buttons; copy/paste shares VGE's barrier clipboard. |
 | | `PointDefensePatches.cs` | Warcomputer point defense range. It replaces VGE2's flat 19.9 with a postfix at `Priority.Last`. |
 | [sbz] Gravship Storage (`sbz.GravshipStorage`, 3537905298) + Adaptive Storage Framework (`adaptive.storage.framework`, 3033901359) | `StoragePatches.cs` | Tier 1 shelves hold 6 per tile: `maxItemsInCell`, the description (and its `descriptionDetailedCached` cache), and a compressed ASF "Stack" layout so items don't overflow. ASF caches capacity per building, so built shelves pick it up on reload. |
+| Dlc collaboration - Void universe (`HaiLuan.VoidUniverse`, 3587277884) | `VoidUniversePatches.cs` | Void thruster max per gravship (`maxSimultaneous` on its thruster comp props, plus its description); the default is 2 by the user's request (original 1). "Allow grav field extenders in the extended radius": Void universe grows each engine's radius by 1 per linked void extender (`VoidUniverse.Patch_InsideFootprint.GetRadius`, called via a delegate). General rule, not per building: extenders are placed by two shared checks, VGE's `PlaceWorker_InRangeOfGravSource` (grav field extender, FANTA floor-mounted extender) and the game's `PlaceWorker_InRangeOfGravEngine` as transpiled by VGE (VGE grav field amplifier, FANTA floor-mounted amplifier). Both only check the engine's base footprint radius. On each, a postfix on `AllowsPlacing` and a prefix replacing `DrawGhost` use Void's radius for engines, for any building with a substructure footprint and gravship facility comp, capped at the building's link distance. Linking already works because VGE sets those link distances to 500. Without VGE the toggle is unavailable (vanilla's 18.9 link distance would also need patching). |
 
 Other relevant workshop ids: Harmony 2009463077, VFE Farming 1957158779 (reference only).
 Workshop folder: `C:\Program Files (x86)\Steam\steamapps\workshop\content\294100\<id>`.
