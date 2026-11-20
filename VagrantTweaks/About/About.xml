@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+	<name>Vagrant Tweaks</name>
+	<author>Vagrant</author>
+	<packageId>vagrant.vagranttweaks</packageId>
+	<supportedVersions>
+		<li>1.7</li>
+	</supportedVersions>
+	<description>Configurable tweaks for Limbus Relic Weapons, Vanilla Gravship Expanded and [sbz] Gravship Storage.
+
+Limbus Relic Weapons:
+ - Fixes Laevateinn occasionally deleting itself when its seal reverts while it is stored (stockpile, shelf, caravan, transporter...).
+ - Configurable Laevateinn charge build-up, unseal warmup and per-attack stats.
+ - Configurable Dihui Star's Blade unsheathe warmup and per-attack stats.
+ - Configurable Tiansha Star's Blade (Arayashiki) unsheathe warmup and per-attack stats.
+
+Vanilla Gravship Expanded - Chapter 1:
+ - Continuous vac roof (toggle): vac barrier roof borders outline the roofed area instead of every tile.
+ - Configurable number of turrets and control radius for the gunner / operator subpersona cores.
+ - Configurable point defense turret interception range.
+ - Configurable gravhulk engine placement radius and substructure capacity.
+ - Slim agrocell and gravship capacitor frames (toggle): no light grey surround, standard black outline, so the floor stays visible.
+ - Agrocells mimic VFE artificial ecosystem (toggle): trees, devilstrand and every other soil plant, at 350% fertility.
+ - Scanner cluster can work indoors (toggle).
+ - Fix: the scanner cluster keeps its scan target and progress when a save is loaded.
+
+Vanilla Gravship Expanded - Chapter 2:
+ - Draw airlock vac barrier (toggle): open, powered airlocks show the vac barrier forcefield, recolorable like standard vac barriers.
+ - Configurable point defense interception range while a warcomputer is active.
+
+[sbz] Gravship Storage:
+ - Gravship Tier 1 shelves unit size buff (toggle): gravship shelves and glass shelves hold 6 stacks per tile.
+
+Every tweak lives in Mod Settings. Each mod is optional: tweaks for a mod that is not loaded are simply skipped.</description>
+	<modDependencies>
+		<li>
+			<packageId>brrainz.harmony</packageId>
+			<displayName>Harmony</displayName>
+			<steamWorkshopUrl>steam://url/CommunityFilePage/2009463077</steamWorkshopUrl>
+			<downloadUrl>https://github.com/pardeike/HarmonyRimWorld/releases/latest</downloadUrl>
+		</li>
+	</modDependencies>
+	<loadAfter>
+		<li>brrainz.harmony</li>
+		<li>thekiborg.LimbusWeapons</li>
+		<li>vanillaexpanded.gravship</li>
+		<li>vanillaexpanded.gravship2</li>
+		<li>adaptive.storage.framework</li>
+		<li>sbz.GravshipStorage</li>
+	</loadAfter>
+</ModMetaData>

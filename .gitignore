@@ -1,0 +1,10 @@
+# Build intermediates (the mod DLL in VagrantTweaks/1.7/Assemblies is kept on purpose)
+obj/
+bin/
+
+# IDE files
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
