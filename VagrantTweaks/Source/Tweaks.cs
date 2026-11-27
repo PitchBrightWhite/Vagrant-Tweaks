@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Reflection;
 
 namespace VagrantTweaks
 {
@@ -285,6 +286,35 @@ namespace VagrantTweaks
             "substructure area and must be placed near a grav engine: the grav field extender, the grav field " +
             "amplifier, and the floor-mounted extender and amplifier.\n\nNeeds Vanilla Gravship Expanded - Chapter 1, " +
             "which lets these buildings connect to the engine from that far.");
+
+        // ───────────────────────── Playable Apocriton ─────────────────────────
+
+        public const string ApocritonDef = "PA_Apocriton";
+
+        // ───────────────────────── Vagrant Tweaks - Additions ─────────────────────────
+
+        public const string BioticorDef = "VT_Mech_Bioticor";
+
+        // Read at load by Patches/Bioticor.xml (PatchOperationTweakEnabled), so a change needs a restart.
+        public static readonly BoolTweak BioticorEnabled = new BoolTweak(
+            "additions.bioticor.enabled", "Bioticor mechanoid", true,
+            "Adds the bioticor, a large worker mech gestated in the large mech gestator (High mechtech research, 5 " +
+            "gestation cycles, 250 steel, 8 components and a high subcore). Bandwidth 4, speed 2.2, armor and health " +
+            "between a legionary's and a tunneler's. It is a copy of Alpha Mechs' geneticor with white vanilla-style " +
+            "plating.\n\n" +
+            "Work, by starting priority: doctoring (surgical inspection included), research jobs (research benches, " +
+            "scanners, xenogerms, studying, hacking; genetics work too when Vanilla Genetics Expanded is loaded), " +
+            "cleaning, hauling. Skill level 12, used for its Medicine and Intellectual stats too.\n\n" +
+            "Needs Biotech. Takes effect after restarting RimWorld. Turning it off removes the mech from the game: " +
+            "bioticors in a save are lost when it loads.");
+
+        public static BoolTweak FindBool(string key)
+        {
+            foreach (var field in typeof(Tweaks).GetFields(BindingFlags.Public | BindingFlags.Static))
+                if (field.FieldType == typeof(BoolTweak) && field.GetValue(null) is BoolTweak t && t.Key == key)
+                    return t;
+            return null;
+        }
 
         public static IEnumerable<AttackTweak> AllLimbusAttacks()
         {

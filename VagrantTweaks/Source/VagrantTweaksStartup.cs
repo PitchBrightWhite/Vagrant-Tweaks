@@ -28,6 +28,11 @@ namespace VagrantTweaks
             Safe("Vanilla Gravship Expanded (point defense)", () => PointDefensePatches.Init(harmony));
             Safe("[sbz] Gravship Storage", () => StoragePatches.Init(harmony));
             Safe("Void universe", () => VoidUniversePatches.Init(harmony));
+            Safe("VPE Skipdoor Pathing Redux", () => SkipdoorPathingPatches.Init(harmony));
+            Safe("Vanilla Expanded Framework (quest chains)", () => QuestChainPatches.Init(harmony));
+            Safe("Vanilla Expanded Framework (door teleporters)", () => DoorTeleporterPatches.Init(harmony));
+            Safe("Playable Apocriton (shield)", () => ApocritonShieldPatches.Init(harmony));
+            Safe("Additions (bioticor)", () => BioticorPatches.Init(harmony));
 
             initialized = true;
             ApplyAll();

@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Bioticor: a copy of Alpha Mechs' geneticor (AM_Mech_Geneticor), with these differences:
+   - Size: a large mech (user's spec): heavy weight class, built in the large mech gestator after High mechtech,
+     5 gestation cycles, bandwidth 4, speed 2.2, armor and health halfway between the legionary (medium) and the
+     tunneler (heavy). The geneticor's light-mech head attack is kept.
+   - Work:doctoring (surgical inspection included), research jobs (research benches, scanners, xenogerms, studying,
+     hacking), cleaning and hauling, plus genetics work when Vanilla Genetics Expanded is loaded (the geneticor only
+     does genetics). Skill level 12 (vanilla mechs: 10); BioticorPatches applies it to the Medicine and Intellectual
+     stats too, and makes the research-type jobs work for a pawn without skills.
+   - Look: the clean texture's shell is the white of vanilla colony mechs (Textures/VagrantTweaks/Bioticor).
+  Removed at load when the "Bioticor" toggle in Vagrant Tweaks - Additions is off (Patches/Bioticor.xml).
+-->
+<Defs>
+
+	<ThingDef ParentName="HeavyMechanoid" MayRequire="Ludeon.RimWorld.Biotech">
+		<defName>VT_Mech_Bioticor</defName>
+		<label>bioticor</label>
+		<!-- Legionary: armor 0.20 / 0.40, health scale 1, body size 1. Tunneler: 0.40 / 0.80, 1.5, 3.5. -->
+		<statBases>
+			<MarketValue>1600</MarketValue>
+			<MoveSpeed>2.2</MoveSpeed>
+			<ArmorRating_Blunt>0.30</ArmorRating_Blunt>
+			<ArmorRating_Sharp>0.60</ArmorRating_Sharp>
+			<BandwidthCost>4</BandwidthCost>
+		</statBases>
+		<tools>
+			<li>
+				<label>head</label>
+				<capacities>
+					<li>Blunt</li>
+				</capacities>
+				<power>6</power>
+				<cooldownTime>2.6</cooldownTime>
+				<linkedBodyPartsGroup>HeadAttackTool</linkedBodyPartsGroup>
+				<ensureLinkedBodyPartsGroupAlwaysUsable>true</ensureLinkedBodyPartsGroupAlwaysUsable>
+			</li>
+		</tools>
+		<description>A large laboratory mechanoid built to assist in medicine and research. Its delicate manipulators and sterile sensor suite let it tend the sick, perform surgery and run experiments at a research bench, and when it is not busy it keeps the lab clean and its supplies stocked.\n\nIn colonies that practice genetic engineering, the bioticor also handles genetics work: sequencing, splicing and tending the gene vats.</description>
+		<race>
+			<body>Mech_Light</body>
+			<baseBodySize>2.0</baseBodySize>
+			<baseHealthScale>1.25</baseHealthScale>
+			<mechFixedSkillLevel>12</mechFixedSkillLevel>
+			<mechEnabledWorkTypes>
+				<li MayRequire="vanillaexpanded.vgeneticse">GR_Genetics</li>
+				<li>Doctor</li>
+				<li>Research</li>
+				<li>Hauling</li>
+				<li>Cleaning</li>
+			</mechEnabledWorkTypes>
+			<!-- Starting priorities, set when a bioticor is made: doctor, then research jobs (research and genetics),
+			     then cleaning, then hauling. -->
+			<mechWorkTypePriorities>
+				<Doctor>1</Doctor>
+				<Research>2</Research>
+				<GR_Genetics MayRequire="vanillaexpanded.vgeneticse">2</GR_Genetics>
+				<Cleaning>3</Cleaning>
+				<Hauling>4</Hauling>
+			</mechWorkTypePriorities>
+			<lifeStageAges>
+				<li>
+					<def>MechanoidFullyFormed</def>
+					<minAge>0</minAge>
+					<soundWounded>Pawn_Mech_Militor_Wounded</soundWounded>
+					<soundDeath>Pawn_Mech_Militor_Death</soundDeath>
+					<soundCall>Pawn_Mech_Militor_Call</soundCall>
+				</li>
+				<li>
+					<def>MechanoidFullyFormed</def>
+					<minAge>100</minAge>
+					<soundWounded>Pawn_Mech_Militor_Wounded</soundWounded>
+					<soundDeath>Pawn_Mech_Militor_Death</soundDeath>
+					<soundCall>Pawn_Mech_Militor_Call</soundCall>
+				</li>
+			</lifeStageAges>
+		</race>
+	</ThingDef>
+
+	<PawnKindDef ParentName="HeavyMechanoidKind" MayRequire="Ludeon.RimWorld.Biotech">
+		<defName>VT_Mech_Bioticor</defName>
+		<label>bioticor</label>
+		<race>VT_Mech_Bioticor</race>
+		<isFighter>false</isFighter>
+		<allowInMechClusters>false</allowInMechClusters>
+		<lifeStages>
+			<li>
+				<bodyGraphicData>
+					<texPath>VagrantTweaks/Bioticor/Bioticor</texPath>
+					<maskPath>VagrantTweaks/Bioticor/AllegianceOverlays/Bioticor</maskPath>
+					<shaderType>CutoutWithOverlay</shaderType>
+					<graphicClass>Graphic_Multi</graphicClass>
+					<drawSize>2</drawSize>
+				</bodyGraphicData>
+			</li>
+			<li>
+				<bodyGraphicData>
+					<texPath>VagrantTweaks/Bioticor/BioticorAncient</texPath>
+					<maskPath>VagrantTweaks/Bioticor/AllegianceOverlays/Bioticor</maskPath>
+					<shaderType>CutoutWithOverlay</shaderType>
+					<graphicClass>Graphic_Multi</graphicClass>
+					<drawSize>2</drawSize>
+				</bodyGraphicData>
+			</li>
+		</lifeStages>
+	</PawnKindDef>
+
+	<!-- Large mech gestator, High mechtech, 5 gestation cycles; steel, components and a high subcore (user's spec,
+	     amounts in line with the tunneler's 150 steel + 75 plasteel + 4 components, plasteel paid in steel). -->
+	<RecipeDef ParentName="BaseMechanoidRecipe" MayRequire="Ludeon.RimWorld.Biotech">
+		<defName>VT_Gestate_Bioticor</defName>
+		<label>gestate bioticor</label>
+		<description>Gestate a bioticor mechanoid.</description>
+		<researchPrerequisite>HighMechtech</researchPrerequisite>
+		<gestationCycles>5</gestationCycles>
+		<displayPriority>300</displayPriority>
+		<recipeUsers>
+			<li>LargeMechGestator</li>
+		</recipeUsers>
+		<ingredients Inherit="False">
+			<li>
+				<filter>
+					<thingDefs>
+						<li>Steel</li>
+					</thingDefs>
+				</filter>
+				<count>250</count>
+			</li>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>ComponentIndustrial</li>
+					</thingDefs>
+				</filter>
+				<count>8</count>
+			</li>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>SubcoreHigh</li>
+					</thingDefs>
+				</filter>
+				<count>1</count>
+			</li>
+		</ingredients>
+		<products>
+			<VT_Mech_Bioticor>1</VT_Mech_Bioticor>
+		</products>
+		<descriptionHyperlinks>
+			<ThingDef>VT_Mech_Bioticor</ThingDef>
+		</descriptionHyperlinks>
+	</RecipeDef>
+
+</Defs>

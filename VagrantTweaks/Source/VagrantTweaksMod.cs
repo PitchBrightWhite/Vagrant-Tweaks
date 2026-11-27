@@ -61,6 +61,14 @@ namespace VagrantTweaks
             DrawStorage(l);
             l.Gap(24f);
             DrawVoidUniverse(l);
+            l.Gap(24f);
+            DrawSkipdoorPathing(l);
+            l.Gap(24f);
+            DrawVanillaExpandedFramework(l);
+            l.Gap(24f);
+            DrawPlayableApocriton(l);
+            l.Gap(24f);
+            DrawAdditions(l);
 
             viewHeight = l.CurHeight + 40f;
             l.End();
@@ -301,6 +309,101 @@ namespace VagrantTweaks
                     Note(l, "Allowing grav field extenders in the extended radius needs Vanilla Gravship Expanded - Chapter 1 (not active).");
                 l.Outdent(Indent);
             }
+        }
+
+        // ───────────────────────── VPE Skipdoor Pathing Redux ─────────────────────────
+
+        private static void DrawSkipdoorPathing(Listing_Standard l)
+        {
+            H1(l, "VPE Skipdoor Pathing Redux - Tweaks");
+            if (!SkipdoorPathingPatches.Present)
+            {
+                Note(l, "VPE Skipdoor Pathing Redux is not active. These tweaks are skipped.");
+                return;
+            }
+            l.Indent(Indent);
+            if (SkipdoorPathingPatches.Available)
+                Note(l, "Fix (always on): pathfinding for pawns that can't use skipdoors no longer reads freed memory " +
+                        "(AccessViolationException bursts in the log).");
+            else
+                Note(l, "The pathfinding crash fix could not be applied to this version of the mod (see the log).");
+            l.Outdent(Indent);
+        }
+
+        // ───────────────────────── Vanilla Expanded Framework ─────────────────────────
+
+        private static void DrawVanillaExpandedFramework(Listing_Standard l)
+        {
+            H1(l, "Vanilla Expanded Framework - Tweaks");
+            if (!QuestChainPatches.Present)
+            {
+                Note(l, "Vanilla Expanded Framework is not active. These tweaks are skipped.");
+                return;
+            }
+            H2(l, "Quest chains");
+            l.Indent(Indent);
+            if (QuestChainPatches.FixedChains.Count > 0)
+                Note(l, "Fix (always on): quest chains without an icon get the shared quest chain icon, so the Quests tab " +
+                        "stops logging \"null texture\" warnings. Fixed: " + string.Join(", ", QuestChainPatches.FixedChains) + ".");
+            else
+                Note(l, "Fix (always on): quest chains without an icon get the shared quest chain icon. None are missing one right now.");
+            l.Outdent(Indent);
+            if (DoorTeleporterPatches.Available)
+            {
+                H2(l, "Door teleporters");
+                l.Indent(Indent);
+                Note(l, "Fix (always on): while a skipdoor or other VEF portal exists, a selected pawn's buttons no longer " +
+                        "flicker. The portal's animation left the game drawing into its own texture instead of the screen.");
+                l.Outdent(Indent);
+            }
+        }
+
+        // ───────────────────────── Playable Apocriton ─────────────────────────
+
+        private static void DrawPlayableApocriton(Listing_Standard l)
+        {
+            H1(l, "Playable Apocriton - Tweaks");
+            if (!ApocritonShieldPatches.Present)
+            {
+                Note(l, "Playable Apocriton is not active. These tweaks are skipped.");
+                return;
+            }
+            H2(l, "Personal shield generator");
+            l.Indent(Indent);
+            if (ApocritonShieldPatches.Available)
+                Note(l, "Fix (always on): the implant's shield works like a shield belt, including while charging or " +
+                        "shut down, except that ranged weapons can be used with it. Its state is saved under its own keys, " +
+                        "because VEF's abilities comp shares its save keys and could leave it stuck \"resetting\" after a " +
+                        "load; a shield already stuck that way comes straight back up. Any extra built-in shield on the " +
+                        "apocriton is disabled.");
+            else
+                Note(l, "The shield fix could not be applied to this version of the mod (see the log).");
+            l.Outdent(Indent);
+        }
+
+        // ───────────────────────── Vagrant Tweaks - Additions ─────────────────────────
+
+        private static void DrawAdditions(Listing_Standard l)
+        {
+            H1(l, "Vagrant Tweaks - Additions");
+            H2(l, "Bioticor");
+            l.Indent(Indent);
+            if (!ModsConfig.BiotechActive)
+            {
+                Note(l, "Biotech is not active. The bioticor is skipped.");
+                l.Outdent(Indent);
+                return;
+            }
+            Toggle(l, Tweaks.BioticorEnabled);
+            Note(l, "A large worker mech from the large mech gestator (copy of Alpha Mechs' geneticor, white plating): doctoring, research jobs " +
+                    "(benches, scanners, xenogerms, studying, hacking, and genetics with Vanilla Genetics Expanded), " +
+                    "cleaning and hauling. Skill level 12. Takes effect " +
+                    "after restarting RimWorld; turning it off removes bioticors from saves.");
+            if (Tweaks.BioticorEnabled.Value != BioticorPatches.Present)
+                Note(l, "Restart RimWorld to apply this change.");
+            else if (BioticorPatches.Present && !BioticorPatches.Available)
+                Note(l, "The bioticor's skill and research fixes could not be applied to this game version (see the log).");
+            l.Outdent(Indent);
         }
 
         // ───────────────────────── Widgets ─────────────────────────

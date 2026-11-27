@@ -3,11 +3,11 @@
 	<name>Vagrant Tweaks</name>
 	<author>Vagrant</author>
 	<packageId>vagrant.vagranttweaks</packageId>
-	<modVersion>1.0</modVersion>
+	<modVersion>1.1.0</modVersion>
 	<supportedVersions>
 		<li>1.7</li>
 	</supportedVersions>
-	<description>Configurable tweaks for Limbus Relic Weapons, Vanilla Gravship Expanded, [sbz] Gravship Storage and Dlc collaboration - Void universe.
+	<description>Configurable tweaks for Limbus Relic Weapons, Vanilla Gravship Expanded, [sbz] Gravship Storage and Dlc collaboration - Void universe, plus fixes for VPE Skipdoor Pathing Redux, Vanilla Expanded Framework and Playable Apocriton, and a new mechanoid (the bioticor).
 
 Limbus Relic Weapons:
  - Fixes Laevateinn occasionally deleting itself when its seal reverts while it is stored (stockpile, shelf, caravan, transporter...).
@@ -36,6 +36,19 @@ Dlc collaboration - Void universe:
  - Configurable number of void thrusters per gravship (default 2, original 1).
  - Allow grav field extenders in the extended radius (toggle): grav field extenders and amplifiers (including floor-mounted ones) can be placed in the extra radius that void grav field extenders add to a grav engine (needs Vanilla Gravship Expanded - Chapter 1).
 
+VPE Skipdoor Pathing Redux:
+ - Fix: pathfinding for pawns that can't use skipdoors (animals, wanderers, excluded factions) no longer reads freed memory, which caused bursts of AccessViolationException errors.
+
+Vanilla Expanded Framework:
+ - Fix: quest chains without an icon (The Ancient Lab, The Drone Factory) get the shared quest chain icon, so the Quests tab stops logging "null texture" warnings every frame.
+ - Fix: while a skipdoor (Vanilla Psycasts Expanded) or another VEF door teleporter exists, a selected pawn's buttons no longer flicker. The portal's animation left the game drawing into its own texture instead of the screen.
+
+Playable Apocriton:
+ - Fix: the personal shield generator implant's shield works like a shield belt (it also stays up while the apocriton is charging or shut down), except that ranged weapons can be used with it. Its charge and reset timer are saved under their own keys: Vanilla Expanded Framework's abilities comp uses the same save keys, and after a load the shield could pick up VEF's parked timer and stay "resetting" for hundreds of days, never blocking anything. A shield already stuck that way comes straight back up. Any extra built-in shield on the apocriton is disabled.
+
+Additions (Biotech):
+ - Bioticor (toggle, needs a restart): a large worker mech gestated in the large mech gestator after High mechtech (5 gestation cycles; 250 steel, 8 components and a high subcore; bandwidth 4, speed 2.2, armor and health between a legionary's and a tunneler's), a copy of Alpha Mechs' geneticor with white vanilla-style plating. By starting priority it doctors (surgical inspection included), does research jobs (research benches, scanners, xenogerms, studying, hacking, and genetics work when Vanilla Genetics Expanded is loaded), cleans and hauls. Skill level 12, also used for its Medicine and Intellectual stats (tend quality, surgery success, research speed...).
+
 Every tweak lives in Mod Settings. Each mod is optional: tweaks for a mod that is not loaded are simply skipped.</description>
 	<modDependencies>
 		<li>
@@ -53,5 +66,8 @@ Every tweak lives in Mod Settings. Each mod is optional: tweaks for a mod that i
 		<li>adaptive.storage.framework</li>
 		<li>sbz.GravshipStorage</li>
 		<li>HaiLuan.VoidUniverse</li>
+		<li>OskarPotocki.VanillaFactionsExpanded.Core</li>
+		<li>yahvk.vpeskipdoorpathingredux</li>
+		<li>buttertoast.playableapocriton</li>
 	</loadAfter>
 </ModMetaData>

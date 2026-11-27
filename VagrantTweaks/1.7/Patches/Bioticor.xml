@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+	<!-- The "Bioticor" toggle (Vagrant Tweaks - Additions). Off: the mech, its pawn kind and its gestation recipe are
+	     removed before the game reads them. Settings are read at startup, so a change needs a restart. -->
+	<Operation Class="VagrantTweaks.PatchOperationTweakEnabled">
+		<tweak>additions.bioticor.enabled</tweak>
+		<nomatch Class="PatchOperationConditional">
+			<xpath>Defs/*[defName="VT_Mech_Bioticor" or defName="VT_Gestate_Bioticor"]</xpath>
+			<match Class="PatchOperationRemove">
+				<xpath>Defs/*[defName="VT_Mech_Bioticor" or defName="VT_Gestate_Bioticor"]</xpath>
+			</match>
+		</nomatch>
+	</Operation>
+</Patch>

@@ -153,6 +153,12 @@ namespace VagrantTweaks
     }
 
     /// <summary>Per-airlock vac barrier color, its gizmos, and the forcefield drawing.</summary>
+    /// <remarks>
+    /// [StaticConstructorOnStartup] only tells the game this class's static texture fields are safe: the gizmo icons
+    /// are loaded lazily on the main thread (Tex), and without it the game logs "probably needs a
+    /// StaticConstructorOnStartup attribute" at startup.
+    /// </remarks>
+    [StaticConstructorOnStartup]
     public class CompAirlockBarrier : ThingComp
     {
         public Color color;
