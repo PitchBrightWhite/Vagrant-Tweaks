@@ -3,11 +3,11 @@
 	<name>Vagrant Tweaks</name>
 	<author>Vagrant</author>
 	<packageId>vagrant.vagranttweaks</packageId>
-	<modVersion>1.1.0</modVersion>
+	<modVersion>1.1.1</modVersion>
 	<supportedVersions>
 		<li>1.7</li>
 	</supportedVersions>
-	<description>Configurable tweaks for Limbus Relic Weapons, Vanilla Gravship Expanded, [sbz] Gravship Storage and Dlc collaboration - Void universe, plus fixes for VPE Skipdoor Pathing Redux, Vanilla Expanded Framework and Playable Apocriton, and a new mechanoid (the bioticor).
+	<description>Configurable tweaks for Limbus Relic Weapons, Vanilla Gravship Expanded, [sbz] Gravship Storage and Dlc collaboration - Void universe, plus fixes for VPE Skipdoor Pathing Redux, Vanilla Expanded Framework and Playable Apocriton, and new content: a mechanoid (the bioticor) and a two-cell wall cooler and heater.
 
 Limbus Relic Weapons:
  - Fixes Laevateinn occasionally deleting itself when its seal reverts while it is stored (stockpile, shelf, caravan, transporter...).
@@ -24,6 +24,9 @@ Vanilla Gravship Expanded - Chapter 1:
  - Agrocells mimic VFE artificial ecosystem (toggle): trees, devilstrand and every other soil plant, at 350% fertility.
  - Scanner cluster can work indoors (toggle).
  - Fix: the scanner cluster keeps its scan target and progress when a save is loaded.
+ - Mirrored compact benches (toggle, restart needed): right-click a two-cell compact bench in the build menu to build a mirrored version with the work spot on the other half.
+ - Astronaut can haul and clean (toggle): the astronaut mechanoid fights fires first, then builds, then hauls, then cleans.
+ - Astronaut fires beam repeater lasers (toggle, needs Odyssey): a built-in, invisible ranged weapon shooting one beam repeater laser per shot (0.2 s aim, 2.3 s cooldown, the charge cycler pistol's range and accuracy).
 
 Vanilla Gravship Expanded - Chapter 2:
  - Draw airlock vac barrier (toggle): open, powered airlocks show the vac barrier forcefield, recolorable like standard vac barriers.
@@ -46,8 +49,9 @@ Vanilla Expanded Framework:
 Playable Apocriton:
  - Fix: the personal shield generator implant's shield works like a shield belt (it also stays up while the apocriton is charging or shut down), except that ranged weapons can be used with it. Its charge and reset timer are saved under their own keys: Vanilla Expanded Framework's abilities comp uses the same save keys, and after a load the shield could pick up VEF's parked timer and stay "resetting" for hundreds of days, never blocking anything. A shield already stuck that way comes straight back up. Any extra built-in shield on the apocriton is disabled.
 
-Additions (Biotech):
- - Bioticor (toggle, needs a restart): a large worker mech gestated in the large mech gestator after High mechtech (5 gestation cycles; 250 steel, 8 components and a high subcore; bandwidth 4, speed 2.2, armor and health between a legionary's and a tunneler's), a copy of Alpha Mechs' geneticor with white vanilla-style plating. By starting priority it doctors (surgical inspection included), does research jobs (research benches, scanners, xenogerms, studying, hacking, and genetics work when Vanilla Genetics Expanded is loaded), cleans and hauls. Skill level 12, also used for its Medicine and Intellectual stats (tend quality, surgery success, research speed...).
+Additions:
+ - Bioticor (needs Biotech; toggle, needs a restart): a large worker mech gestated in the large mech gestator after High mechtech (5 gestation cycles; 250 steel, 8 components and a high subcore; bandwidth 4, speed 2.2, armor and health between a legionary's and a tunneler's), a copy of Alpha Mechs' geneticor with white vanilla-style plating. By starting priority it doctors (surgical inspection included), does research jobs (research benches, scanners, xenogerms, studying, hacking, and genetics work when Vanilla Genetics Expanded is loaded), cleans and hauls. Skill level 12, also used for its Medicine and Intellectual stats (tend quality, surgery success, research speed...).
+ - Over-the-wall industrial cooler and wall-mounted industrial heater (toggle, needs a restart): two-cell temperature buildings that keep the wall. The cooler is built on top of two wall cells and cools one side; the heater is built on the two floor cells in front of a wall and heats them. Same cost, power, heating/cooling and research as Vanilla Temperature Expanded's industrial cooler and heater, without needing that mod.
 
 Every tweak lives in Mod Settings. Each mod is optional: tweaks for a mod that is not loaded are simply skipped.</description>
 	<modDependencies>

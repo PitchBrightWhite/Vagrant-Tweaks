@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Two-cell temperature buildings that leave the wall in place (Vagrant Tweaks - Additions). Standalone: they don't need
+  Vanilla Temperature Expanded or VEF.
+   - Over-the-wall industrial cooler: VTE's industrial cooler (VTE_IndustrialCooler: same cost, power, cooling, research
+     and work), built on top of two wall cells like VTE's wall-mounted cooler instead of replacing them.
+   - Wall-mounted industrial heater: VTE's industrial heater (VTE_IndustrialHeater: same cost, power, heating, glow,
+     research and work), standing on the two floor cells in front of a wall like VTE's wall-mounted heater (a vanilla
+     wall attachment). It heats the cells it stands on.
+  Code: Source/WallTempPatches.cs. Textures: Textures/VagrantTweaks/WallTemp (Source/Tools/GenWallTempTextures.py).
+  Removed at load when the toggle in Vagrant Tweaks - Additions is off (Patches/WallTemp.xml), which also adds VEF's
+  gravship heater flag to the heater when VEF is loaded.
+-->
+<Defs>
+
+	<ThingDef ParentName="BuildingBase">
+		<defName>VT_OverWallIndustrialCooler</defName>
+		<label>over-the-wall industrial cooler</label>
+		<description>A large, industrial-type air-cooling machine that is mounted over two cells of a wall without replacing it. Cool air comes out one side, while hot exhaust comes out the other. Can be used to cool down rooms during summer, or to create a walk-in freezer. It's capable of cooling the room to a much lower temperature than the standard cooler. Can only be constructed on a wall.</description>
+		<thingClass>VagrantTweaks.Building_OverWallIndustrialCooler</thingClass>
+		<graphicData>
+			<texPath>VagrantTweaks/WallTemp/OverWallIndustrialCooler/OverWallIndustrialCooler</texPath>
+			<graphicClass>Graphic_Multi</graphicClass>
+			<drawSize>(2, 1)</drawSize>
+			<damageData>
+				<cornerTL>Damage/Corner</cornerTL>
+				<cornerTR>Damage/Corner</cornerTR>
+				<cornerBL>Damage/Corner</cornerBL>
+				<cornerBR>Damage/Corner</cornerBR>
+			</damageData>
+		</graphicData>
+		<uiIconPath>VagrantTweaks/WallTemp/OverWallIndustrialCooler/OverWallIndustrialCooler_MenuIcon</uiIconPath>
+		<size>(2, 1)</size>
+		<altitudeLayer>BuildingOnTop</altitudeLayer>
+		<passability>PassThroughOnly</passability>
+		<terrainAffordanceNeeded IsNull="True"/>
+		<blockWind>true</blockWind>
+		<fillPercent>0.75</fillPercent>
+		<canOverlapZones>false</canOverlapZones>
+		<castEdgeShadows>false</castEdgeShadows>
+		<!-- After the walls when a gravship lands (walls and most buildings are 1, higher spawns first). -->
+		<gravshipSpawnPriority>0</gravshipSpawnPriority>
+		<statBases>
+			<WorkToBuild>2400</WorkToBuild>
+			<MaxHitPoints>200</MaxHitPoints>
+			<Flammability>0.7</Flammability>
+		</statBases>
+		<tickerType>Rare</tickerType>
+		<costList>
+			<Steel>180</Steel>
+			<ComponentIndustrial>4</ComponentIndustrial>
+		</costList>
+		<placeWorkers>
+			<li>VagrantTweaks.PlaceWorker_OverWallIndustrialCooler</li>
+		</placeWorkers>
+		<drawPlaceWorkersWhileSelected>true</drawPlaceWorkersWhileSelected>
+		<building>
+			<isInert>true</isInert>
+			<isEdifice>false</isEdifice>
+			<canPlaceOverWall>true</canPlaceOverWall>
+		</building>
+		<comps>
+			<li Class="CompProperties_Power">
+				<compClass>CompPowerTrader</compClass>
+				<basePowerConsumption>300</basePowerConsumption>
+			</li>
+			<li Class="CompProperties_Flickable"/>
+			<li Class="CompProperties_TempControl">
+				<energyPerSecond>-63</energyPerSecond>
+			</li>
+			<li Class="CompProperties_Breakdownable"/>
+			<li>
+				<compClass>VagrantTweaks.CompOverWallMount</compClass>
+			</li>
+		</comps>
+		<defaultPlacingRot>South</defaultPlacingRot>
+		<designationCategory>Temperature</designationCategory>
+		<researchPrerequisites>
+			<li>AirConditioning</li>
+		</researchPrerequisites>
+		<constructionSkillPrerequisite>6</constructionSkillPrerequisite>
+	</ThingDef>
+
+	<ThingDef ParentName="BuildingBase">
+		<defName>VT_WallMountedIndustrialHeater</defName>
+		<label>wall-mounted industrial heater</label>
+		<description>A large, industrial-type heater mounted along two cells of a wall. It converts electricity into heat. It can automatically turn itself on or off to reach a specific target temperature. It is capable of heating up the room to a much higher temperature than the standard heaters. Can only be constructed on a wall.</description>
+		<thingClass>VagrantTweaks.Building_WallMountedIndustrialHeater</thingClass>
+		<graphicData>
+			<texPath>VagrantTweaks/WallTemp/WallMountedIndustrialHeater/WallMountedIndustrialHeater</texPath>
+			<graphicClass>Graphic_Multi</graphicClass>
+			<drawSize>(2, 1)</drawSize>
+			<drawOffsetNorth>(0,0,0.9)</drawOffsetNorth>
+			<drawOffsetSouth>(0,0,-0.9)</drawOffsetSouth>
+			<drawOffsetWest>(-0.9,0,0)</drawOffsetWest>
+			<drawOffsetEast>(0.9,0,0)</drawOffsetEast>
+			<damageData>
+				<enabled>false</enabled>
+			</damageData>
+		</graphicData>
+		<uiIconPath>VagrantTweaks/WallTemp/WallMountedIndustrialHeater/WallMountedIndustrialHeater_MenuIcon</uiIconPath>
+		<size>(2, 1)</size>
+		<altitudeLayer>BuildingOnTop</altitudeLayer>
+		<passability>Standable</passability>
+		<terrainAffordanceNeeded IsNull="True"/>
+		<pathCost>0</pathCost>
+		<blockWind>true</blockWind>
+		<fillPercent>0</fillPercent>
+		<castEdgeShadows>false</castEdgeShadows>
+		<statBases>
+			<WorkToBuild>2400</WorkToBuild>
+			<MaxHitPoints>200</MaxHitPoints>
+			<Flammability>0.7</Flammability>
+		</statBases>
+		<tickerType>Rare</tickerType>
+		<building>
+			<isInert>true</isInert>
+			<isEdifice>false</isEdifice>
+			<isAttachment>true</isAttachment>
+			<destroySound>BuildingDestroyed_Metal_Small</destroySound>
+		</building>
+		<costList>
+			<Steel>90</Steel>
+			<ComponentIndustrial>2</ComponentIndustrial>
+		</costList>
+		<placeWorkers>
+			<li>VagrantTweaks.PlaceWorker_WallMountedIndustrialHeater</li>
+		</placeWorkers>
+		<drawPlaceWorkersWhileSelected>true</drawPlaceWorkersWhileSelected>
+		<comps>
+			<li Class="CompProperties_Power">
+				<compClass>CompPowerTrader</compClass>
+				<basePowerConsumption>250</basePowerConsumption>
+				<shortCircuitInRain>true</shortCircuitInRain>
+			</li>
+			<li Class="CompProperties_Flickable"/>
+			<li Class="CompProperties_TempControl">
+				<energyPerSecond>63</energyPerSecond>
+			</li>
+			<li Class="CompProperties_Glower">
+				<glowRadius>5.95</glowRadius>
+				<glowColor>(255,150,100,0)</glowColor>
+			</li>
+			<li Class="CompProperties_Breakdownable"/>
+		</comps>
+		<defaultPlacingRot>South</defaultPlacingRot>
+		<designationCategory>Temperature</designationCategory>
+		<researchPrerequisites>
+			<li>Electricity</li>
+		</researchPrerequisites>
+		<constructionSkillPrerequisite>6</constructionSkillPrerequisite>
+	</ThingDef>
+
+</Defs>

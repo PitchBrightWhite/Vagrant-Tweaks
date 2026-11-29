@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  The astronaut's beam emitter (Vanilla Gravship Expanded's VGE_Astronaut mech, toggle "Astronaut fires beam repeater
+  lasers" in the Chapter 1 section). A built-in weapon, like Odyssey's sentry drone scattergun: one of the beam
+  repeater's lasers (Odyssey's Bullet_BeamRepeater) per shot, 0.2 s aim, 2.3 s cooldown, and the range and accuracy of
+  Vanilla Factions Expanded - Deserters' charge cycler pistol in its charged-shot mode (VFED_Gun_ChargeCycler: range 20.9,
+  accuracy 0.8 / 0.7 / 0.55 / 0.4), hard-coded so that mod isn't needed. Invisible when
+  drawn (transparent texture); the beam repeater's icon is used for its button and info.
+  No weaponTags, trade or recipe, so nothing else ever gets one, and it is destroyed if dropped.
+  Source/AstronautPatches.cs equips astronauts with it when they spawn and when the toggle changes (and takes it away
+  when the toggle is off). Needs Odyssey for the laser and its sound. Vagrant CE Patch makes it a CE gun.
+-->
+<Defs>
+	<ThingDef ParentName="BaseGun" MayRequire="Ludeon.RimWorld.Odyssey">
+		<defName>VT_Gun_AstronautBeam</defName>
+		<label>astronaut beam emitter</label>
+		<description>The astronaut mechanoid's built-in gamma laser emitter. It fires single beam repeater laser bursts, which pierce shields.</description>
+		<techLevel>Spacer</techLevel>
+		<graphicData>
+			<texPath>VagrantTweaks/Astronaut/BeamEmitter</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+		</graphicData>
+		<uiIconPath>Things/Item/Equipment/WeaponRanged/BeamRepeater</uiIconPath>
+		<tradeability>None</tradeability>
+		<destroyOnDrop>true</destroyOnDrop>
+		<relicChance>0</relicChance>
+		<smeltable>false</smeltable>
+		<statBases>
+			<MarketValue>250</MarketValue>
+			<Mass>1</Mass>
+			<AccuracyTouch>0.8</AccuracyTouch>
+			<AccuracyShort>0.7</AccuracyShort>
+			<AccuracyMedium>0.55</AccuracyMedium>
+			<AccuracyLong>0.4</AccuracyLong>
+			<RangedWeapon_Cooldown>2.3</RangedWeapon_Cooldown>
+		</statBases>
+		<verbs>
+			<li>
+				<verbClass>Verb_Shoot</verbClass>
+				<hasStandardCommand>true</hasStandardCommand>
+				<defaultProjectile>Bullet_BeamRepeater</defaultProjectile>
+				<warmupTime>0.2</warmupTime>
+				<range>20.9</range>
+				<burstShotCount>1</burstShotCount>
+				<soundCast>Shot_BeamRepeater</soundCast>
+				<soundCastTail>GunTail_Medium</soundCastTail>
+				<muzzleFlashScale>9</muzzleFlashScale>
+			</li>
+		</verbs>
+	</ThingDef>
+</Defs>

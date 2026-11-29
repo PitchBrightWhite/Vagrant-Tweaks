@@ -26,6 +26,8 @@ namespace VagrantTweaks
             Safe("Vanilla Gravship Expanded 2 (airlocks)", () => AirlockPatches.Init(harmony));
             Safe("Vanilla Gravship Expanded (gravtech)", () => GravtechPatches.Init(harmony));
             Safe("Vanilla Gravship Expanded (point defense)", () => PointDefensePatches.Init(harmony));
+            Safe("Vanilla Gravship Expanded (mirrored compact benches)", () => CompactBenchMirrorPatches.Init(harmony));
+            Safe("Vanilla Gravship Expanded (astronaut)", () => AstronautPatches.Init(harmony));
             Safe("[sbz] Gravship Storage", () => StoragePatches.Init(harmony));
             Safe("Void universe", () => VoidUniversePatches.Init(harmony));
             Safe("VPE Skipdoor Pathing Redux", () => SkipdoorPathingPatches.Init(harmony));
@@ -33,6 +35,7 @@ namespace VagrantTweaks
             Safe("Vanilla Expanded Framework (door teleporters)", () => DoorTeleporterPatches.Init(harmony));
             Safe("Playable Apocriton (shield)", () => ApocritonShieldPatches.Init(harmony));
             Safe("Additions (bioticor)", () => BioticorPatches.Init(harmony));
+            Safe("Additions (wall cooler and heater)", () => WallTempPatches.Init(harmony));
 
             initialized = true;
             ApplyAll();
@@ -49,6 +52,7 @@ namespace VagrantTweaks
                 Safe("Vanilla Gravship Expanded (gravtech)", GravtechPatches.ApplySettings);
             if (PointDefensePatches.Available)
                 Safe("Vanilla Gravship Expanded (point defense)", PointDefensePatches.ApplySettings);
+            if (AstronautPatches.WorkAvailable || AstronautPatches.BeamAvailable) Safe("Vanilla Gravship Expanded (astronaut)", AstronautPatches.ApplySettings);
             if (StoragePatches.Available) Safe("[sbz] Gravship Storage", StoragePatches.ApplySettings);
             if (VoidUniversePatches.ThrusterAvailable) Safe("Void universe", VoidUniversePatches.ApplySettings);
         }

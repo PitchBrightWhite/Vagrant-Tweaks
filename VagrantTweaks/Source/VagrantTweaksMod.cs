@@ -231,6 +231,27 @@ namespace VagrantTweaks
                 l.Outdent(Indent);
             }
 
+            if (DefDatabase<ThingDef>.GetNamedSilentFail(Tweaks.CompactBenchDefs[0]) != null)
+            {
+                H2(l, "Compact benches");
+                l.Indent(Indent);
+                Toggle(l, Tweaks.CompactBenchMirrors);
+                if (Tweaks.CompactBenchMirrors.Value != CompactBenchMirrorPatches.Present)
+                    Note(l, "Restart RimWorld to apply this change.");
+                else if (CompactBenchMirrorPatches.Present && !CompactBenchMirrorPatches.Available)
+                    Note(l, "The mirrored benches' build menu entries could not be added to this game version (see the log).");
+                l.Outdent(Indent);
+            }
+
+            if (AstronautPatches.WorkAvailable || AstronautPatches.BeamAvailable)
+            {
+                H2(l, "Astronaut");
+                l.Indent(Indent);
+                if (AstronautPatches.WorkAvailable) Toggle(l, Tweaks.AstronautHaulAndClean);
+                if (AstronautPatches.BeamAvailable) Toggle(l, Tweaks.AstronautBeam);
+                l.Outdent(Indent);
+            }
+
             if (GravshipPatches.GravhulkDef != null)
             {
                 H2(l, "Gravhulk engine");
@@ -391,18 +412,24 @@ namespace VagrantTweaks
             if (!ModsConfig.BiotechActive)
             {
                 Note(l, "Biotech is not active. The bioticor is skipped.");
-                l.Outdent(Indent);
-                return;
             }
-            Toggle(l, Tweaks.BioticorEnabled);
-            Note(l, "A large worker mech from the large mech gestator (copy of Alpha Mechs' geneticor, white plating): doctoring, research jobs " +
-                    "(benches, scanners, xenogerms, studying, hacking, and genetics with Vanilla Genetics Expanded), " +
-                    "cleaning and hauling. Skill level 12. Takes effect " +
-                    "after restarting RimWorld; turning it off removes bioticors from saves.");
-            if (Tweaks.BioticorEnabled.Value != BioticorPatches.Present)
+            else
+            {
+                Toggle(l, Tweaks.BioticorEnabled);
+                if (Tweaks.BioticorEnabled.Value != BioticorPatches.Present)
+                    Note(l, "Restart RimWorld to apply this change.");
+                else if (BioticorPatches.Present && !BioticorPatches.Available)
+                    Note(l, "The bioticor's skill and research fixes could not be applied to this game version (see the log).");
+            }
+            l.Outdent(Indent);
+
+            H2(l, "Over-the-wall industrial cooler and wall-mounted industrial heater");
+            l.Indent(Indent);
+            Toggle(l, Tweaks.WallTempEnabled);
+            if (Tweaks.WallTempEnabled.Value != WallTempPatches.Present)
                 Note(l, "Restart RimWorld to apply this change.");
-            else if (BioticorPatches.Present && !BioticorPatches.Available)
-                Note(l, "The bioticor's skill and research fixes could not be applied to this game version (see the log).");
+            else if (WallTempPatches.Present && !WallTempPatches.Available)
+                Note(l, "The cooler's wall-mounting patches could not be applied to this game version (see the log).");
             l.Outdent(Indent);
         }
 

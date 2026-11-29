@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+	<!-- The "Over-the-wall industrial cooler and wall-mounted industrial heater" toggle (Vagrant Tweaks - Additions).
+	     On: with VEF loaded, the heater gets VEF's gravship heater flag (as VTE's heaters have), so it counts for VEF's
+	     "no heater aboard" launch warning. Off: both buildings are removed before the game reads them. Settings are
+	     read at startup, so a change needs a restart. -->
+	<Operation Class="VagrantTweaks.PatchOperationTweakEnabled">
+		<tweak>additions.wallTemp.enabled</tweak>
+		<match Class="PatchOperationFindMod">
+			<mods>
+				<li>Vanilla Expanded Framework</li>
+			</mods>
+			<match Class="PatchOperationAddModExtension">
+				<xpath>Defs/ThingDef[defName="VT_WallMountedIndustrialHeater"]</xpath>
+				<value>
+					<li Class="VEF.Buildings.GravshipLaunchExtension">
+						<isHeater>true</isHeater>
+					</li>
+				</value>
+			</match>
+		</match>
+		<nomatch Class="PatchOperationConditional">
+			<xpath>Defs/ThingDef[defName="VT_OverWallIndustrialCooler" or defName="VT_WallMountedIndustrialHeater"]</xpath>
+			<match Class="PatchOperationRemove">
+				<xpath>Defs/ThingDef[defName="VT_OverWallIndustrialCooler" or defName="VT_WallMountedIndustrialHeater"]</xpath>
+			</match>
+		</nomatch>
+	</Operation>
+</Patch>

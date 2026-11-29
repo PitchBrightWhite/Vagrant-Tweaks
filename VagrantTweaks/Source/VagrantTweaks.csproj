@@ -11,7 +11,7 @@
     <AssemblyName>VagrantTweaks</AssemblyName>
     <RootNamespace>VagrantTweaks</RootNamespace>
     <!-- Keep in sync with <modVersion> in About/About.xml (see CLAUDE.md, "Versioning"). -->
-    <Version>1.1.0</Version>
+    <Version>1.1.1</Version>
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
     <LangVersion>latest</LangVersion>
     <Nullable>disable</Nullable>

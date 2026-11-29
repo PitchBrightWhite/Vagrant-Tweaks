@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+	<!-- "Mirrored compact benches" (Vanilla Gravship Expanded - Chapter 1 - Tweaks). Each of VGE's 2x1 compact benches
+	     gets a copy with its work spot in front of the other half of the bench and mirrored art
+	     (Textures/VagrantTweaks/CompactMirrored, made by Source/Tools/GenCompactMirrorTextures.py). The copy inherits the
+	     original's XML (with every other mod's patches to it), so only the differences are listed here. It has no build
+	     button of its own (canGenerateDefaultDesignator false): CompactBenchMirrorPatches adds it to the original's
+	     right-click menu. Settings are read at startup, so a change needs a restart; off, the copies are never added. -->
+	<Operation Class="VagrantTweaks.PatchOperationTweakEnabled">
+		<tweak>gravship.compactBenches.mirrored</tweak>
+		<match Class="PatchOperationSequence">
+			<operations>
+				<li Class="PatchOperationConditional">
+					<xpath>Defs/ThingDef[defName="VGE_CompactStove"]</xpath>
+					<match Class="PatchOperationSequence">
+						<operations>
+							<li Class="PatchOperationAttributeAdd">
+								<xpath>Defs/ThingDef[defName="VGE_CompactStove"]</xpath>
+								<attribute>Name</attribute>
+								<value>VT_MirrorParent_VGE_CompactStove</value>
+							</li>
+							<li Class="PatchOperationAdd">
+								<xpath>Defs</xpath>
+								<value>
+									<ThingDef ParentName="VT_MirrorParent_VGE_CompactStove">
+										<defName>VT_CompactStove_Mirrored</defName>
+										<label>compact stove (mirrored)</label>
+										<graphicData>
+											<texPath>VagrantTweaks/CompactMirrored/GravshipCookingStove</texPath>
+										</graphicData>
+										<interactionCellOffset>(0,0,-1)</interactionCellOffset>
+										<canGenerateDefaultDesignator>false</canGenerateDefaultDesignator>
+									</ThingDef>
+								</value>
+							</li>
+						</operations>
+					</match>
+				</li>
+				<li Class="PatchOperationConditional">
+					<xpath>Defs/ThingDef[defName="VGE_CompactDrugLab"]</xpath>
+					<match Class="PatchOperationSequence">
+						<operations>
+							<li Class="PatchOperationAttributeAdd">
+								<xpath>Defs/ThingDef[defName="VGE_CompactDrugLab"]</xpath>
+								<attribute>Name</attribute>
+								<value>VT_MirrorParent_VGE_CompactDrugLab</value>
+							</li>
+							<li Class="PatchOperationAdd">
+								<xpath>Defs</xpath>
+								<value>
+									<ThingDef ParentName="VT_MirrorParent_VGE_CompactDrugLab">
+										<defName>VT_CompactDrugLab_Mirrored</defName>
+										<label>compact drug lab (mirrored)</label>
+										<graphicData>
+											<texPath>VagrantTweaks/CompactMirrored/GravshipDrugLab</texPath>
+										</graphicData>
+										<interactionCellOffset>(0,0,-1)</interactionCellOffset>
+										<canGenerateDefaultDesignator>false</canGenerateDefaultDesignator>
+									</ThingDef>
+								</value>
+							</li>
+						</operations>
+					</match>
+				</li>
+				<li Class="PatchOperationConditional">
+					<xpath>Defs/ThingDef[defName="VGE_CompactMachiningTable"]</xpath>
+					<match Class="PatchOperationSequence">
+						<operations>
+							<li Class="PatchOperationAttributeAdd">
+								<xpath>Defs/ThingDef[defName="VGE_CompactMachiningTable"]</xpath>
+								<attribute>Name</attribute>
+								<value>VT_MirrorParent_VGE_CompactMachiningTable</value>
+							</li>
+							<li Class="PatchOperationAdd">
+								<xpath>Defs</xpath>
+								<value>
+									<ThingDef ParentName="VT_MirrorParent_VGE_CompactMachiningTable">
+										<defName>VT_CompactMachiningTable_Mirrored</defName>
+										<label>compact machining table (mirrored)</label>
+										<graphicData>
+											<texPath>VagrantTweaks/CompactMirrored/GravshipMachiningBench</texPath>
+										</graphicData>
+										<interactionCellOffset>(0,0,-1)</interactionCellOffset>
+										<canGenerateDefaultDesignator>false</canGenerateDefaultDesignator>
+									</ThingDef>
+								</value>
+							</li>
+						</operations>
+					</match>
+				</li>
+				<li Class="PatchOperationConditional">
+					<xpath>Defs/ThingDef[defName="VGE_CompactSmithy"]</xpath>
+					<match Class="PatchOperationSequence">
+						<operations>
+							<li Class="PatchOperationAttributeAdd">
+								<xpath>Defs/ThingDef[defName="VGE_CompactSmithy"]</xpath>
+								<attribute>Name</attribute>
+								<value>VT_MirrorParent_VGE_CompactSmithy</value>
+							</li>
+							<li Class="PatchOperationAdd">
+								<xpath>Defs</xpath>
+								<value>
+									<ThingDef ParentName="VT_MirrorParent_VGE_CompactSmithy">
+										<defName>VT_CompactSmithy_Mirrored</defName>
+										<label>compact smithy (mirrored)</label>
+										<graphicData>
+											<texPath>VagrantTweaks/CompactMirrored/GravshipSmithy</texPath>
+										</graphicData>
+										<interactionCellOffset>(0,0,-1)</interactionCellOffset>
+										<canGenerateDefaultDesignator>false</canGenerateDefaultDesignator>
+									</ThingDef>
+								</value>
+							</li>
+						</operations>
+					</match>
+				</li>
+				<li Class="PatchOperationConditional">
+					<xpath>Defs/ThingDef[defName="VGE_CompactTailor"]</xpath>
+					<match Class="PatchOperationSequence">
+						<operations>
+							<li Class="PatchOperationAttributeAdd">
+								<xpath>Defs/ThingDef[defName="VGE_CompactTailor"]</xpath>
+								<attribute>Name</attribute>
+								<value>VT_MirrorParent_VGE_CompactTailor</value>
+							</li>
+							<li Class="PatchOperationAdd">
+								<xpath>Defs</xpath>
+								<value>
+									<ThingDef ParentName="VT_MirrorParent_VGE_CompactTailor">
+										<defName>VT_CompactTailor_Mirrored</defName>
+										<label>compact tailor bench (mirrored)</label>
+										<graphicData>
+											<texPath>VagrantTweaks/CompactMirrored/GravshipTailoringBench</texPath>
+										</graphicData>
+										<interactionCellOffset>(0,0,-1)</interactionCellOffset>
+										<canGenerateDefaultDesignator>false</canGenerateDefaultDesignator>
+									</ThingDef>
+								</value>
+							</li>
+						</operations>
+					</match>
+				</li>
+				<li Class="PatchOperationConditional">
+					<xpath>Defs/ThingDef[defName="VGE_CompactRefinery"]</xpath>
+					<match Class="PatchOperationSequence">
+						<operations>
+							<li Class="PatchOperationAttributeAdd">
+								<xpath>Defs/ThingDef[defName="VGE_CompactRefinery"]</xpath>
+								<attribute>Name</attribute>
+								<value>VT_MirrorParent_VGE_CompactRefinery</value>
+							</li>
+							<li Class="PatchOperationAdd">
+								<xpath>Defs</xpath>
+								<value>
+									<ThingDef ParentName="VT_MirrorParent_VGE_CompactRefinery">
+										<defName>VT_CompactRefinery_Mirrored</defName>
+										<label>compact biofuel refinery (mirrored)</label>
+										<graphicData>
+											<texPath>VagrantTweaks/CompactMirrored/GravshipBiofuelRefinery</texPath>
+										</graphicData>
+										<interactionCellOffset>(0,0,-1)</interactionCellOffset>
+										<canGenerateDefaultDesignator>false</canGenerateDefaultDesignator>
+									</ThingDef>
+								</value>
+							</li>
+						</operations>
+					</match>
+				</li>
+			</operations>
+		</match>
+	</Operation>
+</Patch>

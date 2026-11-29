@@ -210,6 +210,30 @@ namespace VagrantTweaks
             "gravship.scannerCluster.indoors", "Scanner cluster works indoors", true,
             "The gravship scanner cluster can be operated under a roof.");
 
+        public const string AstronautDef = "VGE_Astronaut";
+
+        public static readonly BoolTweak AstronautHaulAndClean = new BoolTweak(
+            "gravship.astronaut.haulAndClean", "Astronaut can haul and clean", true,
+            "The astronaut mechanoid also does hauling and cleaning. Order: firefighting, construction, hauling, " +
+            "cleaning. Original mod: construction and firefighting only.\n\n" +
+            "Applies straight away, to astronauts you already have too. Like the other worker mechs, it skips the " +
+            "hauling and cleaning jobs the game doesn't let mechs do (stripping, feeding animals, and so on). Turning " +
+            "it off takes the two work types away again.");
+
+        // 1.7/Defs/Astronaut/AstronautBeam.xml (needs Odyssey).
+        public const string AstronautBeamDef = "VT_Gun_AstronautBeam";
+
+        public static readonly BoolTweak AstronautBeam = new BoolTweak(
+            "gravship.astronaut.beamWeapon", "Astronaut fires beam repeater lasers", true,
+            "Gives the astronaut mechanoid a built-in ranged weapon (needs Odyssey): each shot is a single laser of " +
+            "Odyssey's beam repeater (5 damage, 0.5 armor penetration, pierces shields). Aiming time 0.2 s, cooldown " +
+            "2.3 s. Range 20.9 and accuracy 80/70/55/40%, the charge cycler pistol's (Vanilla Factions Expanded - " +
+            "Deserters, charged shot; that mod isn't needed). It isn't " +
+            "drawn on the astronaut " +
+            "and can't be dropped or taken off. Original mod: melee only.\n\n" +
+            "Applies straight away, to astronauts you already have too; turning it off takes the weapon away. With " +
+            "Vagrant CE Patch under Combat Extended it fires CE's mech beam repeater laser instead, no ammo, with CE's charge cycler range (12) and accuracy.");
+
         public const string GravhulkEngineDef = "VGE_GravhulkEngine";
 
         public static readonly FloatTweak GravhulkFootprintRadius = new FloatTweak(
@@ -250,6 +274,27 @@ namespace VagrantTweaks
             "artificial ecosystem. Like the artificial ecosystem, the usual soil rules still apply: trees can't be " +
             "sown under a roof and need free space around them. Turning this off switches agrocells growing a " +
             "soil-only plant back to their default plant.");
+
+        // VGE's 2x1 compact benches; 1.7/Patches/CompactBenchMirrors.xml adds a mirrored copy of each.
+        public static readonly string[] CompactBenchDefs =
+        {
+            "VGE_CompactStove", "VGE_CompactDrugLab", "VGE_CompactMachiningTable", "VGE_CompactSmithy",
+            "VGE_CompactTailor", "VGE_CompactRefinery"
+        };
+
+        /// <summary>The mirrored copy's defName: VGE_CompactStove → VT_CompactStove_Mirrored.</summary>
+        public static string MirroredCompactBenchDef(string original) =>
+            "VT_" + (original.StartsWith("VGE_") ? original.Substring(4) : original) + "_Mirrored";
+
+        // Read at load by Patches/CompactBenchMirrors.xml (PatchOperationTweakEnabled), so a change needs a restart.
+        public static readonly BoolTweak CompactBenchMirrors = new BoolTweak(
+            "gravship.compactBenches.mirrored", "Mirrored compact benches", true,
+            "Adds a mirrored version of each two-cell compact bench (stove, drug lab, machining table, smithy, tailor " +
+            "bench, biofuel refinery): the work spot is in front of the other half of the bench, and the art is " +
+            "mirrored to match. Right-click a compact bench in the build menu to pick its mirrored version. Everything " +
+            "else (cost, research, bills, facilities) is the same as the original.\n\n" +
+            "Takes effect after restarting RimWorld. Turning it off removes the mirrored benches from the game: built " +
+            "ones in a save are lost when it loads.");
 
         // ───────────────────────── [sbz] Gravship Storage ─────────────────────────
 
@@ -307,6 +352,19 @@ namespace VagrantTweaks
             "cleaning, hauling. Skill level 12, used for its Medicine and Intellectual stats too.\n\n" +
             "Needs Biotech. Takes effect after restarting RimWorld. Turning it off removes the mech from the game: " +
             "bioticors in a save are lost when it loads.");
+
+        // Read at load by Patches/WallTemp.xml (PatchOperationTweakEnabled), so a change needs a restart.
+        public static readonly BoolTweak WallTempEnabled = new BoolTweak(
+            "additions.wallTemp.enabled", "Over-the-wall industrial cooler and wall-mounted industrial heater", true,
+            "Adds two buildings to the Temperature build menu, two cells long, that leave the wall in place:\n\n" +
+            "- Over-the-wall industrial cooler: built on top of two wall cells; cools one side and blows hot air out " +
+            "the other. Removed with the wall under it.\n" +
+            "- Wall-mounted industrial heater: built on the two floor cells in front of a wall and heats them. " +
+            "Removed with its wall.\n\n" +
+            "Same cost, power, heating/cooling, research and work as Vanilla Temperature Expanded's industrial " +
+            "cooler and heater, but they don't need that mod.\n\n" +
+            "Takes effect after restarting RimWorld. Turning it off removes both buildings from the game: built ones " +
+            "in a save are lost when it loads.");
 
         public static BoolTweak FindBool(string key)
         {
