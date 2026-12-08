@@ -142,6 +142,14 @@ namespace VagrantTweaks
         private static void SetProgress(ThingComp comp, float value) =>
             progressRef(comp) = Mathf.Clamp(value, 0f, MaxProgress);
 
+        /// <summary>Sets the seal progress of a Laevateinn thing (any stage); does nothing for other things.</summary>
+        internal static void SetLaevateinnProgress(Thing thing, float value)
+        {
+            if (!Present) return;
+            ThingComp comp = FindLaevateinnComp(thing);
+            if (comp != null) SetProgress(comp, value);
+        }
+
         private static ThingComp FindLaevateinnComp(Thing thing)
         {
             if (thing is ThingWithComps twc && twc.AllComps != null)
@@ -171,9 +179,12 @@ namespace VagrantTweaks
             SetWarmup("LRW_UnsheatheDihui", Tweaks.DihuiUnsheatheWarmup.Value);
             SetWarmup("LRW_UnsheatheTiansha", Tweaks.ArayashikiUnsheatheWarmup.Value);
 
-            // Per-attack values
-            foreach (AttackTweak attack in Tweaks.AllLimbusAttacks())
-                ApplyAttack(attack);
+            // Per-attack values. Under Combat Extended, Limbus Relic Weapons' own CE patch makes these tools ToolCE
+            // with its own damage, cooldown and penetration (and CE ignores the vanilla armor penetration), so they
+            // are left alone (CombatExtendedPatches; this was a Harmony prefix in the retired Vagrant CE Patch).
+            if (!CombatExtendedPatches.IsActive)
+                foreach (AttackTweak attack in Tweaks.AllLimbusAttacks())
+                    ApplyAttack(attack);
         }
 
         private static void ApplyAttack(AttackTweak a)

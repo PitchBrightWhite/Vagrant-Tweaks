@@ -4,6 +4,18 @@
 	     removed before the game reads them. Settings are read at startup, so a change needs a restart. -->
 	<Operation Class="VagrantTweaks.PatchOperationTweakEnabled">
 		<tweak>additions.bioticor.enabled</tweak>
+		<!-- On: Biotech's "resurrect heavy mechanoid" lists its corpses by name, so the bioticor's (a heavy mech) is
+		     added. The corpse def is generated from the race later in loading, under the usual "Corpse_" name.
+		     Shredding and smashing need nothing: they take every mechanoid corpse by category. -->
+		<match Class="PatchOperationConditional">
+			<xpath>Defs/RecipeDef[defName="ResurrectHeavyMech"]/fixedIngredientFilter/thingDefs</xpath>
+			<match Class="PatchOperationAdd">
+				<xpath>Defs/RecipeDef[defName="ResurrectHeavyMech"]/fixedIngredientFilter/thingDefs</xpath>
+				<value>
+					<li>Corpse_VT_Mech_Bioticor</li>
+				</value>
+			</match>
+		</match>
 		<nomatch Class="PatchOperationConditional">
 			<xpath>Defs/*[defName="VT_Mech_Bioticor" or defName="VT_Gestate_Bioticor"]</xpath>
 			<match Class="PatchOperationRemove">

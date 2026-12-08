@@ -3,5 +3,14 @@
 	<v1.7>
 		<li>/</li>
 		<li>1.7</li>
+		<!-- Combat Extended patches (moved from the retired Vagrant CE Patch): each loads only while CE and its
+		     target mod are active, and never next to the old Vagrant CE Patch, which would apply them twice. -->
+		<li IfModActiveAll="CETeam.CombatExtended" IfModNotActive="vagrant.cepatch">1.7/CombatExtended/VagrantTweaks</li>
+		<li IfModActiveAll="CETeam.CombatExtended, vanillaexpanded.gravship" IfModNotActive="vagrant.cepatch">1.7/CombatExtended/VGE_Chapter1</li>
+		<li IfModActiveAll="CETeam.CombatExtended, vanillaexpanded.gravship2" IfModNotActive="vagrant.cepatch">1.7/CombatExtended/VGE_Chapter2</li>
+		<li IfModActiveAll="CETeam.CombatExtended, thekiborg.LimbusWeapons" IfModNotActive="vagrant.cepatch">1.7/CombatExtended/LimbusWeapons</li>
+		<li IfModActiveAll="CETeam.CombatExtended, shapto.gungnir" IfModNotActive="vagrant.cepatch">1.7/CombatExtended/Gungnir</li>
+		<li IfModActiveAll="CETeam.CombatExtended, VanillaExpanded.VGeneticsEMoreLabStuff" IfModNotActive="vagrant.cepatch">1.7/CombatExtended/MoreLabStuff</li>
+		<li IfModActiveAll="CETeam.CombatExtended, lts.I" IfModNotActive="vagrant.cepatch, MSE2.Core">1.7/CombatExtended/IntegratedImplants</li>
 	</v1.7>
 </loadFolders>

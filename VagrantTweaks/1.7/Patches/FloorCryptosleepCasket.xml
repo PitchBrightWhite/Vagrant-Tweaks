@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+	<!-- "Floor cryptosleep casket" (Vagrant Tweaks - Additions > Cryptosleep casket; needs Odyssey). A walkable copy of the vanilla
+	     1x2 cryptosleep casket set into the floor, in the style of [FANTA]'s floor-mounted shield generators and grav
+	     field extenders: it inherits the casket's XML (with every other mod's patches to it), and only the art
+	     (Textures/VagrantTweaks/FloorCasket, made by Source/Tools/GenFloorCasketTextures.py) and the floor-building
+	     fields (as FANTA's), the build menu and the research (basic gravtech and cryptosleep) differ; cost and
+	     the casket itself are the original's. CryptosleepCasketPatches
+	     removes the inherited open-door overlay (CompProperties_EmptyStateGraphic) at startup. Settings are read at
+	     startup, so a change needs a restart; off, the copy is never added (built ones are lost from saves). -->
+	<Operation Class="VagrantTweaks.PatchOperationTweakEnabled">
+		<tweak>additions.floorCryptosleepCasket.enabled</tweak>
+		<match Class="PatchOperationConditional">
+			<!-- Needs Odyssey: it is built from the Gravship tab (the Odyssey category) and needs basic gravtech. -->
+			<xpath>Defs[ThingDef[defName="CryptosleepCasket"] and ResearchProjectDef[defName="BasicGravtech"] and DesignationCategoryDef[defName="Odyssey"]]</xpath>
+			<match Class="PatchOperationSequence">
+				<operations>
+					<li Class="PatchOperationAttributeAdd">
+						<xpath>Defs/ThingDef[defName="CryptosleepCasket"]</xpath>
+						<attribute>Name</attribute>
+						<value>VT_CasketParent_CryptosleepCasket</value>
+					</li>
+					<li Class="PatchOperationAdd">
+						<xpath>Defs</xpath>
+						<value>
+							<ThingDef ParentName="VT_CasketParent_CryptosleepCasket">
+								<defName>VT_FloorCryptosleepCasket</defName>
+								<label>floor cryptosleep casket</label>
+								<description>A self-powered sarcophagus designed to keep a person in a state of suspended animation for many years. This one is set into the floor under a walkable glass deck cover.</description>
+								<graphicData Inherit="False">
+									<texPath>VagrantTweaks/FloorCasket/FloorCryptosleepCasket</texPath>
+									<graphicClass>Graphic_Multi</graphicClass>
+									<drawSize>(1,2)</drawSize>
+								</graphicData>
+								<altitudeLayer>FloorCoverings</altitudeLayer>
+								<passability>Standable</passability>
+								<pathCost>0</pathCost>
+								<fillPercent>0</fillPercent>
+								<blockWind>false</blockWind>
+								<castEdgeShadows>false</castEdgeShadows>
+								<clearBuildingArea>false</clearBuildingArea>
+								<building>
+									<isEdifice>false</isEdifice>
+								</building>
+								<blocksAltitudes Inherit="False">
+									<li>FloorCoverings</li>
+								</blocksAltitudes>
+								<!-- Gravship tab > "More" with Vanilla Gravship Expanded (which renames Odyssey's category
+								     and nests its own subcategories), the Odyssey tab without it. -->
+								<designationCategory>Odyssey</designationCategory>
+								<researchPrerequisites Inherit="False">
+									<li>BasicGravtech</li>
+									<li>Cryptosleep</li>
+								</researchPrerequisites>
+								<uiOrder>2051</uiOrder>
+							</ThingDef>
+						</value>
+					</li>
+				</operations>
+			</match>
+		</match>
+	</Operation>
+</Patch>

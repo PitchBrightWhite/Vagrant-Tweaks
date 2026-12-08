@@ -105,7 +105,7 @@ namespace VagrantTweaks
         }
 
         // CellTable<ItemGraphic>.columns[x].rows[z]
-        private static IEnumerable<object> Cells(object table)
+        internal static IEnumerable<object> Cells(object table)
         {
             if (table == null) yield break;
             if (!(AccessTools.Field(table.GetType(), "columns")?.GetValue(table) is IEnumerable columns)) yield break;
@@ -166,7 +166,7 @@ namespace VagrantTweaks
         }
 
         // "...can hold up to 3 stacks..." -> "...can hold up to 6 stacks...". Leaves other text (e.g. translations) alone.
-        private static string Redescribe(string desc, int total)
+        internal static string Redescribe(string desc, int total)
         {
             if (desc.NullOrEmpty()) return desc;
             int word = desc.IndexOf(" stack", StringComparison.OrdinalIgnoreCase);

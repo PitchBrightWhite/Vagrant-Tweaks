@@ -52,23 +52,19 @@ namespace VagrantTweaks
             var l = new Listing_Standard { maxOneColumn = true };
             l.Begin(viewRect);
 
-            DrawLimbus(l);
-            l.Gap(24f);
-            DrawGravshipChapter1(l);
-            l.Gap(24f);
-            DrawGravshipChapter2(l);
-            l.Gap(24f);
-            DrawStorage(l);
-            l.Gap(24f);
-            DrawVoidUniverse(l);
-            l.Gap(24f);
-            DrawSkipdoorPathing(l);
-            l.Gap(24f);
-            DrawVanillaExpandedFramework(l);
-            l.Gap(24f);
-            DrawPlayableApocriton(l);
-            l.Gap(24f);
-            DrawAdditions(l);
+            // The ids are saved (collapsed sections are remembered in the settings file): never rename one.
+            // Additions first, then alphabetical (user's choice; "[sbz]" sorts under S).
+            Section(l, "additions", "Vagrant Tweaks - Additions", DrawAdditions);
+            Section(l, "voidUniverse", "Dlc collaboration Void universe - Tweaks", DrawVoidUniverse);
+            Section(l, "integratedImplants", "Integrated Implants - Tweaks", DrawIntegratedImplants);
+            Section(l, "gungnir", "Limbus Company: Gungnir - Tweaks", DrawGungnir);
+            Section(l, "limbus", "Limbus Relic Weapons - Tweaks", DrawLimbus);
+            Section(l, "apocriton", "Playable Apocriton - Tweaks", DrawPlayableApocriton);
+            Section(l, "storage", "[sbz] Storage - Tweaks", DrawStorage);
+            // One section for every Vanilla Expanded mod, with a subsection per mod. The old per-mod ids ("vef",
+            // "gravship1", "gravship2") are retired, not renamed.
+            Section(l, "vanillaExpanded", "Vanilla Expanded - Tweaks", DrawVanillaExpanded);
+            Section(l, "skipdoorPathing", "VPE Skipdoor Pathing Redux - Tweaks", DrawSkipdoorPathing);
 
             viewHeight = l.CurHeight + 40f;
             l.End();
@@ -79,18 +75,32 @@ namespace VagrantTweaks
 
         private static void DrawLimbus(Listing_Standard l)
         {
-            H1(l, "Limbus Relic Weapons - Tweaks");
             if (!LimbusPatches.Present)
             {
                 Note(l, "Limbus Relic Weapons is not active. These tweaks are skipped.");
                 return;
             }
 
+            if (CombatExtendedPatches.IsActive)
+                Note(l, "Combat Extended is active: the per-attack values below are not applied. The weapons keep the " +
+                        "stats from Limbus Relic Weapons' own Combat Extended patch.");
+            CombatExtendedNote(l, "Dihui's point and edge, every Laevateinn attack, the Moonlit Azure Blade and Tiansha " +
+                "Star's Blade use CE's melee attack, so their armor penetration and ripostes work. Their on-hit effects are kept: " +
+                "bladetrails, Laevateinn charge, the Moonlit slash, Muga.");
+            CombatExtendedNote(l, "Tiansha Star's Blade gets CE attacks: unsheathed it keeps 100 damage, cuts through any " +
+                "armor, can't be parried and adds Flame 15 on every hit; the sheathed scabbard gets proper penetration. The " +
+                "sheathe slash, when deflected, uses 1 MPa instead of CE's 50 MPa fallback.");
+            CombatExtendedNote(l, "armor penetration raised (against excellent-quality body armor): Laevateinn's sealed " +
+                "form pierces recon armor, the first unsealed form marine armor, the second cataphract armor, the final form more " +
+                "(edge 44 mm, point 61 mm). The Moonlit Azure Blade and Dihui unsheathed pierce recon armor.");
+
             if (Foldout(l, "laevateinn", "Laevateinn"))
             {
                 l.Indent(Indent);
                 Field(l, Tweaks.LaevateinnChargePerAttack);
                 Field(l, Tweaks.LaevateinnUnsealWarmup);
+                if (LaevateinnHeatPatches.Available) Toggle(l, Tweaks.LaevateinnSpecialHeat);
+                if (LimbusGlowPatches.LaevateinnAvailable) Toggle(l, Tweaks.LaevateinnGlowingBlade);
                 l.Outdent(Indent);
                 DrawAttacks(l, Tweaks.LaevateinnAttacks);
             }
@@ -107,6 +117,7 @@ namespace VagrantTweaks
             {
                 l.Indent(Indent);
                 Field(l, Tweaks.ArayashikiUnsheatheWarmup);
+                if (LimbusGlowPatches.TianshaAvailable) Toggle(l, Tweaks.TianshaGlowingBlade);
                 l.Outdent(Indent);
                 DrawAttacks(l, Tweaks.ArayashikiAttacks);
             }
@@ -167,30 +178,74 @@ namespace VagrantTweaks
             l.Gap(6f);
         }
 
-        // ───────────────────────── Vanilla Gravship Expanded ─────────────────────────
+        // ───────────────────────── Vanilla Expanded ─────────────────────────
 
         // Matches both the local packageId and the Steam copy's "_steam" suffixed one.
         private static bool ModActive(string packageId) =>
             ModsConfig.IsActive(packageId) || ModsConfig.IsActive(packageId + "_steam");
 
+        // Mod subsections in alphabetical order. Each mod's things are H3 subsections under its H2. The ids are saved
+        // with the collapsed sections, so never rename one.
+        private static void DrawVanillaExpanded(Listing_Standard l)
+        {
+            ModGroup(l, "ve.framework", "Vanilla Expanded Framework", DrawVanillaExpandedFramework);
+            ModGroup(l, "ve.pirates", "Vanilla Factions Expanded - Pirates", DrawPirates);
+            ModGroup(l, "ve.moreLabStuff", "Vanilla Genetics Expanded - More Lab Stuff", DrawMoreLabStuff);
+            ModGroup(l, "ve.gravship1", "Vanilla Gravship Expanded - Chapter 1", DrawGravshipChapter1);
+            ModGroup(l, "ve.gravship2", "Vanilla Gravship Expanded - Chapter 2", DrawGravshipChapter2);
+            ModGroup(l, "ve.nutrientPaste", "Vanilla Nutrient Paste Expanded", DrawNutrientPaste);
+            ModGroup(l, "ve.psycasts", "Vanilla Psycasts Expanded", DrawPsycasts);
+            ModGroup(l, "ve.recycling", "Vanilla Recycling Expanded", DrawRecycling);
+        }
+
+        /// <summary>
+        /// A mod's subsection inside a shared section: an H2-style header with an expand/collapse arrow. Expanded by
+        /// default and remembered like the sections (user's choice), under its id in the same settings list.
+        /// </summary>
+        private static void ModGroup(Listing_Standard l, string id, string title, System.Action<Listing_Standard> body)
+        {
+            const float icon = 18f;
+            l.Gap(10f);
+            Text.Font = GameFont.Medium;
+            Rect row = l.GetRect(Text.LineHeight);
+            row.xMax = rightEdge;
+            bool open = !Settings.IsCollapsed(id);
+
+            if (Mouse.IsOver(row)) Widgets.DrawHighlight(row);
+            var iconRect = new Rect(row.x, row.y + (row.height - icon) / 2f, icon, icon);
+            GUI.DrawTexture(iconRect, open ? TexButton.Collapse : TexButton.Reveal);
+            GUI.color = new Color(1f, 0.85f, 0.55f);
+            Text.Anchor = TextAnchor.MiddleLeft;
+            Widgets.Label(new Rect(iconRect.xMax + 6f, row.y, row.width - icon - 6f, row.height), title);
+            Text.Anchor = TextAnchor.UpperLeft;
+            GUI.color = Color.white;
+            Text.Font = GameFont.Small;
+
+            if (Widgets.ButtonInvisible(row))
+            {
+                open = !open;
+                Settings.SetCollapsed(id, !open);
+            }
+            l.Gap(l.verticalSpacing);
+            if (!open) return;
+            l.Indent(Indent);
+            body(l);
+            l.Outdent(Indent);
+        }
+
         private static void DrawGravshipChapter1(Listing_Standard l)
         {
-            H1(l, "Vanilla Gravship Expanded - Chapter 1 - Tweaks");
             if (!ModActive("vanillaexpanded.gravship"))
             {
                 Note(l, "Vanilla Gravship Expanded - Chapter 1 is not active. These tweaks are skipped.");
                 return;
             }
             if (VacRoofPatches.Available)
-            {
-                l.Indent(Indent);
                 Toggle(l, Tweaks.ContinuousVacRoof);
-                l.Outdent(Indent);
-            }
 
             if (GravshipPatches.TurretPatchActive)
             {
-                H2(l, "Subpersona cores");
+                ThingHeader(l, "Subpersona cores");
                 l.Indent(Indent);
                 IntField(l, Tweaks.GunnerCoreMaxTurrets);
                 if (GravshipPatches.LinkRangePatchActive) Field(l, Tweaks.GunnerCoreLinkRange);
@@ -206,7 +261,7 @@ namespace VagrantTweaks
 
             if (PointDefensePatches.Available)
             {
-                H2(l, "Point defense turret");
+                ThingHeader(l, "Point defense turret");
                 l.Indent(Indent);
                 Field(l, Tweaks.PointDefenseRange);
                 l.Outdent(Indent);
@@ -214,7 +269,7 @@ namespace VagrantTweaks
 
             if (ScannerPatches.Available)
             {
-                H2(l, "Scanner cluster");
+                ThingHeader(l, "Scanner cluster");
                 l.Indent(Indent);
                 Toggle(l, Tweaks.ScannerClusterIndoors);
                 if (ScannerPatches.LoadFixActive)
@@ -224,7 +279,7 @@ namespace VagrantTweaks
 
             if (GravtechPatches.SlimFramesAvailable || GravtechPatches.AgrocellAvailable)
             {
-                H2(l, "Floor buildings");
+                ThingHeader(l, "Floor buildings");
                 l.Indent(Indent);
                 if (GravtechPatches.SlimFramesAvailable) Toggle(l, Tweaks.GravtechSlimFrames);
                 if (GravtechPatches.AgrocellAvailable) Toggle(l, Tweaks.AgrocellSoilPlants);
@@ -233,7 +288,7 @@ namespace VagrantTweaks
 
             if (DefDatabase<ThingDef>.GetNamedSilentFail(Tweaks.CompactBenchDefs[0]) != null)
             {
-                H2(l, "Compact benches");
+                ThingHeader(l, "Compact benches");
                 l.Indent(Indent);
                 Toggle(l, Tweaks.CompactBenchMirrors);
                 if (Tweaks.CompactBenchMirrors.Value != CompactBenchMirrorPatches.Present)
@@ -245,59 +300,119 @@ namespace VagrantTweaks
 
             if (AstronautPatches.WorkAvailable || AstronautPatches.BeamAvailable)
             {
-                H2(l, "Astronaut");
+                ThingHeader(l, "Astronaut");
                 l.Indent(Indent);
                 if (AstronautPatches.WorkAvailable) Toggle(l, Tweaks.AstronautHaulAndClean);
-                if (AstronautPatches.BeamAvailable) Toggle(l, Tweaks.AstronautBeam);
+                if (AstronautPatches.BeamAvailable)
+                {
+                    Toggle(l, Tweaks.AstronautBeam);
+                    CombatExtendedNote(l, "the beam emitter is a CE gun firing CE's mech beam repeater laser: range 12, " +
+                        "no ammo, the charge cycler's accuracy.");
+                }
                 l.Outdent(Indent);
             }
 
-            if (GravshipPatches.GravhulkDef != null)
+            if (CombatExtendedPatches.Applies && DefDatabase<ThingDef>.GetNamedSilentFail("VGE_Hunter") != null)
             {
-                H2(l, "Gravhulk engine");
+                ThingHeader(l, "Hunter");
                 l.Indent(Indent);
-                Field(l, Tweaks.GravhulkFootprintRadius);
-                IntField(l, Tweaks.GravhulkSubstructureSupport);
+                CombatExtendedNote(l, "CE body shape Humanoid, as CE gives the scyther and lancer (CE's own patch leaves it undefined).");
                 l.Outdent(Indent);
             }
+
+            DrawEngine(l, GravshipPatches.GravjumperDef, "Gravjumper engine",
+                Tweaks.GravjumperFootprintRadius, Tweaks.GravjumperSubstructureSupport, Tweaks.GravjumperLaunchRange);
+            DrawEngine(l, GravshipPatches.GravEngineDef, "Grav engine",
+                Tweaks.GravEngineFootprintRadius, Tweaks.GravEngineSubstructureSupport, Tweaks.GravEngineLaunchRange);
+            DrawEngine(l, GravshipPatches.GravhulkDef, "Gravhulk engine",
+                Tweaks.GravhulkFootprintRadius, Tweaks.GravhulkSubstructureSupport, Tweaks.GravhulkLaunchRange);
+        }
+
+        private static void DrawEngine(Listing_Standard l, ThingDef def, string title, FloatTweak radius, FloatTweak support, FloatTweak range)
+        {
+            if (def == null) return;
+            ThingHeader(l, title);
+            l.Indent(Indent);
+            Field(l, radius);
+            IntField(l, support);
+            if (GravshipPatches.LaunchRangeAvailable) IntField(l, range);
+            l.Outdent(Indent);
         }
 
         private static void DrawGravshipChapter2(Listing_Standard l)
         {
-            H1(l, "Vanilla Gravship Expanded - Chapter 2 - Tweaks");
             if (!ModActive("vanillaexpanded.gravship2"))
             {
                 Note(l, "Vanilla Gravship Expanded - Chapter 2 is not active. These tweaks are skipped.");
                 return;
             }
             if (AirlockPatches.Available)
-            {
-                l.Indent(Indent);
                 Toggle(l, Tweaks.AirlockVacBarrier);
+
+            if (HellpodPatches.Available)
+            {
+                ThingHeader(l, "Hellpod");
+                l.Indent(Indent);
+                Field(l, Tweaks.HellpodCapacityMultiplier);
                 l.Outdent(Indent);
             }
 
             if (PointDefensePatches.WarcomputerAvailable)
             {
-                H2(l, "Warcomputer");
+                ThingHeader(l, "Warcomputer");
                 l.Indent(Indent);
                 Field(l, Tweaks.PointDefenseWarcomputerRange);
+                l.Outdent(Indent);
+            }
+
+            if (TargetingConsolePatches.Available)
+            {
+                ThingHeader(l, "Targeting console");
+                l.Indent(Indent);
+                Field(l, Tweaks.TargetingConsoleLinkRange);
+                l.Outdent(Indent);
+            }
+
+            if (CombatExtendedPatches.Applies)
+            {
+                ThingHeader(l, "Creatures");
+                l.Indent(Indent);
+                CombatExtendedNote(l, "the exoworm, exopede, exoleech, moving exohive, exoworm knot and nullipede get a CE " +
+                    "body shape, armor, melee attacks, dodge, crit and parry, and armor durability, scaled from CE's values for " +
+                    "their closest vanilla creature. Works alongside Vanilla Gravship CE Patch (Unofficial).");
+                l.Outdent(Indent);
+
+                ThingHeader(l, "Defender turret");
+                l.Indent(Indent);
+                CombatExtendedNote(l, "the enemy defender turret is a CE turret firing ammo-free 5.56mm rounds, scaled from " +
+                    "CE's mini-turret.");
                 l.Outdent(Indent);
             }
         }
 
         // ───────────────────────── [sbz] Gravship Storage ─────────────────────────
 
+        // One section for the [sbz] storage mods, with a subsection per mod.
         private static void DrawStorage(Listing_Standard l)
         {
-            H1(l, "[sbz] Gravship Storage - Tweaks");
-            if (!StoragePatches.Available)
-            {
-                Note(l, "[sbz] Gravship Storage is not active. These tweaks are skipped.");
-                return;
-            }
+            H2(l, "[sbz] Gravship Storage");
             l.Indent(Indent);
-            Toggle(l, Tweaks.TierOneShelfBuff);
+            if (StoragePatches.Available)
+                Toggle(l, Tweaks.TierOneShelfBuff);
+            else
+                Note(l, "[sbz] Gravship Storage is not active. These tweaks are skipped.");
+            l.Outdent(Indent);
+
+            H2(l, "[sbz] Fridge");
+            l.Indent(Indent);
+            if (FridgePatches.Available)
+            {
+                Toggle(l, Tweaks.SbzFridgeFiveStacks);
+                if (!FridgePatches.LayoutAvailable)
+                    Note(l, "The fridge's item layout could not be changed for this version of Adaptive Storage (see the log); only the capacity changes.");
+            }
+            else
+                Note(l, "[sbz] Fridge is not active. These tweaks are skipped.");
             l.Outdent(Indent);
         }
 
@@ -305,7 +420,6 @@ namespace VagrantTweaks
 
         private static void DrawVoidUniverse(Listing_Standard l)
         {
-            H1(l, "Dlc collaboration Void universe - Tweaks");
             if (!VoidUniversePatches.Present)
             {
                 Note(l, "Dlc collaboration - Void universe is not active. These tweaks are skipped.");
@@ -336,7 +450,6 @@ namespace VagrantTweaks
 
         private static void DrawSkipdoorPathing(Listing_Standard l)
         {
-            H1(l, "VPE Skipdoor Pathing Redux - Tweaks");
             if (!SkipdoorPathingPatches.Present)
             {
                 Note(l, "VPE Skipdoor Pathing Redux is not active. These tweaks are skipped.");
@@ -355,13 +468,12 @@ namespace VagrantTweaks
 
         private static void DrawVanillaExpandedFramework(Listing_Standard l)
         {
-            H1(l, "Vanilla Expanded Framework - Tweaks");
             if (!QuestChainPatches.Present)
             {
                 Note(l, "Vanilla Expanded Framework is not active. These tweaks are skipped.");
                 return;
             }
-            H2(l, "Quest chains");
+            ThingHeader(l, "Quest chains");
             l.Indent(Indent);
             if (QuestChainPatches.FixedChains.Count > 0)
                 Note(l, "Fix (always on): quest chains without an icon get the shared quest chain icon, so the Quests tab " +
@@ -371,7 +483,7 @@ namespace VagrantTweaks
             l.Outdent(Indent);
             if (DoorTeleporterPatches.Available)
             {
-                H2(l, "Door teleporters");
+                ThingHeader(l, "Door teleporters");
                 l.Indent(Indent);
                 Note(l, "Fix (always on): while a skipdoor or other VEF portal exists, a selected pawn's buttons no longer " +
                         "flicker. The portal's animation left the game drawing into its own texture instead of the screen.");
@@ -379,11 +491,85 @@ namespace VagrantTweaks
             }
         }
 
+        // ───────────────────────── Vanilla Factions Expanded - Pirates ─────────────────────────
+
+        private static void DrawPirates(Listing_Standard l)
+        {
+            if (!HazardHelmetPatches.Present)
+            {
+                Note(l, "Vanilla Factions Expanded - Pirates is not active. These tweaks are skipped.");
+                return;
+            }
+            ThingHeader(l, "Hazard warcasket helmet");
+            l.Indent(Indent);
+            if (HazardHelmetPatches.Available)
+                Toggle(l, Tweaks.HazardHelmetRetexture);
+            else
+                Note(l, "The retexture could not be applied to this version of the mod (see the log).");
+            l.Outdent(Indent);
+        }
+
+        // ───────────────────────── Vanilla Nutrient Paste Expanded ─────────────────────────
+
+        private static void DrawNutrientPaste(Listing_Standard l)
+        {
+            if (!ModActive("vanillaexpanded.vnutriente"))
+            {
+                Note(l, "Vanilla Nutrient Paste Expanded is not active. These tweaks are skipped.");
+                return;
+            }
+            ThingHeader(l, "Nutrient paste grinder");
+            l.Indent(Indent);
+            Toggle(l, Tweaks.PasteGrinder1x2Enabled);
+            bool present = DefDatabase<ThingDef>.GetNamedSilentFail(Tweaks.PasteGrinder1x2Def) != null;
+            if (Tweaks.PasteGrinder1x2Enabled.Value != present)
+                Note(l, "Restart RimWorld to apply this change.");
+            l.Outdent(Indent);
+        }
+
+        // ───────────────────────── Vanilla Psycasts Expanded ─────────────────────────
+
+        private static void DrawPsycasts(Listing_Standard l)
+        {
+            if (!ModActive("vanillaexpanded.vpsycastse"))
+            {
+                Note(l, "Vanilla Psycasts Expanded is not active. These tweaks are skipped.");
+                return;
+            }
+            if (!PsycastComaPatches.TimeskipAvailable && !PsycastComaPatches.TimeReversalAvailable)
+            {
+                Note(l, "The psychic coma toggles could not be applied: the psycasts changed shape or another mod already removed their comas (see the log).");
+                return;
+            }
+            ThingHeader(l, "Chronopath");
+            l.Indent(Indent);
+            if (PsycastComaPatches.TimeskipAvailable) Toggle(l, Tweaks.TimeskipMeditationNoComa);
+            if (PsycastComaPatches.TimeReversalAvailable) Toggle(l, Tweaks.TimeReversalNoComa);
+            l.Outdent(Indent);
+        }
+
+        // ───────────────────────── Vanilla Recycling Expanded ─────────────────────────
+
+        private static void DrawRecycling(Listing_Standard l)
+        {
+            if (!ModActive("vanillaexpanded.recycling"))
+            {
+                Note(l, "Vanilla Recycling Expanded is not active. These tweaks are skipped.");
+                return;
+            }
+            ThingHeader(l, "Alloypack splitter");
+            l.Indent(Indent);
+            if (AlloypackSplitterPatches.Available)
+                IntSlider(l, Tweaks.AlloypackSplitterSpeed, "x");
+            else
+                Note(l, "The speed multiplier could not be applied to this version of the mod (see the log).");
+            l.Outdent(Indent);
+        }
+
         // ───────────────────────── Playable Apocriton ─────────────────────────
 
         private static void DrawPlayableApocriton(Listing_Standard l)
         {
-            H1(l, "Playable Apocriton - Tweaks");
             if (!ApocritonShieldPatches.Present)
             {
                 Note(l, "Playable Apocriton is not active. These tweaks are skipped.");
@@ -406,7 +592,6 @@ namespace VagrantTweaks
 
         private static void DrawAdditions(Listing_Standard l)
         {
-            H1(l, "Vagrant Tweaks - Additions");
             H2(l, "Bioticor");
             l.Indent(Indent);
             if (!ModsConfig.BiotechActive)
@@ -416,6 +601,10 @@ namespace VagrantTweaks
             else
             {
                 Toggle(l, Tweaks.BioticorEnabled);
+                if (BioticorPatches.Present)
+                    CombatExtendedNote(l, "CE armor 33 MPa blunt / 14 mm sharp and armor durability 1750 (halfway between " +
+                        "CE's legionary and tunneler), body shape Humanoid, and the head attack, carry and melee stats CE gives " +
+                        "Alpha Mechs' geneticor.");
                 if (Tweaks.BioticorEnabled.Value != BioticorPatches.Present)
                     Note(l, "Restart RimWorld to apply this change.");
                 else if (BioticorPatches.Present && !BioticorPatches.Available)
@@ -431,18 +620,83 @@ namespace VagrantTweaks
             else if (WallTempPatches.Present && !WallTempPatches.Available)
                 Note(l, "The cooler's wall-mounting patches could not be applied to this game version (see the log).");
             l.Outdent(Indent);
+
+            if (TunnelerPatches.Available)
+            {
+                H2(l, "Tunneler");
+                l.Indent(Indent);
+                Toggle(l, Tweaks.TunnelerDeepDrills);
+                l.Outdent(Indent);
+            }
+
+            if (DefDatabase<ThingDef>.GetNamedSilentFail(Tweaks.CryptosleepCasketDef) != null)
+            {
+                H2(l, "Cryptosleep casket");
+                l.Indent(Indent);
+                if (CryptosleepCasketPatches.Available) Toggle(l, Tweaks.CasketNoInteractionSpot);
+                if (ModsConfig.OdysseyActive)
+                {
+                    Toggle(l, Tweaks.FloorCryptosleepCasketEnabled);
+                    if (Tweaks.FloorCryptosleepCasketEnabled.Value != CryptosleepCasketPatches.FloorPresent)
+                        Note(l, "Restart RimWorld to apply this change.");
+                }
+                l.Outdent(Indent);
+            }
+
+            if (OrbitalTraderPatches.Available)
+            {
+                H2(l, "Orbital traders");
+                l.Indent(Indent);
+                Toggle(l, Tweaks.OrbitalTraderScaling);
+                if (Tweaks.OrbitalTraderScaling.Value)
+                {
+                    FloatSlider(l, Tweaks.OrbitalTraderScalingFactor, 0.1f, "x");
+                    FloatSlider(l, Tweaks.OrbitalTraderVolumeFactor, 0.1f, "x");
+                    FloatSlider(l, Tweaks.OrbitalTraderVarietyFactor, 0.1f, "x");
+                }
+                l.Outdent(Indent);
+            }
         }
 
         // ───────────────────────── Widgets ─────────────────────────
 
         private static readonly Color FireColor = new Color(1f, 0.6f, 0.2f);
 
-        private static void H1(Listing_Standard l, string text)
+        /// <summary>
+        /// One target mod's section: a clickable header with an expand/collapse arrow, then its rows when open.
+        /// Expanded by default (user's choice); collapsed ones are remembered in the settings file under their id.
+        /// </summary>
+        private static void Section(Listing_Standard l, string id, string title, System.Action<Listing_Standard> body)
         {
+            const float icon = 18f;
             Text.Font = GameFont.Medium;
-            l.Label(text);
+            // Sections are never indented, so the row starts at x 0. Long titles wrap instead of being clipped.
+            float height = Mathf.Max(Text.LineHeight, Text.CalcHeight(title, rightEdge - icon - 6f));
+            Rect row = l.GetRect(height);
+            row.xMax = rightEdge;
+            bool open = !Settings.IsCollapsed(id);
+
+            if (Mouse.IsOver(row)) Widgets.DrawHighlight(row);
+            var iconRect = new Rect(row.x, row.y + (Text.LineHeight - icon) / 2f, icon, icon);
+            GUI.DrawTexture(iconRect, open ? TexButton.Collapse : TexButton.Reveal);
+            Widgets.Label(new Rect(iconRect.xMax + 6f, row.y, row.width - icon - 6f, row.height), title);
             Text.Font = GameFont.Small;
+
+            if (Widgets.ButtonInvisible(row))
+            {
+                open = !open;
+                Settings.SetCollapsed(id, !open);
+            }
+            l.Gap(l.verticalSpacing);
             l.GapLine();
+
+            if (open)
+            {
+                body(l);
+                l.Gap(24f);
+            }
+            else
+                l.Gap(6f);
         }
 
         private static void H2(Listing_Standard l, string text)
@@ -453,6 +707,13 @@ namespace VagrantTweaks
             l.Label(text);
             GUI.color = Color.white;
             Text.Font = GameFont.Small;
+        }
+
+        // A thing's subsection inside a mod's H2 subsection (the Vanilla Expanded section has three levels).
+        private static void ThingHeader(Listing_Standard l, string text)
+        {
+            l.Gap(6f);
+            H3(l, text);
         }
 
         private static void H3(Listing_Standard l, string text)
@@ -474,6 +735,65 @@ namespace VagrantTweaks
             GUI.color = new Color(0.7f, 0.7f, 0.7f);
             l.Label(text);
             GUI.color = Color.white;
+        }
+
+        /// <summary>A note about one of Vagrant Tweaks' Combat Extended patches, shown only while they apply.</summary>
+        private static void CombatExtendedNote(Listing_Standard l, string text)
+        {
+            if (CombatExtendedPatches.Applies) Note(l, "Combat Extended patch: " + text);
+        }
+
+        /// <summary>
+        /// For a mod whose only entries here are Combat Extended patches: explains why nothing applies, or returns
+        /// true when the notes should be drawn.
+        /// </summary>
+        private static bool CombatExtendedOnly(Listing_Standard l, string packageId, string modName)
+        {
+            if (!ModActive(packageId))
+            {
+                Note(l, modName + " is not active. These tweaks are skipped.");
+                return false;
+            }
+            if (!CombatExtendedPatches.IsActive)
+            {
+                Note(l, "Combat Extended is not active. This mod only has Combat Extended patches here, so nothing is changed.");
+                return false;
+            }
+            if (CombatExtendedPatches.OldPatchActive)
+            {
+                Note(l, "Vagrant CE Patch is still active and applies these patches instead. Remove it from the mod list.");
+                return false;
+            }
+            return true;
+        }
+
+        private static void DrawGungnir(Listing_Standard l)
+        {
+            if (!CombatExtendedOnly(l, "shapto.gungnir", "Limbus Company: Gungnir")) return;
+            CombatExtendedNote(l, "melee attacks rebalanced against CE's spear (each attack is CE's spear value times " +
+                "Gungnir / vanilla spear), then given enough armor penetration to pierce excellent-quality cataphract armor " +
+                "(speartip 37.6 mm, edge 36.4 mm, shaft 78 MPa), plus CE bulk, parry bonus and equipped crit, parry and dodge offsets.");
+            if (CombatExtendedPatches.GungnirThrowAvailable)
+                CombatExtendedNote(l, "the harpoon throw gets the same damage and armor penetration scaling.");
+        }
+
+        private static void DrawIntegratedImplants(Listing_Standard l)
+        {
+            if (!CombatExtendedOnly(l, "lts.I", "Integrated Implants")) return;
+            if (ModActive("MSE2.Core"))
+            {
+                Note(l, "Medical System Expansion 2 is active, so the Combat Extended patch for these implants is skipped.");
+                return;
+            }
+            CombatExtendedNote(l, "re-applies CE's own stats for the night vision module and the arm blade, bionic claw, " +
+                "monowire, Zeus knuckles, plasma claw and laser arm blade implants. CE's patch stops before reaching them.");
+        }
+
+        private static void DrawMoreLabStuff(Listing_Standard l)
+        {
+            if (!CombatExtendedOnly(l, "VanillaExpanded.VGeneticsEMoreLabStuff", "Vanilla Genetics Expanded - More Lab Stuff")) return;
+            CombatExtendedNote(l, "the mecha-skin animal implant's armor and the rending plasteel claws are rescaled with the " +
+                "ratios CE's own Vanilla Genetics Expanded patch uses for mechanoid-tier implants.");
         }
 
         private static void Note(Listing_Standard l, string text)
@@ -509,6 +829,40 @@ namespace VagrantTweaks
             if (reset) { ResetField(t); return; }
             buffers[t.Key] = buf;
             Settings.Set(t, v);
+        }
+
+        /// <summary>A whole-number slider from t.Min to t.Max, with the value (plus suffix, e.g. "x") left of it.</summary>
+        private static void IntSlider(Listing_Standard l, FloatTweak t, string suffix)
+        {
+            int v = Mathf.RoundToInt(Settings.Get(t));
+            string label = t.Label + " (default " + (int)t.Default + suffix + ")";
+            bool reset = LabeledRow(l, label, t.Tooltip, Settings.IsChanged(t.Key), (int)t.Default + suffix, out Rect field);
+            const float valueWidth = 36f;
+            var valueRect = new Rect(field.x, field.y, valueWidth, field.height);
+            var sliderRect = new Rect(field.x + valueWidth, field.y, field.width - valueWidth, field.height);
+            Text.Anchor = TextAnchor.MiddleCenter;
+            Widgets.Label(valueRect, v + suffix);
+            Text.Anchor = TextAnchor.UpperLeft;
+            float nv = Widgets.HorizontalSlider(sliderRect, v, t.Min, t.Max, true, null, null, null, 1f);
+            if (reset) { Settings.Set(t, t.Default); return; }
+            Settings.Set(t, Mathf.Clamp(Mathf.RoundToInt(nv), (int)t.Min, (int)t.Max));
+        }
+
+        /// <summary>A slider for a decimal value, snapped to step; the value is shown left of it.</summary>
+        private static void FloatSlider(Listing_Standard l, FloatTweak t, float step, string suffix = "")
+        {
+            float v = Mathf.Clamp(Settings.Get(t), t.Min, t.Max);
+            string label = t.Label + " (default " + t.Default.ToString("0.##") + suffix + ")";
+            bool reset = LabeledRow(l, label, t.Tooltip, Settings.IsChanged(t.Key), t.Default.ToString("0.##") + suffix, out Rect field);
+            const float valueWidth = 44f;
+            var valueRect = new Rect(field.x, field.y, valueWidth, field.height);
+            var sliderRect = new Rect(field.x + valueWidth, field.y, field.width - valueWidth, field.height);
+            Text.Anchor = TextAnchor.MiddleCenter;
+            Widgets.Label(valueRect, v.ToString("0.0") + suffix);
+            Text.Anchor = TextAnchor.UpperLeft;
+            float nv = Widgets.HorizontalSlider(sliderRect, v, t.Min, t.Max, true, null, null, null, step);
+            if (reset) { Settings.Set(t, t.Default); return; }
+            Settings.Set(t, Mathf.Clamp(Mathf.Round(nv / step) * step, t.Min, t.Max));
         }
 
         private static void ResetField(FloatTweak t)

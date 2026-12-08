@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+	<!-- "1x2 nutrient paste grinder" (Vanilla Expanded - Tweaks > Vanilla Nutrient Paste Expanded). A two-cell copy of
+	     VNPE's 3x3 grinder: it inherits the original's XML (with every other mod's patches to it), so only the size,
+	     the art (Textures/VagrantTweaks/PasteGrinder, made by Source/Tools/GenPasteGrinderTextures.py) and rotation
+	     differ; cost, power, research and the grinding itself are the original's. VNPE's grinder code works for any
+	     size: hoppers and pipes link through any cell next to it. Settings are read at startup, so a change needs a
+	     restart; off, the copy is never added (built ones are lost from saves). -->
+	<Operation Class="VagrantTweaks.PatchOperationTweakEnabled">
+		<tweak>vnpe.pasteGrinder1x2.enabled</tweak>
+		<match Class="PatchOperationConditional">
+			<xpath>Defs/ThingDef[defName="VNPE_NutrientPasteGrinder"]</xpath>
+			<match Class="PatchOperationSequence">
+				<operations>
+					<li Class="PatchOperationAttributeAdd">
+						<xpath>Defs/ThingDef[defName="VNPE_NutrientPasteGrinder"]</xpath>
+						<attribute>Name</attribute>
+						<value>VT_GrinderParent_VNPE_NutrientPasteGrinder</value>
+					</li>
+					<li Class="PatchOperationAdd">
+						<xpath>Defs</xpath>
+						<value>
+							<ThingDef ParentName="VT_GrinderParent_VNPE_NutrientPasteGrinder">
+								<defName>VT_NutrientPasteGrinderCompact</defName>
+								<label>nutrient paste grinder (1x2)</label>
+								<graphicData Inherit="False">
+									<texPath>VagrantTweaks/PasteGrinder/NutrientPasteGrinder1x2</texPath>
+									<graphicClass>Graphic_Multi</graphicClass>
+									<drawSize>(2,1)</drawSize>
+									<damageData>
+										<cornerTL>Damage/Corner</cornerTL>
+										<cornerTR>Damage/Corner</cornerTR>
+									</damageData>
+								</graphicData>
+								<size>(2,1)</size>
+								<rotatable>true</rotatable>
+								<defaultPlacingRot>North</defaultPlacingRot>
+							</ThingDef>
+						</value>
+					</li>
+				</operations>
+			</match>
+		</match>
+	</Operation>
+</Patch>

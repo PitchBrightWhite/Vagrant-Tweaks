@@ -3,37 +3,76 @@
 	<name>Vagrant Tweaks</name>
 	<author>Vagrant</author>
 	<packageId>vagrant.vagranttweaks</packageId>
-	<modVersion>1.1.1</modVersion>
+	<modVersion>1.2</modVersion>
 	<supportedVersions>
 		<li>1.7</li>
 	</supportedVersions>
-	<description>Configurable tweaks for Limbus Relic Weapons, Vanilla Gravship Expanded, [sbz] Gravship Storage and Dlc collaboration - Void universe, plus fixes for VPE Skipdoor Pathing Redux, Vanilla Expanded Framework and Playable Apocriton, and new content: a mechanoid (the bioticor) and a two-cell wall cooler and heater.
+	<description>Configurable tweaks for Limbus Relic Weapons, Vanilla Factions Expanded - Pirates, Vanilla Gravship Expanded, Vanilla Nutrient Paste Expanded, Vanilla Psycasts Expanded, Vanilla Recycling Expanded, [sbz] Gravship Storage, [sbz] Fridge and Dlc collaboration - Void universe, plus fixes for VPE Skipdoor Pathing Redux, Vanilla Expanded Framework and Playable Apocriton, and new content: a mechanoid (the bioticor) and a two-cell wall cooler and heater.
+
+With Combat Extended it also brings Combat Extended patches (formerly the separate Vagrant CE Patch, which should be removed) for its own content, Limbus Relic Weapons, Vanilla Gravship Expanded, Limbus Company: Gungnir, Vanilla Genetics Expanded - More Lab Stuff and Integrated Implants. Each one loads only while Combat Extended and its mod are active.
 
 Limbus Relic Weapons:
  - Fixes Laevateinn occasionally deleting itself when its seal reverts while it is stored (stockpile, shelf, caravan, transporter...).
  - Configurable Laevateinn charge build-up, unseal warmup and per-attack stats.
+ - Laevateinn special heat effects (toggle, applies immediately): the fully unsealed Laevateinn, on the map, wielded or in a pawn's inventory, heats its room by 600 heat per second with no limit and sets a random flammable cell or pawn within 7 tiles on fire every ~4 seconds (the wielder is spared; a pawn carrying it in their inventory is set on fire). Its wielder also gets a "Re-seal Laevateinn" button that turns it back into the fully sealed blade with its unseal progress reset.
+ - Glowing Laevateinn blade (toggle, applies immediately): each unsealed Laevateinn stage's blade glows dark red, stronger the fewer seals are left, in a drafted pawn's hands and lying on the ground (a look only; it doesn't light the area).
  - Configurable Dihui Star's Blade unsheathe warmup and per-attack stats.
  - Configurable Tiansha Star's Blade (Arayashiki) unsheathe warmup and per-attack stats.
+ - Glowing Tiansha Star's Blade (toggle, applies immediately): the unsheathed blade glows white with a bright pale blue halo in a drafted pawn's hands and lying on the ground (a look only; it doesn't light the area).
+ - Combat Extended: the per-attack stats above are not applied; the weapons keep the stats from Limbus Relic Weapons' own CE patch (charge build-up, warmups and the fixes still apply).
+ - Combat Extended: Dihui Star's Blade's point and edge, every Laevateinn attack, the Moonlit Azure Blade and Tiansha Star's Blade use CE's melee attack, so they get their CE armor penetration and ripostes work. Their on-hit effects are kept: Dihui's bladetrails, the Laevateinn's charge, the Moonlit Azure Blade's slash effect, sound and swing angle, Tiansha's Muga.
+ - Combat Extended: Tiansha Star's Blade gets CE attacks: unsheathed it keeps 100 damage, cuts through any armor, can't be parried and adds Flame 15 on every hit; the sheathed scabbard gets proper CE penetration instead of none. Dihui's sheathe slash, when deflected, uses 1 MPa instead of CE's 50 MPa fallback.
+ - Combat Extended: higher armor penetration. Laevateinn's sealed form pierces recon armor, its first unsealed form marine armor, its second cataphract armor and the final form more (edge 44 mm, point 61 mm); the Moonlit Azure Blade and Dihui Star's Blade (unsheathed) pierce recon armor. Measured against excellent-quality body armor.
+
+Limbus Company: Gungnir (Combat Extended only):
+ - Melee attacks rebalanced against the spear: each attack is CE's spear value times Gungnir / vanilla spear, then given enough armor penetration to pierce excellent-quality cataphract armor (speartip 37.6 mm, edge 36.4 mm, shaft 78 MPa).
+ - The harpoon throw gets the same damage and armor penetration scaling.
+ - CE bulk, parry bonus and equipped crit, parry and dodge offsets.
+
+Vanilla Factions Expanded - Pirates:
+ - Retextured hazard warcasket helmet (toggle, applies immediately): a gas-mask style helmet with a respirator snout fed by a tube, side filters and cheek guards wrapping round to the back. The warcasket colour tints the shell, the back of the head and the respirator; the cheek guards, side filters, rear bolts, collar and glass keep their own colour.
 
 Vanilla Gravship Expanded - Chapter 1:
  - Continuous vac roof (toggle): vac barrier roof borders outline the roofed area instead of every tile.
  - Configurable number of turrets and control radius for the gunner / operator subpersona cores.
  - Configurable point defense turret interception range.
- - Configurable gravhulk engine placement radius and substructure capacity.
+ - Configurable gravhulk, gravjumper and grav engine placement radius, substructure capacity and launch range (the engine's own range, on top of its thrusters, needs no fuel).
  - Slim agrocell and gravship capacitor frames (toggle): no light grey surround, standard black outline, so the floor stays visible.
  - Agrocells mimic VFE artificial ecosystem (toggle): trees, devilstrand and every other soil plant, at 350% fertility.
  - Scanner cluster can work indoors (toggle).
  - Fix: the scanner cluster keeps its scan target and progress when a save is loaded.
  - Mirrored compact benches (toggle, restart needed): right-click a two-cell compact bench in the build menu to build a mirrored version with the work spot on the other half.
  - Astronaut can haul and clean (toggle): the astronaut mechanoid fights fires first, then builds, then hauls, then cleans.
- - Astronaut fires beam repeater lasers (toggle, needs Odyssey): a built-in, invisible ranged weapon shooting one beam repeater laser per shot (0.2 s aim, 2.3 s cooldown, the charge cycler pistol's range and accuracy).
+ - Astronaut fires beam repeater lasers (toggle, needs Odyssey): a built-in, invisible ranged weapon shooting one beam repeater laser per shot (0.2 s aim, 2.3 s cooldown, the charge cycler pistol's range and accuracy). With Combat Extended it is a CE gun firing CE's mech beam repeater laser, without ammo.
+ - Combat Extended: the hunter mech gets a CE body shape (Humanoid, as CE gives the scyther and lancer); CE's own patch leaves it undefined.
 
 Vanilla Gravship Expanded - Chapter 2:
  - Draw airlock vac barrier (toggle): open, powered airlocks show the vac barrier forcefield, recolorable like standard vac barriers.
  - Configurable point defense interception range while a warcomputer is active.
+ - Configurable targeting console link range (the 3x1 console that links gravship artillery).
+ - Hellpod capacity multiplier (default 1x: 150 kg): multiplies how much a hellpod can carry; applies immediately.
+ - Combat Extended (on top of Vanilla Gravship CE Patch (Unofficial)): the exoworm, exopede, exoleech, moving exohive, exoworm knot and nullipede get a CE body shape, armor, melee attacks with sharp and blunt penetration, dodge, crit and parry, and armor durability, each scaled from CE's values for its closest vanilla creature.
+ - Combat Extended: the enemy defender turret becomes a CE turret firing ammo-free 5.56mm rounds, scaled from CE's mini-turret.
 
-[sbz] Gravship Storage:
- - Gravship Tier 1 shelves unit size buff (toggle): gravship shelves and glass shelves hold 6 stacks per tile.
+Vanilla Genetics Expanded - More Lab Stuff (Combat Extended only):
+ - The mecha-skin animal implant's armor and the rending plasteel claws are rescaled with the ratios CE's own Vanilla Genetics Expanded patch uses for mechanoid-tier implants.
+
+Integrated Implants (Combat Extended only, without Medical System Expansion 2):
+ - Re-applies CE's own stats for the night vision module and the arm blade, bionic claw, monowire, Zeus knuckles, plasma claw and laser arm blade implants. CE's patch stops before reaching them because Integrated Implants 1.7 removed implants it tries to delete first.
+
+Vanilla Nutrient Paste Expanded:
+ - 1x2 nutrient paste grinder (toggle, needs a restart): the grinder in two cells instead of nine, rotatable, with the same cost, power and grinding.
+
+Vanilla Psycasts Expanded:
+ - Timeskip meditation doesn't cause a psychic coma (toggle).
+ - Time reversal doesn't cause a psychic coma (toggle).
+
+Vanilla Recycling Expanded:
+ - Alloypack splitter speed multiplier (1x to 10x).
+
+[sbz] Storage:
+ - [sbz] Gravship Storage - Gravship Tier 1 shelves unit size buff (toggle): gravship shelves and glass shelves hold 6 stacks per tile.
+ - [sbz] Fridge - Single fridge unit stack capacity 5 (toggle): the 1x1 fridge holds 5 stacks instead of 2, drawn smaller, 3 on the top shelf and 2 on the bottom one.
 
 Dlc collaboration - Void universe:
  - Configurable number of void thrusters per gravship (default 2, original 1).
@@ -50,10 +89,14 @@ Playable Apocriton:
  - Fix: the personal shield generator implant's shield works like a shield belt (it also stays up while the apocriton is charging or shut down), except that ranged weapons can be used with it. Its charge and reset timer are saved under their own keys: Vanilla Expanded Framework's abilities comp uses the same save keys, and after a load the shield could pick up VEF's parked timer and stay "resetting" for hundreds of days, never blocking anything. A shield already stuck that way comes straight back up. Any extra built-in shield on the apocriton is disabled.
 
 Additions:
- - Bioticor (needs Biotech; toggle, needs a restart): a large worker mech gestated in the large mech gestator after High mechtech (5 gestation cycles; 250 steel, 8 components and a high subcore; bandwidth 4, speed 2.2, armor and health between a legionary's and a tunneler's), a copy of Alpha Mechs' geneticor with white vanilla-style plating. By starting priority it doctors (surgical inspection included), does research jobs (research benches, scanners, xenogerms, studying, hacking, and genetics work when Vanilla Genetics Expanded is loaded), cleans and hauls. Skill level 12, also used for its Medicine and Intellectual stats (tend quality, surgery success, research speed...).
+ - Bioticor (needs Biotech; toggle, needs a restart): a large worker mech gestated in the large mech gestator after High mechtech (5 gestation cycles; 250 steel, 8 components and a high subcore; bandwidth 4, speed 2.2, armor and health between a legionary's and a tunneler's), a copy of Alpha Mechs' geneticor with white vanilla-style plating. By starting priority it doctors (surgical inspection included), does research jobs (research benches, scanners, xenogerms, studying, hacking, and genetics work when Vanilla Genetics Expanded is loaded), cleans and hauls. Skill level 12, also used for its Medicine and Intellectual stats (tend quality, surgery success, research speed...). Its corpse can be brought back with Biotech's "resurrect heavy mechanoid". With Combat Extended it gets what CE gives the geneticor (body shape, head attack, carry and melee stats), with CE armor (33 MPa / 14 mm) and armor durability (1750) halfway between CE's legionary and tunneler.
  - Over-the-wall industrial cooler and wall-mounted industrial heater (toggle, needs a restart): two-cell temperature buildings that keep the wall. The cooler is built on top of two wall cells and cools one side; the heater is built on the two floor cells in front of a wall and heats them. Same cost, power, heating/cooling and research as Vanilla Temperature Expanded's industrial cooler and heater, without needing that mod.
+ - Tunnelers can use deep drills (needs Biotech; toggle, applies immediately): colony tunnelers also operate deep drills as part of their Mining work, at the same speed they mine.
+ - Cryptosleep casket has no interaction spot (toggle, applies immediately): the cell beside the casket stays free for other buildings; pawns enter it, carry others in and come out from any free cell next to it.
+ - Floor cryptosleep casket (toggle, needs a restart; needs Odyssey): the 1x2 cryptosleep casket set into the floor under a glass deck cover, so pawns can walk over it. Built from the Gravship tab (More), after basic gravtech and cryptosleep research.
+ - Orbital traders scale with colony wealth (toggle, off by default; applies to the next trade ship): orbital trade ships bring more silver, bigger stacks and more different goods at higher wealth. Three sliders (1-20), each multiplier = slider x colony wealth / 1,000,000, never below 1x: Silver Multiplier (default 10x: about 30,000 silver at 1 million wealth), Volume Multiplier (default 5x: stack sizes of goods), Variety Multiplier (default 3x: how many different item types per category, weapons/apparel picks, animal species and techprints). Single items (weapons, apparel, furniture, animals, slaves) are not made into bigger stacks.
 
-Every tweak lives in Mod Settings. Each mod is optional: tweaks for a mod that is not loaded are simply skipped.</description>
+Every tweak lives in Mod Settings. Each mod is optional: tweaks for a mod that is not loaded are simply skipped. Load after Combat Extended and the mods above.</description>
 	<modDependencies>
 		<li>
 			<packageId>brrainz.harmony</packageId>
@@ -69,9 +112,27 @@ Every tweak lives in Mod Settings. Each mod is optional: tweaks for a mod that i
 		<li>vanillaexpanded.gravship2</li>
 		<li>adaptive.storage.framework</li>
 		<li>sbz.GravshipStorage</li>
+		<li>sbz.NeatStorageFridge</li>
+		<li>vanillaexpanded.vnutriente</li>
+		<li>vanillaexpanded.vpsycastse</li>
+		<li>vanillaexpanded.recycling</li>
 		<li>HaiLuan.VoidUniverse</li>
 		<li>OskarPotocki.VanillaFactionsExpanded.Core</li>
+		<li>OskarPotocki.VFE.Pirates</li>
 		<li>yahvk.vpeskipdoorpathingredux</li>
 		<li>buttertoast.playableapocriton</li>
+		<li>CETeam.CombatExtended</li>
+		<li>you.vgecepatch.unofficial</li>
+		<li>OskarPotocki.VFE.Insectoid2</li>
+		<li>shapto.singularityframework</li>
+		<li>shapto.gungnir</li>
+		<li>VanillaExpanded.VGeneticsE</li>
+		<li>VanillaExpanded.VGeneticsEMoreLabStuff</li>
+		<li>lts.I</li>
 	</loadAfter>
+	<!-- Vagrant CE Patch's patches are part of this mod now; with both loaded they would apply twice (this mod then
+	     leaves its own copies off). -->
+	<incompatibleWith>
+		<li>vagrant.cepatch</li>
+	</incompatibleWith>
 </ModMetaData>

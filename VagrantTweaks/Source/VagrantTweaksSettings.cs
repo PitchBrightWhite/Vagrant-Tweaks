@@ -30,11 +30,24 @@ namespace VagrantTweaks
         /// <summary>True when the player has changed this tweak from its default.</summary>
         public bool IsChanged(string key) => values.ContainsKey(key);
 
+        // Settings-window sections the player collapsed (UI state only). The ids are saved: never rename one.
+        private List<string> collapsedSections = new List<string>();
+
+        public bool IsCollapsed(string section) => collapsedSections.Contains(section);
+
+        public void SetCollapsed(string section, bool collapsed)
+        {
+            if (!collapsed) collapsedSections.Remove(section);
+            else if (!collapsedSections.Contains(section)) collapsedSections.Add(section);
+        }
+
         public override void ExposeData()
         {
             base.ExposeData();
             Scribe_Collections.Look(ref values, "values", LookMode.Value, LookMode.Value);
             if (values == null) values = new Dictionary<string, float>();
+            Scribe_Collections.Look(ref collapsedSections, "collapsedSections", LookMode.Value);
+            if (collapsedSections == null) collapsedSections = new List<string>();
         }
     }
 }

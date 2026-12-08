@@ -1,0 +1,525 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Vagrant Tweaks: hazard warcasket helmet (Vanilla Factions Expanded - Pirates), south view
+     (front). 256x256, one texture. Source art for Textures/VagrantTweaks/HazardHelmet/HazardHelmet_south.png
+     and its colour mask HazardHelmet_southm.png; regenerate both with Source/Tools/GenHazardHelmetTextures.py,
+     which picks the mask's parts by the element ids below. -->
+<svg
+     width="256"
+     height="256"
+     viewBox="0 0 256 256"
+     version="1.1"
+     xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+     xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+     xmlns:xlink="http://www.w3.org/1999/xlink"
+     xmlns="http://www.w3.org/2000/svg"
+     xmlns:svg="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient
+       id="shell"
+       gradientUnits="userSpaceOnUse"
+       cx="128"
+       cy="92"
+       fx="128"
+       fy="84"
+       r="92">
+      <stop
+         offset="0"
+         stop-color="#ffffff"
+         id="stop1" />
+      <stop
+         offset="0.5"
+         stop-color="#f6f6f6"
+         id="stop2" />
+      <stop
+         offset="0.8"
+         stop-color="#d9d9d9"
+         id="stop3" />
+      <stop
+         offset="1"
+         stop-color="#b9b8b9"
+         id="stop4" />
+    </radialGradient>
+    <linearGradient
+       id="dark"
+       gradientUnits="objectBoundingBox"
+       x1="0"
+       y1="0"
+       x2="0"
+       y2="1">
+      <stop
+         offset="0"
+         stop-color="#5e5e5e"
+         id="stop7" />
+      <stop
+         offset="1"
+         stop-color="#434343"
+         id="stop8" />
+    </linearGradient>
+    <linearGradient
+       id="greyPart"
+       gradientUnits="userSpaceOnUse"
+       x1="58.428667"
+       y1="300.00599"
+       x2="58.428667"
+       y2="338.34785"
+       gradientTransform="scale(1.6494931,0.60624684)">
+      <stop
+         offset="0"
+         stop-color="#d2d1d2"
+         id="stop9" />
+      <stop
+         offset="0.55"
+         stop-color="#b5b3b5"
+         id="stop10" />
+      <stop
+         offset="1"
+         stop-color="#8f8e8f"
+         id="stop11" />
+    </linearGradient>
+    <linearGradient
+       id="canBody"
+       gradientUnits="userSpaceOnUse"
+       x1="72.9788"
+       y1="125.79607"
+       x2="109.73274"
+       y2="125.79607"
+       gradientTransform="scale(0.8670498,1.1533363)">
+      <stop
+         offset="0"
+         stop-color="#7d7c7d"
+         id="stop12" />
+      <stop
+         offset="1"
+         stop-color="#a3a2a3"
+         id="stop13" />
+    </linearGradient>
+    <linearGradient
+       id="canBodyR"
+       gradientUnits="userSpaceOnUse"
+       x1="222.27529"
+       y1="125.79607"
+       x2="185.52136"
+       y2="125.79607"
+       gradientTransform="scale(0.8670498,1.1533363)">
+      <stop
+         offset="0"
+         stop-color="#7d7c7d"
+         id="stop14" />
+      <stop
+         offset="1"
+         stop-color="#a3a2a3"
+         id="stop15" />
+    </linearGradient>
+    <radialGradient
+       id="canFace"
+       gradientUnits="objectBoundingBox"
+       cx="0.4"
+       cy="0.3"
+       r="0.8">
+      <stop
+         offset="0"
+         stop-color="#e2e1e2"
+         id="stop16" />
+      <stop
+         offset="0.6"
+         stop-color="#b5b3b5"
+         id="stop17" />
+      <stop
+         offset="1"
+         stop-color="#959495"
+         id="stop18" />
+    </radialGradient>
+    <clipPath
+       id="clipDome">
+      <path
+         d="M 128 61.5 C 115 61.5 106 63.5 99.5 69.5 C 99.5 69.5 85 88 85 88 C 82.6 96 81.2 107 80.6 118 C 79 150 101 179 128 180 C 155 179 177 150 175.4 118 C 174.8 107 173.4 96 171 88 C 171 88 156.5 69.5 156.5 69.5 C 150 63.5 141 61.5 128 61.5 Z"
+         id="path20" />
+    </clipPath>
+    <linearGradient
+       inkscape:collect="always"
+       xlink:href="#canFace"
+       id="linearGradient51"
+       x1="-57.605152"
+       y1="-55.131676"
+       x2="-57.605152"
+       y2="-38.216728"
+       gradientUnits="userSpaceOnUse"
+       gradientTransform="matrix(4.4874725,0,0,4.4890636,386.50153,390.21911)" />
+    <linearGradient
+       id="vtSideCanFace"
+       gradientUnits="objectBoundingBox"
+       x1="0.2"
+       y1="0"
+       x2="0.8"
+       y2="1">
+      <stop
+         offset="0"
+         stop-color="#b0afb0"
+         id="stop31" />
+      <stop
+         offset="1"
+         stop-color="#858485"
+         id="stop32" />
+    </linearGradient>
+    <linearGradient
+       inkscape:collect="always"
+       xlink:href="#dark"
+       id="linearGradient66"
+       gradientUnits="userSpaceOnUse"
+       x1="91.277826"
+       y1="83.713568"
+       x2="91.277826"
+       y2="145.48623"
+       gradientTransform="scale(0.71624937,1.3961618)" />
+    <linearGradient
+       inkscape:collect="always"
+       xlink:href="#dark"
+       id="linearGradient67"
+       gradientUnits="userSpaceOnUse"
+       x1="204.36693"
+       y1="83.713568"
+       x2="204.36693"
+       y2="145.48623"
+       gradientTransform="scale(0.71624937,1.3961618)" />
+  </defs>
+  <g
+     id="vtSheetSouth"
+     inkscape:label="South (front)"
+     inkscape:groupmode="layer"
+    >
+    <g
+       id="helmet"
+       inkscape:label="Helmet Front"
+       inkscape:groupmode="layer"
+       transform="matrix(0.87,0,0,0.87,16.64,22.465)"
+       style="display:inline">
+      <g
+         id="outline"
+         inkscape:label="Outline"
+         transform="matrix(1.0499412,0,0,1,-6.3924793,0)"
+         style="stroke-width:0.975927">
+        <path
+           d="m 128,61.5 c -13,0 -22,2 -28.5,8 0,0 -14.5,18.5 -14.5,18.5 -2.4,8 -3.8,19 -4.4,30 -1.6,32 20.4,61 47.4,62 27,-1 49,-30 47.4,-62 -0.6,-11 -2,-22 -4.4,-30 0,0 -14.5,-18.5 -14.5,-18.5 -6.5,-6 -15.5,-8 -28.5,-8 z"
+           fill="#000000"
+           stroke="#000000"
+           stroke-linejoin="round"
+           stroke-linecap="round"
+           stroke-width="15.7027"
+           id="path21" />
+        <path
+           d="M 66.5,118 H 86 l 3,18 c 6,14 13,24 19.5,30 v 36 h -12 C 86,195 72,181 66.5,174 Z"
+           fill="#000000"
+           stroke="#000000"
+           stroke-linejoin="round"
+           stroke-linecap="round"
+           stroke-width="15.7027"
+           id="path22" />
+        <path
+           d="M 189.5,118 H 170 l -3,18 c -6,14 -13,24 -19.5,30 v 36 h 12 c 10.5,-7 24.5,-21 30,-28 z"
+           fill="#000000"
+           stroke="#000000"
+           stroke-linejoin="round"
+           stroke-linecap="round"
+           stroke-width="15.7027"
+           id="path23" />
+        <path
+           d="m 76.64,146.23 c -5.71,-0.51 -11.12,7.87 -12.09,18.71 -0.97,10.85 2.86,20.06 8.57,20.57 0,0 8.39,0.78 8.66,0.82 5.71,0.51 11.12,-7.87 12.09,-18.72 0.97,-10.85 -2.86,-20.06 -8.57,-20.57 z"
+           fill="#000000"
+           stroke="#000000"
+           stroke-linejoin="round"
+           stroke-linecap="round"
+           stroke-width="15.7027"
+           id="path24" />
+        <path
+           d="m 179.36,146.23 c 5.71,-0.51 11.12,7.87 12.09,18.71 0.97,10.85 -2.86,20.06 -8.57,20.57 0,0 -8.39,0.78 -8.66,0.82 -5.71,0.51 -11.12,-7.87 -12.09,-18.72 -0.97,-10.85 2.86,-20.06 8.57,-20.57 z"
+           fill="#000000"
+           stroke="#000000"
+           stroke-linejoin="round"
+           stroke-linecap="round"
+           stroke-width="15.7027"
+           id="path25" />
+        <path
+           d="m 128,149 c -27.4,0 -26.9,18.5 -26.9,28.8 0,9.7 3.4,13.2 10.9,13.2 0,0 16,0 16,0 0,0 16,0 16,0 7.5,0 10.9,-3.5 10.9,-13.2 0,-10.3 0.5,-28.8 -26.9,-28.8 z"
+           fill="#000000"
+           stroke="#000000"
+           stroke-linejoin="round"
+           stroke-linecap="round"
+           stroke-width="15.7027"
+           id="path26" />
+        <path
+           d="m 100,183 h 56 q 2.5,0 2.5,2.5 v 16 q 0,2.5 -2.5,2.5 h -56 q -2.5,0 -2.5,-2.5 v -16 q 0,-2.5 2.5,-2.5 z"
+           fill="#000000"
+           stroke="#000000"
+           stroke-linejoin="round"
+           stroke-linecap="round"
+           stroke-width="15.7027"
+           id="path27" />
+      </g>
+      <g
+         id="cheeks"
+         inkscape:label="Cheek guards"
+         transform="matrix(1.0499412,0,0,1,-6.3924793,0)"
+         style="stroke-width:0.975927">
+        <path
+           d="M 66.5,118 H 86 l 3,18 c 6,14 13,24 19.5,30 v 36 h -12 C 86,195 72,181 66.5,174 Z"
+           fill="url(#dark)"
+           stroke="#000000"
+           stroke-linejoin="round"
+           stroke-linecap="round"
+           stroke-width="2.24463"
+           id="path28"
+           style="fill:url(#linearGradient66)" />
+        <path
+           d="M 189.5,118 H 170 l -3,18 c -6,14 -13,24 -19.5,30 v 36 h 12 c 10.5,-7 24.5,-21 30,-28 z"
+           fill="url(#dark)"
+           stroke="#000000"
+           stroke-linejoin="round"
+           stroke-linecap="round"
+           stroke-width="2.24463"
+           id="path29"
+           style="fill:url(#linearGradient67)" />
+      </g>
+      <g
+         id="g37"
+         inkscape:label="Shell"
+         transform="matrix(1.0499412,0,0,1,-6.3924793,0)"
+         style="stroke-width:0.975927">
+        <path
+           d="m 128,61.5 c -13,0 -22,2 -28.5,8 0,0 -14.5,18.5 -14.5,18.5 -2.4,8 -3.8,19 -4.4,30 -1.6,32 20.4,61 47.4,62 27,-1 49,-30 47.4,-62 -0.6,-11 -2,-22 -4.4,-30 0,0 -14.5,-18.5 -14.5,-18.5 -6.5,-6 -15.5,-8 -28.5,-8 z"
+           fill="url(#shell)"
+           stroke="#000000"
+           stroke-linejoin="round"
+           stroke-linecap="round"
+           stroke-width="2.24463"
+           id="path30"
+           style="fill:url(#shell)" />
+        <path
+           clip-path="url(#clipDome)"
+           d="M 81.2,104.5 C 88,95 97,83.5 106,80.5 112,79 120,79 128,79 c 8,0 16,0 22,1.5 9,3 18,14.5 24.8,24"
+           fill="none"
+           stroke="#c3c2c3"
+           stroke-width="5.61158"
+           transform="translate(0,2.6)"
+           id="path31" />
+        <g
+           clip-path="url(#clipDome)"
+           id="g36"
+           style="stroke-width:0.975927">
+          <path
+             d="M 108,80.4 105.8,57.5"
+             fill="none"
+             stroke="#c6c5c6"
+             stroke-width="1.79571"
+             transform="translate(-1.8)"
+             id="path33" />
+          <path
+             d="M 108.00224,80.066317 105.8,57.5"
+             fill="none"
+             stroke="#000000"
+             stroke-width="2.24463"
+             stroke-linecap="round"
+             id="path34"
+             sodipodi:nodetypes="cc" />
+          <path
+             d="m 148,80.4 2.2,-22.9"
+             fill="none"
+             stroke="#c6c5c6"
+             stroke-width="1.79571"
+             transform="translate(1.8)"
+             id="path35" />
+          <path
+             d="M 81.2,104.5 C 88,95 97,83.5 106,80.5 112,79 120,79 128,79 c 8,0 16,0 22,1.5 9,3 18,14.5 24.8,24"
+             fill="none"
+             stroke="#000000"
+             stroke-linejoin="round"
+             stroke-linecap="round"
+             stroke-width="2.24463"
+             id="path32"
+             style="display:inline" />
+          <path
+             d="M 148.18315,80.101361 150.2,57.5"
+             fill="none"
+             stroke="#000000"
+             stroke-width="2.24463"
+             stroke-linecap="round"
+             id="path36"
+             sodipodi:nodetypes="cc" />
+        </g>
+        <path
+           d="m 128,61.5 c -13,0 -22,2 -28.5,8 0,0 -14.5,18.5 -14.5,18.5 -2.4,8 -3.8,19 -4.4,30 -1.6,32 20.4,61 47.4,62 27,-1 49,-30 47.4,-62 -0.6,-11 -2,-22 -4.4,-30 0,0 -14.5,-18.5 -14.5,-18.5 -6.5,-6 -15.5,-8 -28.5,-8 z"
+           fill="none"
+           stroke="#000000"
+           stroke-linejoin="round"
+           stroke-linecap="round"
+           stroke-width="2.24463"
+           id="path37" />
+      </g>
+      <g
+         id="eyes"
+         inkscape:label="Eyes"
+         transform="matrix(1.0499412,0,0,1,-6.3924793,0)"
+         style="stroke-width:0.975927">
+        <path
+           d="m 92.56,110.86 c 0,0 -3.85,1.16 -4.03,4.49 -0.18,3.33 0,10.78 0,10.78 0,0 0,1.89 2.24,2.7 2.24,0.81 18.01,-2.37 18.01,-10.6 0,-8.36 -16.22,-7.37 -16.22,-7.37 z"
+           fill="#b5b3b5"
+           stroke="#000000"
+           stroke-width="1.46389"
+           stroke-linejoin="round"
+           id="path39" />
+        <path
+           d="m 95.08,112.18 c 0,0 -3.09,0.93 -3.24,3.59 -0.14,2.66 0,8.27 0,8.27 0,0 0,1.51 1.8,2.16 1.8,0.64 12.29,-1.8 14.45,-8.13 2.16,-6.32 -13.01,-5.89 -13.01,-5.89 z"
+           fill="#4f4f4f"
+           stroke="#000000"
+           stroke-width="1.46389"
+           stroke-linejoin="round"
+           id="path40" />
+        <path
+           d="m 163.44,110.86 c 0,0 3.85,1.16 4.03,4.49 0.18,3.33 0,10.78 0,10.78 0,0 0,1.89 -2.24,2.7 -2.24,0.81 -18.01,-2.37 -18.01,-10.6 0,-8.36 16.22,-7.37 16.22,-7.37 z"
+           fill="#b5b3b5"
+           stroke="#000000"
+           stroke-width="1.46389"
+           stroke-linejoin="round"
+           id="path41" />
+        <path
+           d="m 160.92,112.18 c 0,0 3.09,0.93 3.24,3.59 0.14,2.66 0,8.27 0,8.27 0,0 0,1.51 -1.8,2.16 -1.8,0.64 -12.29,-1.8 -14.45,-8.13 -2.16,-6.32 13.01,-5.89 13.01,-5.89 z"
+           fill="#4f4f4f"
+           stroke="#000000"
+           stroke-width="1.46389"
+           stroke-linejoin="round"
+           id="path42" />
+      </g>
+      <g
+         id="filters"
+         inkscape:label="Side filters"
+         transform="matrix(1.0499412,0,0,1,-6.3924793,0)"
+         style="stroke-width:0.975927">
+        <path
+           d="m 76.64,146.23 c -5.71,-0.51 -11.12,7.87 -12.09,18.71 -0.97,10.85 2.86,20.06 8.57,20.57 0,0 8.39,0.78 8.66,0.82 5.71,0.51 11.12,-7.87 12.09,-18.72 0.97,-10.85 -2.86,-20.06 -8.57,-20.57 z"
+           fill="url(#canBody)"
+           stroke="#000000"
+           stroke-linejoin="round"
+           stroke-linecap="round"
+           stroke-width="2.24463"
+           id="path43"
+           style="fill:url(#canBody)" />
+        <path
+           d="m 179.36,146.23 c 5.71,-0.51 11.12,7.87 12.09,18.71 0.97,10.85 -2.86,20.06 -8.57,20.57 0,0 -8.39,0.78 -8.66,0.82 -5.71,0.51 -11.12,-7.87 -12.09,-18.72 -0.97,-10.85 2.86,-20.06 8.57,-20.57 z"
+           fill="url(#canBodyR)"
+           stroke="#000000"
+           stroke-linejoin="round"
+           stroke-linecap="round"
+           stroke-width="2.24463"
+           id="path44"
+           style="fill:url(#canBodyR)" />
+        <ellipse
+           cx="91.095726"
+           cy="142.3634"
+           rx="8.9118023"
+           ry="18.490978"
+           transform="matrix(0.96395241,0.26607472,-0.09604478,0.99537701,0,0)"
+           fill="url(#vtSideCanFace)"
+           stroke="#000000"
+           stroke-linejoin="round"
+           stroke-linecap="round"
+           stroke-width="3.07452"
+           id="ellipse65-4"
+           style="display:inline;fill:#9d9c9d;fill-opacity:1;stroke:none;stroke-width:1.13024" />
+        <ellipse
+           cx="-167.12527"
+           cy="211.38858"
+           rx="8.9118023"
+           ry="18.490978"
+           transform="matrix(-0.96395241,0.26607472,0.09604478,0.99537701,0,0)"
+           fill="url(#vtSideCanFace)"
+           stroke="#000000"
+           stroke-linejoin="round"
+           stroke-linecap="round"
+           stroke-width="3.07452"
+           id="ellipse84"
+           style="display:inline;fill:#9d9c9d;fill-opacity:1;stroke:none;stroke-width:1.13024" />
+      </g>
+      <g
+         id="collar"
+         inkscape:label="Collar"
+         transform="matrix(1.0499412,0,0,1,-6.3924793,0)"
+         style="stroke-width:0.975927">
+        <path
+           d="m 100,183 h 56 q 2.5,0 2.5,2.5 v 16 q 0,2.5 -2.5,2.5 h -56 q -2.5,0 -2.5,-2.5 v -16 q 0,-2.5 2.5,-2.5 z"
+           fill="url(#greyPart)"
+           stroke="#000000"
+           stroke-linejoin="round"
+           stroke-linecap="round"
+           stroke-width="2.24463"
+           id="path45"
+           style="fill:url(#greyPart)" />
+        <line
+           x1="112"
+           y1="190"
+           x2="112"
+           y2="203"
+           stroke="#000000"
+           stroke-width="1.34678"
+           stroke-opacity="0.6"
+           id="line44" />
+        <line
+           x1="128"
+           y1="190"
+           x2="128"
+           y2="203"
+           stroke="#000000"
+           stroke-width="1.34678"
+           stroke-opacity="0.6"
+           id="line45" />
+        <line
+           x1="144"
+           y1="190"
+           x2="144"
+           y2="203"
+           stroke="#000000"
+           stroke-width="1.34678"
+           stroke-opacity="0.6"
+           id="line46" />
+      </g>
+      <g
+         id="respirator"
+         inkscape:label="Respirator"
+         transform="matrix(1.0499412,0,0,1,-6.3924793,0)"
+         style="stroke-width:0.975927">
+        <path
+           id="path10"
+           style="display:inline;fill:url(#linearGradient51);fill-opacity:1;stroke:#000000;stroke-width:2.91769;stroke-miterlimit:7.5;stroke-dasharray:none;stroke-opacity:1"
+           d="m 128,147.65415 c -29.460743,0 -27.21474,36.12123 -23.71376,38.59843 0,0 5.984,4.39893 23.71376,4.39893 17.72974,0 23.71379,-4.39893 23.71379,-4.39893 3.50095,-2.4772 5.74694,-38.59843 -23.71379,-38.59843 z"
+           sodipodi:nodetypes="zcscz" />
+        <path
+           d="m 108.09,177.77 c -0.03,5.47 2.57,6.22 19.91,6.22 17.34,0 19.94,-0.75 19.91,-6.22 0,0 0.95,-21.81 -19.91,-21.81 -20.86,0 -19.91,21.81 -19.91,21.81 z"
+           fill="#4f4f4f"
+           stroke="#000000"
+           stroke-linejoin="round"
+           stroke-linecap="round"
+           stroke-width="1.46389"
+           id="path47" />
+        <circle
+           cx="128"
+           cy="164"
+           r="3.3"
+           fill="#424242"
+           id="circle47"
+           style="stroke-width:0.975927" />
+        <circle
+           cx="120"
+           cy="174.60001"
+           r="3.3"
+           fill="#424242"
+           id="circle48"
+           style="stroke-width:0.975927" />
+        <circle
+           cx="136"
+           cy="174.60001"
+           r="3.3"
+           fill="#424242"
+           id="circle49"
+           style="stroke-width:0.975927" />
+      </g>
+    </g>
+  </g>
+</svg>

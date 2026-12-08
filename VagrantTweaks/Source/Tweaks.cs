@@ -132,6 +132,25 @@ namespace VagrantTweaks
             "laevateinn.unsealWarmup", "Unseal ability warmup (s)", 0f, 0f, 10f,
             "Applies to all three unseal abilities. Original mod: 0.3.");
 
+        // Read live by LaevateinnHeatPatches (every 250 ticks).
+        public static readonly BoolTweak LaevateinnSpecialHeat = new BoolTweak(
+            "laevateinn.specialHeatEffects", "Special heat effects", true,
+            "The fully unsealed Lævateinn, lying on the map, in a pawn's hands or in a pawn's inventory:\n" +
+            "- heats the room it is in by 600 heat per second (an industrial heater gives 63), with no temperature " +
+            "limit, so a closed room keeps getting hotter;\n" +
+            "- every ~4 seconds sets one random flammable cell or pawn within 7 tiles on fire. The wielder, the cell " +
+            "they stand in and what they wear or carry are spared.\n" +
+            "- in a pawn's inventory it does the same, and also sets the pawn carrying it on fire.\n\n" +
+            "Not in the original mod. Applies immediately. The \"Re-seal Lævateinn\" button on its wielder is always there.");
+
+        // Read live by LimbusGlowPatches (when drawing).
+        public static readonly BoolTweak LaevateinnGlowingBlade = new BoolTweak(
+            "laevateinn.glowingBlade", "Glowing blade", true,
+            "The blade of each unsealed Lævateinn stage (first seal, second seal, fully unsealed) glows dark red, stronger the fewer seals are left, in a " +
+            "drafted pawn's hands and lying on the ground. Only a look: it doesn't light up the area. Not shown while " +
+            "it is carried sheathed on the back, or on Adaptive Storage shelves that draw their items themselves.\n\n" +
+            "Not in the original mod. Applies immediately.");
+
         public static readonly List<AttackGroup> LaevateinnAttacks = new List<AttackGroup>
         {
             new AttackGroup("Sealed",
@@ -157,6 +176,14 @@ namespace VagrantTweaks
             new AttackGroup("Sheathed",
                 new AttackTweak("LRW_DihuiSheathed", 0, "scabbard", "Scabbard", 1.4f, 6f, -1f)),
         };
+
+        // Read live by LimbusGlowPatches (when drawing).
+        public static readonly BoolTweak TianshaGlowingBlade = new BoolTweak(
+            "arayashiki.glowingBlade", "Glowing blade", true,
+            "The unsheathed Tiansha Star's Blade glows white with a bright pale blue halo in a drafted pawn's hands and lying on the ground. " +
+            "Only a look: it doesn't light up the area. Not shown while it is sheathed, or on Adaptive Storage shelves that " +
+            "draw their items themselves.\n\n" +
+            "Not in the original mod. Applies immediately.");
 
         public static readonly FloatTweak ArayashikiUnsheatheWarmup = new FloatTweak(
             "arayashiki.unsheatheWarmup", "Unsheathe ability warmup (s)", 0.3f, 0f, 10f,
@@ -239,11 +266,50 @@ namespace VagrantTweaks
         public static readonly FloatTweak GravhulkFootprintRadius = new FloatTweak(
             "gravship.gravhulk.footprintRadius", "Placement radius", 23.9f, 1f, 79f,
             "Radius around the gravhulk engine in which substructure and grav field extenders can be placed. " +
-            "Vanilla gravship engine: 7.9. Max 79 (engine limit).");
+            "Original mod: 23.9. Max 79 (engine limit).");
 
         public static readonly FloatTweak GravhulkSubstructureSupport = new FloatTweak(
             "gravship.gravhulk.substructureSupport", "Substructure capacity", 500f, 1f, 100000f,
-            "How many substructure tiles the gravhulk engine can support (before facility bonuses).");
+            "How many substructure tiles the gravhulk engine can support (before facility bonuses). Original mod: 500.");
+
+        public static readonly FloatTweak GravhulkLaunchRange = new FloatTweak(
+            "gravship.gravhulk.launchRange", "Launch range", 0f, 0f, 10000f, LaunchRangeTooltip("gravhulk engine"));
+
+        public const string GravjumperEngineDef = "VGE_GravjumperEngine";
+
+        public static readonly FloatTweak GravjumperFootprintRadius = new FloatTweak(
+            "gravship.gravjumper.footprintRadius", "Placement radius", 7.9f, 1f, 79f,
+            "Radius around the gravjumper engine in which substructure and grav field extenders can be placed. " +
+            "Original mod: 7.9. Max 79 (engine limit).");
+
+        public static readonly FloatTweak GravjumperSubstructureSupport = new FloatTweak(
+            "gravship.gravjumper.substructureSupport", "Substructure capacity", 100f, 1f, 100000f,
+            "How many substructure tiles the gravjumper engine can support (before facility bonuses). Original mod: 100.");
+
+        public static readonly FloatTweak GravjumperLaunchRange = new FloatTweak(
+            "gravship.gravjumper.launchRange", "Launch range", 0f, 0f, 10000f, LaunchRangeTooltip("gravjumper engine"));
+
+        public const string GravEngineDef = "GravEngine";
+
+        public static readonly FloatTweak GravEngineFootprintRadius = new FloatTweak(
+            "gravship.gravEngine.footprintRadius", "Placement radius", 11.9f, 1f, 79f,
+            "Radius around the grav engine (Odyssey's, called \"gravship engine\" with this mod) in which substructure " +
+            "and grav field extenders can be placed. Original: 11.9 (set by Vanilla Gravship Expanded; Odyssey alone: " +
+            "18.9). Max 79 (engine limit).");
+
+        public static readonly FloatTweak GravEngineSubstructureSupport = new FloatTweak(
+            "gravship.gravEngine.substructureSupport", "Substructure capacity", 250f, 1f, 100000f,
+            "How many substructure tiles the grav engine can support (before facility bonuses). Original: 250 (set by " +
+            "Vanilla Gravship Expanded; Odyssey alone: 500).");
+
+        public static readonly FloatTweak GravEngineLaunchRange = new FloatTweak(
+            "gravship.gravEngine.launchRange", "Launch range", 0f, 0f, 10000f, LaunchRangeTooltip("grav engine"));
+
+        private static string LaunchRangeTooltip(string engine) =>
+            "How far (in world tiles) the " + engine + " can fly on its own, added to the range its thrusters give. " +
+            "This extra range needs no fuel: a trip uses up the free range first and only the rest costs fuel. The " +
+            "gravship still needs its thrusters, a fuel tank and controls to launch. Original: 0 (all range comes " +
+            "from thrusters). In orbit, range counts for fewer tiles, as for thrusters.";
 
         public const string PointDefenseTurretDef = "VGE_PointDefenseTurret";
 
@@ -258,6 +324,22 @@ namespace VagrantTweaks
             "Interception range (in tiles) of your point defense turrets while an active warcomputer is on the map. " +
             "It replaces the normal interception range set in the Chapter 1 section, and the turret shows it as a " +
             "green ring. Original mod: 19.9. Max 79 (game limit for range rings).");
+
+        // Chapter 2's 3x1 targeting console (VanillaGravshipExpanded2.Building_TargetingConsole).
+        public const string TargetingConsoleDef = "VGE_TargetingConsole";
+
+        public static readonly FloatTweak TargetingConsoleLinkRange = new FloatTweak(
+            "gravship2.targetingConsole.linkRange", "Targeting console: link range", 55f, 1f, 79f,
+            "How far (in tiles) a gravship artillery piece can be from the targeting console to be linked to it. " +
+            "Original mod: 55. Max 79 (game limit for range rings). Artillery already linked stays linked.");
+
+        // Chapter 2's hellpod warpod (a CompProperties_Transporter, massCapacity 150).
+        public const string HellpodDef = "VGE_Warpod_Hellpod";
+
+        public static readonly FloatTweak HellpodCapacityMultiplier = new FloatTweak(
+            "gravship2.hellpod.capacityMultiplier", "Hellpod capacity multiplier", 1f, 0.1f, 100f,
+            "Multiplies how much a hellpod can carry. Original mod: 1x, 150 kg; 2x is 300 kg. Applies immediately, " +
+            "also to hellpods that are already built or being loaded.");
 
         public const string AgrocellDef = "VGE_Agrocell";
         public const string GravshipCapacitorDef = "VGE_GravshipCapacitor";
@@ -311,6 +393,17 @@ namespace VagrantTweaks
             "Descriptions and item layout are updated to match. Shelves that are already built pick up the new " +
             "capacity when the save is reloaded; if you turn this off, stacks over the old limit are hauled away.");
 
+        // [sbz] Fridge (sbz.NeatStorageFridge): the 1x1 "fridge" holds 2 stacks.
+        public const string SbzFridgeDef = "sbz_Fridge";
+        public const int SbzFridgeStacks = 5;
+
+        public static readonly BoolTweak SbzFridgeFiveStacks = new BoolTweak(
+            "sbzFridge.fridgeFiveStacks", "Single fridge unit stack capacity 5", true,
+            "The single (1x1) fridge holds 5 stacks instead of 2. Its description is updated, and the stacks are drawn " +
+            "smaller, 3 on the top shelf and 2 on the bottom one, so they fit inside the fridge. Fridges that are " +
+            "already built pick up the new capacity when the save is reloaded; if you turn this off, stacks over the " +
+            "old limit are hauled away.");
+
         // ───────────────────────── Dlc collaboration - Void universe ─────────────────────────
 
         public const string VoidThrusterDef = "UV_VoidThruster";
@@ -335,6 +428,63 @@ namespace VagrantTweaks
         // ───────────────────────── Playable Apocriton ─────────────────────────
 
         public const string ApocritonDef = "PA_Apocriton";
+
+        // ───────────────────────── Vanilla Factions Expanded - Pirates ─────────────────────────
+
+        public const string HazardHelmetDef = "VFEP_WarcasketHelmet_Hazard";
+
+        // Read live by HazardHelmetPatches, so it applies without a restart.
+        public static readonly BoolTweak HazardHelmetRetexture = new BoolTweak(
+            "vfep.hazardHelmet.retexture", "Retexture the hazard warcasket helmet", true,
+            "Replaces the hazard warcasket helmet's art (front, side and back, and its item icon) with a gas-mask " +
+            "style helmet: a respirator snout fed by a tube, side filters and cheek guards wrapping round to the back. " +
+            "The warcasket colour tints the shell, the back of the head and the respirator; the cheek guards, side " +
+            "filters, rear bolts, collar and glass keep their own colour. Stats are unchanged. Applies immediately, also to " +
+            "helmets already worn.");
+
+        // ───────────────────────── Vanilla Nutrient Paste Expanded ─────────────────────────
+
+        public const string PasteGrinder1x2Def = "VT_NutrientPasteGrinderCompact";
+
+        // Read at load by Patches/PasteGrinder1x2.xml (PatchOperationTweakEnabled), so a change needs a restart.
+        public static readonly BoolTweak PasteGrinder1x2Enabled = new BoolTweak(
+            "vnpe.pasteGrinder1x2.enabled", "1x2 nutrient paste grinder", true,
+            "Adds \"nutrient paste grinder (1x2)\" to the pipe networks build menu, next to the 3x3 grinder: the same " +
+            "machine in two cells, rotatable. Same cost, power, research and grinding speed as the original; hoppers " +
+            "and paste pipes connect to any cell next to it.\n\n" +
+            "Takes effect after restarting RimWorld. Turning it off removes the building from the game: built ones in a " +
+            "save are lost when it loads.");
+
+        // Retired key, never reuse: "vnpe.hiddenPastePipe.enabled" (the hidden paste pipe toggle, removed 2026-12-06).
+
+        // ───────────────────────── Vanilla Psycasts Expanded ─────────────────────────
+
+        public const string TimeskipMeditationDef = "VPE_TimeskipMeditation";
+        public const string TimeReversalDef = "VPE_TimeReversal";
+
+        // Read live by PsycastComaPatches, so they apply without a restart.
+        public static readonly BoolTweak TimeskipMeditationNoComa = new BoolTweak(
+            "vpe.timeskipMeditation.noComa", "Timeskip meditation doesn't cause a psychic coma", true,
+            "The Chronopath's timeskip meditation no longer puts the caster in a psychic coma (original: 24 hours, " +
+            "scaled by psychic sensitivity). It still ages the caster by 5 years, grants psycast experience and " +
+            "refills psyfocus. The psycast's description and its coma line are updated to match. Applies immediately.");
+
+        public static readonly BoolTweak TimeReversalNoComa = new BoolTweak(
+            "vpe.timeReversal.noComa", "Time reversal doesn't cause a psychic coma", true,
+            "The Chronopath's time reversal (ages the caster by 5 years, de-ages the target by 10) no longer puts the " +
+            "caster in a psychic coma (original: 12 hours, scaled by psychic sensitivity). The psycast's description " +
+            "and its coma line are updated to match. Applies immediately.");
+
+        // ───────────────────────── Vanilla Recycling Expanded ─────────────────────────
+
+        public const string AlloypackSplitterDef = "VRecyclingE_AlloypackSplitter";
+
+        public static readonly FloatTweak AlloypackSplitterSpeed = new FloatTweak(
+            "vre.alloypackSplitter.speedMultiplier", "Alloypack splitter speed multiplier", 1f, 1f, 10f,
+            "How many times faster the alloypack splitter turns each stabilized alloypack into steel, plasteel and " +
+            "gold. Original mod: 1x, 15000 ticks (6 in-game hours) per alloypack; 10x makes it 1500 ticks (36 " +
+            "minutes). The output per alloypack and the power use stay the same. Applies immediately, also to " +
+            "splitters that are already working.");
 
         // ───────────────────────── Vagrant Tweaks - Additions ─────────────────────────
 
@@ -365,6 +515,69 @@ namespace VagrantTweaks
             "cooler and heater, but they don't need that mod.\n\n" +
             "Takes effect after restarting RimWorld. Turning it off removes both buildings from the game: built ones " +
             "in a save are lost when it loads.");
+
+        public const string TunnelerDef = "Mech_Tunneler";
+
+        // Read live by TunnelerPatches, so it applies without a restart.
+        public static readonly BoolTweak TunnelerDeepDrills = new BoolTweak(
+            "additions.tunneler.deepDrills", "Tunnelers can use deep drills", true,
+            "Colony tunnelers also operate deep drills, as part of their Mining work. Vanilla lets mechs mine but " +
+            "marks deep drilling as work mechs can't do.\n\n" +
+            "They drill at the same speed they mine, with full yield. Needs Biotech. Applies immediately.");
+
+        public const string CryptosleepCasketDef = "CryptosleepCasket";
+
+        public static readonly BoolTweak CasketNoInteractionSpot = new BoolTweak(
+            "additions.cryptosleepCasket.noInteractionSpot", "Cryptosleep casket has no interaction spot", true,
+            "The cryptosleep casket no longer reserves the cell beside it, so other buildings can be placed there. " +
+            "Pawns still enter it and carry others into it from any free cell next to it, and sleepers come out " +
+            "there too.\n\nThe regular cryptosleep casket and the floor cryptosleep casket, not the ship's. Applies immediately.");
+
+        public const string FloorCryptosleepCasketDef = "VT_FloorCryptosleepCasket";
+
+        // Read at load by Patches/FloorCryptosleepCasket.xml (PatchOperationTweakEnabled), so a change needs a restart.
+        public static readonly BoolTweak FloorCryptosleepCasketEnabled = new BoolTweak(
+            "additions.floorCryptosleepCasket.enabled", "Floor cryptosleep casket", true,
+            "Adds \"floor cryptosleep casket\" to the Gravship build menu (under More; the Odyssey menu without " +
+            "Vanilla Gravship Expanded): the same 1x2 casket set into the floor under a glass deck cover, so pawns " +
+            "can walk over it (like the floor-mounted gravship shield generators). Needs Odyssey, and the basic " +
+            "gravtech and cryptosleep research. Same cost and use as the original.\n\n" +
+            "Takes effect after restarting RimWorld. Turning it off removes the building from the game: built ones in a " +
+            "save are lost when it loads, along with anyone sleeping in them.");
+
+        // Read when an orbital trade ship arrives (OrbitalTraderPatches), so it applies to the next ship.
+        public static readonly BoolTweak OrbitalTraderScaling = new BoolTweak(
+            "additions.orbitalTraderScaling.enabled", "Orbital trader goods and silver scale with colony wealth", false,
+            "Orbital trade ships bring more silver, bigger stacks and more different goods the richer the colony is. " +
+            "Normally they carry 2000-4000 silver whatever your wealth.\n\n" +
+            "Each multiplier below = its slider x colony wealth / 1,000,000, never below 1x. Colony wealth is the " +
+            "total wealth of the map the ship arrives at (the History tab number).\n\n" +
+            "Ships already in orbit keep their stock; applies to ships that arrive from now on. Off by default.");
+
+        // Was the single scaling factor before the split into three sliders; kept as the silver slider (never rename).
+        public static readonly FloatTweak OrbitalTraderScalingFactor = new FloatTweak(
+            "additions.orbitalTraderScaling.factor", "Silver Multiplier", 10f, 1f, 20f,
+            "The silver multiplier for traders per million wealth: silver x (this x colony wealth / 1,000,000), never " +
+            "below 1x.\n\n" +
+            "10 (default): 1x up to 100,000 wealth, 5x at 500,000, 10x at 1,000,000 (about 30,000 silver), 20x at " +
+            "2,000,000.\n1: 1x up to 1,000,000, 2x at 2,000,000.");
+
+        public static readonly FloatTweak OrbitalTraderVolumeFactor = new FloatTweak(
+            "additions.orbitalTraderScaling.volumeFactor", "Volume Multiplier", 5f, 1f, 20f,
+            "The factor on the amount stock items grow in quantity per million wealth: every stack the trader sells " +
+            "(resources, food, drugs, medicine, components, ...) x (this x colony wealth / 1,000,000), never below " +
+            "1x.\n\n" +
+            "5 (default): 1x up to 200,000 wealth, 5x at 1,000,000, 10x at 2,000,000.\n\n" +
+            "Single items (weapons, apparel, furniture, animals, slaves) are not stacks and stay as generated.");
+
+        public static readonly FloatTweak OrbitalTraderVarietyFactor = new FloatTweak(
+            "additions.orbitalTraderScaling.varietyFactor", "Variety Multiplier", 3f, 1f, 20f,
+            "The multiplier of the amount of unique items sold per million wealth: this x colony wealth / 1,000,000, " +
+            "never below 1x. It multiplies how many different item types the trader rolls in each category (raw " +
+            "food, drugs, textiles, ...), how many weapons, apparel and other single items it brings, how many " +
+            "animal species and how many techprints. Limited by how many different items exist in each " +
+            "category.\n\n" +
+            "3 (default): 1x up to about 333,000 wealth, 3x at 1,000,000, 6x at 2,000,000.");
 
         public static BoolTweak FindBool(string key)
         {

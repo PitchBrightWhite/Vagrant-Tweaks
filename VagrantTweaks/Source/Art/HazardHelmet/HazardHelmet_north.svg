@@ -1,0 +1,356 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Vagrant Tweaks: hazard warcasket helmet (Vanilla Factions Expanded - Pirates), north view
+     (back). 256x256, one texture. Source art for Textures/VagrantTweaks/HazardHelmet/HazardHelmet_north.png
+     and its colour mask HazardHelmet_northm.png; regenerate both with Source/Tools/GenHazardHelmetTextures.py,
+     which picks the mask's parts by the element ids below. -->
+<svg
+     width="256"
+     height="256"
+     viewBox="0 0 256 256"
+     version="1.1"
+     xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+     xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+     xmlns:xlink="http://www.w3.org/1999/xlink"
+     xmlns="http://www.w3.org/2000/svg"
+     xmlns:svg="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient
+       id="vtBackShell"
+       gradientUnits="userSpaceOnUse"
+       cx="582.045"
+       cy="88"
+       fx="574"
+       fy="80"
+       r="62">
+      <stop
+         offset="0"
+         stop-color="#ffffff"
+         id="stop39" />
+      <stop
+         offset="0.5"
+         stop-color="#f6f6f6"
+         id="stop40" />
+      <stop
+         offset="0.8"
+         stop-color="#d9d9d9"
+         id="stop41" />
+      <stop
+         offset="1"
+         stop-color="#b9b8b9"
+         id="stop42" />
+    </radialGradient>
+    <radialGradient
+       id="vtBackHead"
+       gradientUnits="userSpaceOnUse"
+       cx="572"
+       cy="92"
+       r="72">
+      <stop
+         offset="0"
+         stop-color="#666666"
+         id="stop43" />
+      <stop
+         offset="1"
+         stop-color="#454545"
+         id="stop44" />
+    </radialGradient>
+    <linearGradient
+       id="vtBackDark"
+       gradientUnits="userSpaceOnUse"
+       x1="0"
+       y1="118"
+       x2="0"
+       y2="194">
+      <stop
+         offset="0"
+         stop-color="#686868"
+         id="stop45" />
+      <stop
+         offset="1"
+         stop-color="#474747"
+         id="stop46" />
+    </linearGradient>
+    <linearGradient
+       id="vtBackSpine"
+       gradientUnits="userSpaceOnUse"
+       x1="0"
+       y1="74"
+       x2="0"
+       y2="155">
+      <stop
+         offset="0"
+         stop-color="#3b3b3b"
+         id="stop47" />
+      <stop
+         offset="1"
+         stop-color="#2c2c2c"
+         id="stop48" />
+    </linearGradient>
+    <linearGradient
+       id="vtBackBoltFace"
+       gradientUnits="objectBoundingBox"
+       x1="0.2"
+       y1="0"
+       x2="0.8"
+       y2="1">
+      <stop
+         offset="0"
+         stop-color="#b0afb0"
+         id="stop49" />
+      <stop
+         offset="1"
+         stop-color="#858485"
+         id="stop50" />
+    </linearGradient>
+    <clipPath
+       id="vtBackClipHead">
+      <path
+         d="M 540.215,117.402 C 545.149,78.429 572.786,75.006 582.045,74.981 C 591.304,75.006 618.941,78.429 623.875,117.402 L 641.16,117.402 L 640.83,149.691 L 582.045,179.576 L 523.26,149.691 L 522.93,117.402 Z"
+         id="path50" />
+    </clipPath>
+    <clipPath
+       id="vtBackClipSpine">
+      <path
+         d="M 572.03,73.82 L 570.89,107.03 L 561.01,119.1 L 570.7,154.54 H 593.39 L 603.08,119.1 L 593.2,107.03 L 592.06,73.82 Z"
+         id="path51" />
+    </clipPath>
+    <linearGradient
+       inkscape:collect="always"
+       xlink:href="#vtBackBoltFace"
+       id="linearGradient88"
+       gradientUnits="userSpaceOnUse"
+       x1="-740.38515"
+       y1="-46.348552"
+       x2="-731.57678"
+       y2="-31.667944"
+       gradientTransform="matrix(0.68938473,0,0,1.2704607,-34.772624,-3.3964634)" />
+    <linearGradient
+       inkscape:collect="always"
+       xlink:href="#vtBackBoltFace"
+       id="linearGradient89"
+       gradientUnits="userSpaceOnUse"
+       gradientTransform="matrix(0.68938473,0,0,1.2704607,-34.772624,-3.3964634)"
+       x1="-740.38515"
+       y1="-46.348552"
+       x2="-731.57678"
+       y2="-31.667944" />
+  </defs>
+  <g
+     id="vtSheetNorth"
+     inkscape:label="North (back)"
+     inkscape:groupmode="layer"
+     transform="translate(128 76) scale(0.982785) translate(-582.045 -67.398)">
+    <g
+       id="vtBack"
+       inkscape:label="Back profile (touched up)">
+      <g
+         id="vtBackOutline"
+         inkscape:label="Outline">
+        <path
+           d="M 582.045,67.398 C 570.859,67.429 537.05,69.364 532.037,121.707 H 632.053 C 627.04,69.364 593.231,67.429 582.045,67.398 Z"
+           fill="#000"
+           stroke="#000"
+           stroke-linejoin="round"
+           stroke-linecap="round"
+           stroke-width="14.245"
+           id="path64" />
+        <path
+           d="M 540.215,117.402 C 545.149,78.429 572.786,75.006 582.045,74.981 C 591.304,75.006 618.941,78.429 623.875,117.402 L 641.16,117.402 L 640.83,149.691 L 582.045,179.576 L 523.26,149.691 L 522.93,117.402 Z"
+           fill="#000"
+           stroke="#000"
+           stroke-linejoin="round"
+           stroke-linecap="round"
+           stroke-width="14.245"
+           id="path67" />
+        <path
+           d="M 540.07,124.94 C 530.96,147.29 524.42,140.75 520.776,153.5 C 518.016,163.161 520.2,177.25 521.42,182.15 L 526.5,186 L 637.59,186 L 642.67,182.15 C 643.89,177.25 646.074,163.161 643.314,153.5 C 639.67,140.75 633.13,147.29 624.02,124.94 L 621.79,121.2 L 603.08,119.1 L 561.01,119.1 L 542.3,121.2 Z"
+           fill="#000"
+           stroke="#000"
+           stroke-linejoin="round"
+           stroke-linecap="round"
+           stroke-width="14.245"
+           id="path68" />
+        <path
+           d="M 521.6,181.65 L 533.36,193.57 H 630.73 L 642.49,181.65 Z"
+           fill="#000"
+           stroke="#000"
+           stroke-linejoin="round"
+           stroke-linecap="round"
+           stroke-width="14.245"
+           id="path69" />
+        <g
+           id="g70">
+          <ellipse
+             cx="-544.89301"
+             cy="-51.851387"
+             rx="6.0755386"
+             ry="11.392494"
+             transform="matrix(-0.99101584,-0.13374457,0.05061954,-0.99871801,0,0)"
+             fill="#000"
+             stroke="#000"
+             stroke-linejoin="round"
+             stroke-linecap="round"
+             stroke-width="14.245"
+             id="ellipse69" />
+          <ellipse
+             cx="-542.14667"
+             cy="-52.95491"
+             rx="5.4070983"
+             ry="9.9646912"
+             transform="matrix(-0.9913044,-0.13158868,0.05146186,-0.99867496,0,0)"
+             fill="#000"
+             stroke="#000"
+             stroke-linejoin="round"
+             stroke-linecap="round"
+             stroke-width="14.245"
+             id="ellipse70" />
+        </g>
+        <g
+           transform="matrix(-1,0,0,1,1164.090,0)"
+           id="g72">
+          <ellipse
+             cx="-544.89301"
+             cy="-51.851387"
+             rx="6.0755386"
+             ry="11.392494"
+             transform="matrix(-0.99101584,-0.13374457,0.05061954,-0.99871801,0,0)"
+             fill="#000"
+             stroke="#000"
+             stroke-linejoin="round"
+             stroke-linecap="round"
+             stroke-width="14.245"
+             id="ellipse71" />
+          <ellipse
+             cx="-542.14667"
+             cy="-52.95491"
+             rx="5.4070983"
+             ry="9.9646912"
+             transform="matrix(-0.9913044,-0.13158868,0.05146186,-0.99867496,0,0)"
+             fill="#000"
+             stroke="#000"
+             stroke-linejoin="round"
+             stroke-linecap="round"
+             stroke-width="14.245"
+             id="ellipse72" />
+        </g>
+      </g>
+      <path
+         d="M 582.045,67.398 C 570.859,67.429 537.05,69.364 532.037,121.707 H 632.053 C 627.04,69.364 593.231,67.429 582.045,67.398 Z"
+         fill="url(#vtBackShell)"
+         inkscape:label="Crown"
+         id="path72" />
+      <path
+         d="M 540.215,117.402 C 545.149,78.429 572.786,75.006 582.045,74.981 C 591.304,75.006 618.941,78.429 623.875,117.402 L 641.16,117.402 L 640.83,149.691 L 582.045,179.576 L 523.26,149.691 L 522.93,117.402 Z"
+         fill="url(#vtBackHead)"
+         inkscape:label="BackHead"
+         id="path73" />
+      <path
+         d="M 520.776,153.5 C 524.42,140.75 530.96,147.29 540.07,124.94 L 542.3,121.2 L 561.01,119.1 L 603.08,119.1 L 621.79,121.2 L 624.02,124.94 C 633.13,147.29 639.67,140.75 643.314,153.5"
+         fill="none"
+         stroke="#000"
+         stroke-opacity="0.3"
+         stroke-width="5.088"
+         stroke-linejoin="round"
+         clip-path="url(#vtBackClipHead)"
+         id="path74" />
+      <path
+         d="M 540.07,124.94 C 530.96,147.29 524.42,140.75 520.776,153.5 C 518.016,163.161 520.2,177.25 521.42,182.15 L 526.5,186 L 637.59,186 L 642.67,182.15 C 643.89,177.25 646.074,163.161 643.314,153.5 C 639.67,140.75 633.13,147.29 624.02,124.94 L 621.79,121.2 L 603.08,119.1 L 561.01,119.1 L 542.3,121.2 Z"
+         fill="url(#vtBackDark)"
+         inkscape:label="Bulge"
+         id="path75" />
+      <path
+         d="M 521.6,181.65 L 533.36,193.57 H 630.73 L 642.49,181.65 Z"
+         fill="url(#vtBackDark)"
+         inkscape:label="Lip"
+         id="path76" />
+      <g
+         clip-path="url(#vtBackClipHead)"
+         inkscape:label="Spine"
+         id="g80">
+        <path
+           d="m 572.03,73.82 -1.14,33.21 -9.88,12.07 9.69,35.44 h 22.69 l 9.69,-35.44 -9.88,-12.07 -1.14,-33.21 z"
+           fill="url(#vtBackSpine)"
+           id="path78"
+           style="display:inline" />
+        <g
+           clip-path="url(#vtBackClipSpine)"
+           id="g79"
+           style="display:inline">
+          <path
+             d="m 572.03,73.82 -1.14,33.21 -9.88,12.07 9.69,35.44 h 22.69 l 9.69,-35.44 -9.88,-12.07 -1.14,-33.21 z"
+             fill="none"
+             stroke="#000000"
+             stroke-opacity="0.35"
+             stroke-width="3.053"
+             stroke-linejoin="round"
+             transform="translate(0,1.018)"
+             id="path79"
+             style="display:inline" />
+        </g>
+      </g>
+      <g
+         id="g81">
+        <ellipse
+           cx="-544.89301"
+           cy="-51.851387"
+           rx="6.0755386"
+           ry="11.392494"
+           transform="matrix(-0.99101584,-0.13374457,0.05061954,-0.99871801,0,0)"
+           fill="#7d7c7d"
+           stroke="#000"
+           stroke-width="1.323"
+           stroke-linejoin="round"
+           id="ellipse80" />
+        <ellipse
+           cx="-542.14667"
+           cy="-52.95491"
+           rx="5.0602937"
+           ry="9.3255682"
+           transform="matrix(-0.9913044,-0.13158868,0.05146186,-0.99867496,0,0)"
+           fill="url(#vtBackBoltFace)"
+           stroke="#000"
+           stroke-width="1.323"
+           stroke-linejoin="round"
+           id="ellipse81"
+           style="fill:url(#linearGradient88);stroke:none;stroke-width:1.32288;stroke-dasharray:none" />
+        <path
+           id="ellipse87"
+           d="M -544.10028 -40.557211 A 6.0755386 11.392494 0 0 0 -542.02169 -41.832501 A 5.4080476 9.9654137 0.12092823 0 0 -536.79088 -51.787961 A 5.4080476 9.9654137 0.12092823 0 0 -541.8392 -61.698113 A 6.0755386 11.392494 0 0 0 -544.89207 -63.243355 A 6.0755386 11.392494 0 0 0 -550.96796 -51.851449 A 6.0755386 11.392494 0 0 0 -544.89339 -40.45896 A 6.0755386 11.392494 0 0 0 -544.10028 -40.557211 z "
+           transform="matrix(-0.99101584,-0.13374457,0.05061954,-0.99871801,0,0)"
+           style="fill:none;stroke:#000000;stroke-opacity:1" />
+      </g>
+      <g
+         id="g89"
+         transform="matrix(-1,0,0,1,1164.3479,0)">
+        <ellipse
+           cx="-544.89301"
+           cy="-51.851387"
+           rx="6.0755386"
+           ry="11.392494"
+           transform="matrix(-0.99101584,-0.13374457,0.05061954,-0.99871801,0,0)"
+           fill="#7d7c7d"
+           stroke="#000000"
+           stroke-width="1.323"
+           stroke-linejoin="round"
+           id="ellipse88" />
+        <ellipse
+           cx="-542.14667"
+           cy="-52.95491"
+           rx="5.0602937"
+           ry="9.3255682"
+           transform="matrix(-0.9913044,-0.13158868,0.05146186,-0.99867496,0,0)"
+           fill="url(#vtBackBoltFace)"
+           stroke="#000"
+           stroke-width="1.323"
+           stroke-linejoin="round"
+           id="ellipse89"
+           style="fill:url(#linearGradient89);stroke:none;stroke-width:1.32288;stroke-dasharray:none" />
+        <path
+           id="path89"
+           d="m -544.10028,-40.557211 a 6.0755386,11.392494 0 0 0 2.07859,-1.27529 5.4080476,9.9654137 0.12092823 0 0 5.23081,-9.95546 5.4080476,9.9654137 0.12092823 0 0 -5.04832,-9.910152 6.0755386,11.392494 0 0 0 -3.05287,-1.545242 6.0755386,11.392494 0 0 0 -6.07589,11.391906 6.0755386,11.392494 0 0 0 6.07457,11.392489 6.0755386,11.392494 0 0 0 0.79311,-0.09825 z"
+           transform="matrix(-0.99101584,-0.13374457,0.05061954,-0.99871801,0,0)"
+           style="fill:none;stroke:#000000;stroke-opacity:1" />
+      </g>
+    </g>
+  </g>
+</svg>
