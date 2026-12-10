@@ -9,6 +9,8 @@ and every target mod is optional: if it isn't loaded, its tweaks are skipped sil
 ```
 Vagrant-Tweaks/              ← this repo (git, branch main, remote origin on GitHub)
 ├─ CLAUDE.md                 ← this guide (not part of the mod)
+├─ CHANGELOG.md              ← per-release changelog (from 1.2 on)
+├─ TODO.md                   ← the user's todo list (the only one: keep todo items here, not in memory)
 ├─ docs/feature-notes.md     ← detailed per-feature notes (not part of the mod)
 ├─ .gitignore / .gitattributes
 └─ VagrantTweaks/            ← the mod itself; this folder is what RimWorld loads
@@ -52,7 +54,7 @@ The game runs the **installed copy** at
 - **1.1.1** (the user's choice, commit `09a2d6e`, tagged `v1.1.1`) adds the over-the-wall industrial cooler /
   wall-mounted industrial heater, the mirrored compact benches, the astronaut's hauling and cleaning, and the
   astronaut's beam repeater weapon. The user tested all four in-game with no issues.
-- **1.2** (the user's choice, set 2026-12-08, not committed or tagged yet) adds everything since 1.1.1: the Combat
+- **1.2** (the user's choice, commit `3ae4d91`, tagged `v1.2` on the follow-up commit that adds `CHANGELOG.md`) adds everything since 1.1.1: the Combat
   Extended patches moved in from Vagrant CE Patch (with the armor-tier penetration), the glowing Limbus blades,
   Laevateinn heat and re-seal, orbital traders scaling with wealth, the hazard warcasket helmet, the floor cryptosleep
   casket and casket without interaction spot, the 1x2 paste grinder, the [sbz] fridge layout, the hellpod capacity,
