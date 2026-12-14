@@ -3,93 +3,6 @@
 <Patch>
 	<!-- Limbus Relic Weapons: Dihui, Laevateinn, Moonlit Azure Blade and Tiansha Star's Blade under CE. Loads after Limbus Relic Weapons' own CE patch. -->
 
-	<!-- LRW_LaevateinnFirst "unsealed edge": 28.6 mm / 120 MPa (was no sharp / 120 MPa in Limbus' CE patch) -->
-	<Operation Class="PatchOperationConditional">
-		<xpath>Defs/ThingDef[defName="LRW_LaevateinnFirst"]/tools/li[label="unsealed edge"]/armorPenetrationSharp</xpath>
-		<match Class="PatchOperationReplace">
-			<xpath>Defs/ThingDef[defName="LRW_LaevateinnFirst"]/tools/li[label="unsealed edge"]/armorPenetrationSharp</xpath>
-			<value><armorPenetrationSharp>28.6</armorPenetrationSharp></value>
-		</match>
-		<nomatch Class="PatchOperationAdd">
-			<xpath>Defs/ThingDef[defName="LRW_LaevateinnFirst"]/tools/li[label="unsealed edge"]</xpath>
-			<value><armorPenetrationSharp>28.6</armorPenetrationSharp></value>
-		</nomatch>
-	</Operation>
-
-	<!-- LRW_LaevateinnSecond "unsealed edge": 36.4 mm / 100 MPa (was no sharp / 100 MPa in Limbus' CE patch) -->
-	<Operation Class="PatchOperationConditional">
-		<xpath>Defs/ThingDef[defName="LRW_LaevateinnSecond"]/tools/li[label="unsealed edge"]/armorPenetrationSharp</xpath>
-		<match Class="PatchOperationReplace">
-			<xpath>Defs/ThingDef[defName="LRW_LaevateinnSecond"]/tools/li[label="unsealed edge"]/armorPenetrationSharp</xpath>
-			<value><armorPenetrationSharp>36.4</armorPenetrationSharp></value>
-		</match>
-		<nomatch Class="PatchOperationAdd">
-			<xpath>Defs/ThingDef[defName="LRW_LaevateinnSecond"]/tools/li[label="unsealed edge"]</xpath>
-			<value><armorPenetrationSharp>36.4</armorPenetrationSharp></value>
-		</nomatch>
-	</Operation>
-
-	<!-- LRW_LaevateinnSecond "point": sharp unchanged / 78 MPa (was 2 mm / 10 MPa in Limbus' CE patch) -->
-	<Operation Class="PatchOperationConditional">
-		<xpath>Defs/ThingDef[defName="LRW_LaevateinnSecond"]/tools/li[label="point"]/armorPenetrationBlunt</xpath>
-		<match Class="PatchOperationReplace">
-			<xpath>Defs/ThingDef[defName="LRW_LaevateinnSecond"]/tools/li[label="point"]/armorPenetrationBlunt</xpath>
-			<value><armorPenetrationBlunt>78</armorPenetrationBlunt></value>
-		</match>
-		<nomatch Class="PatchOperationAdd">
-			<xpath>Defs/ThingDef[defName="LRW_LaevateinnSecond"]/tools/li[label="point"]</xpath>
-			<value><armorPenetrationBlunt>78</armorPenetrationBlunt></value>
-		</nomatch>
-	</Operation>
-
-	<!-- LRW_Laevateinn "red hot edge": 44.2 mm / 7.1 MPa (was 18 mm / 2.88 MPa in Limbus' CE patch) -->
-	<Operation Class="PatchOperationConditional">
-		<xpath>Defs/ThingDef[defName="LRW_Laevateinn"]/tools/li[label="red hot edge"]/armorPenetrationSharp</xpath>
-		<match Class="PatchOperationReplace">
-			<xpath>Defs/ThingDef[defName="LRW_Laevateinn"]/tools/li[label="red hot edge"]/armorPenetrationSharp</xpath>
-			<value><armorPenetrationSharp>44.2</armorPenetrationSharp></value>
-		</match>
-		<nomatch Class="PatchOperationAdd">
-			<xpath>Defs/ThingDef[defName="LRW_Laevateinn"]/tools/li[label="red hot edge"]</xpath>
-			<value><armorPenetrationSharp>44.2</armorPenetrationSharp></value>
-		</nomatch>
-	</Operation>
-	<Operation Class="PatchOperationConditional">
-		<xpath>Defs/ThingDef[defName="LRW_Laevateinn"]/tools/li[label="red hot edge"]/armorPenetrationBlunt</xpath>
-		<match Class="PatchOperationReplace">
-			<xpath>Defs/ThingDef[defName="LRW_Laevateinn"]/tools/li[label="red hot edge"]/armorPenetrationBlunt</xpath>
-			<value><armorPenetrationBlunt>7.1</armorPenetrationBlunt></value>
-		</match>
-		<nomatch Class="PatchOperationAdd">
-			<xpath>Defs/ThingDef[defName="LRW_Laevateinn"]/tools/li[label="red hot edge"]</xpath>
-			<value><armorPenetrationBlunt>7.1</armorPenetrationBlunt></value>
-		</nomatch>
-	</Operation>
-
-	<!-- LRW_Laevateinn "red hot point": 61.4 mm / 3.1 MPa (was 25 mm / 1.28 MPa in Limbus' CE patch) -->
-	<Operation Class="PatchOperationConditional">
-		<xpath>Defs/ThingDef[defName="LRW_Laevateinn"]/tools/li[label="red hot point"]/armorPenetrationSharp</xpath>
-		<match Class="PatchOperationReplace">
-			<xpath>Defs/ThingDef[defName="LRW_Laevateinn"]/tools/li[label="red hot point"]/armorPenetrationSharp</xpath>
-			<value><armorPenetrationSharp>61.4</armorPenetrationSharp></value>
-		</match>
-		<nomatch Class="PatchOperationAdd">
-			<xpath>Defs/ThingDef[defName="LRW_Laevateinn"]/tools/li[label="red hot point"]</xpath>
-			<value><armorPenetrationSharp>61.4</armorPenetrationSharp></value>
-		</nomatch>
-	</Operation>
-	<Operation Class="PatchOperationConditional">
-		<xpath>Defs/ThingDef[defName="LRW_Laevateinn"]/tools/li[label="red hot point"]/armorPenetrationBlunt</xpath>
-		<match Class="PatchOperationReplace">
-			<xpath>Defs/ThingDef[defName="LRW_Laevateinn"]/tools/li[label="red hot point"]/armorPenetrationBlunt</xpath>
-			<value><armorPenetrationBlunt>3.1</armorPenetrationBlunt></value>
-		</match>
-		<nomatch Class="PatchOperationAdd">
-			<xpath>Defs/ThingDef[defName="LRW_Laevateinn"]/tools/li[label="red hot point"]</xpath>
-			<value><armorPenetrationBlunt>3.1</armorPenetrationBlunt></value>
-		</nomatch>
-	</Operation>
-
 	<!-- LRW_DihuiUnsheathed "edge": 20.8 mm / 3.3 MPa (was 20 mm / 1 MPa in Limbus' CE patch) -->
 	<Operation Class="PatchOperationConditional">
 		<xpath>Defs/ThingDef[defName="LRW_DihuiUnsheathed"]/tools/li[label="edge"]/armorPenetrationSharp</xpath>
@@ -172,6 +85,248 @@
 		<nomatch Class="PatchOperationAdd">
 			<xpath>Defs/ThingDef[defName="LRW_MoonlitAzureBlade"]/tools/li[label="point"]</xpath>
 			<value><armorPenetrationBlunt>1.5</armorPenetrationBlunt></value>
+		</nomatch>
+	</Operation>
+
+	<!-- LRW_LaevateinnSealed ""edge"": 70 damage / 2.19 s / 240 MPa (was 50 / 3 s / 160 MPa with Limbus' CE patch and the armor tiers) -->
+	<Operation Class="PatchOperationConditional">
+		<xpath>Defs/ThingDef[defName="LRW_LaevateinnSealed"]/tools/li[label='"edge"']/power</xpath>
+		<match Class="PatchOperationReplace">
+			<xpath>Defs/ThingDef[defName="LRW_LaevateinnSealed"]/tools/li[label='"edge"']/power</xpath>
+			<value><power>70</power></value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>Defs/ThingDef[defName="LRW_LaevateinnSealed"]/tools/li[label='"edge"']</xpath>
+			<value><power>70</power></value>
+		</nomatch>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>Defs/ThingDef[defName="LRW_LaevateinnSealed"]/tools/li[label='"edge"']/cooldownTime</xpath>
+		<match Class="PatchOperationReplace">
+			<xpath>Defs/ThingDef[defName="LRW_LaevateinnSealed"]/tools/li[label='"edge"']/cooldownTime</xpath>
+			<value><cooldownTime>2.19</cooldownTime></value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>Defs/ThingDef[defName="LRW_LaevateinnSealed"]/tools/li[label='"edge"']</xpath>
+			<value><cooldownTime>2.19</cooldownTime></value>
+		</nomatch>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>Defs/ThingDef[defName="LRW_LaevateinnSealed"]/tools/li[label='"edge"']/armorPenetrationBlunt</xpath>
+		<match Class="PatchOperationReplace">
+			<xpath>Defs/ThingDef[defName="LRW_LaevateinnSealed"]/tools/li[label='"edge"']/armorPenetrationBlunt</xpath>
+			<value><armorPenetrationBlunt>240</armorPenetrationBlunt></value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>Defs/ThingDef[defName="LRW_LaevateinnSealed"]/tools/li[label='"edge"']</xpath>
+			<value><armorPenetrationBlunt>240</armorPenetrationBlunt></value>
+		</nomatch>
+	</Operation>
+
+	<!-- LRW_LaevateinnFirst "sealed edge" (blunt), added back: 58 damage / 2.19 s / 200 MPa -->
+	<Operation Class="PatchOperationConditional">
+		<xpath>Defs/ThingDef[defName="LRW_LaevateinnFirst"]/tools/li[label="sealed edge"]</xpath>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>Defs/ThingDef[defName="LRW_LaevateinnFirst"]/tools</xpath>
+			<value>
+				<li Class="CombatExtended.ToolCE">
+					<label>sealed edge</label>
+					<capacities>
+						<li>LRW_LaevateinnBlunt</li>
+					</capacities>
+					<power>58</power>
+					<cooldownTime>2.19</cooldownTime>
+					<armorPenetrationBlunt>200</armorPenetrationBlunt>
+					<linkedBodyPartsGroup>Head</linkedBodyPartsGroup>
+					<chanceFactor>1</chanceFactor>
+				</li>
+			</value>
+		</nomatch>
+	</Operation>
+
+	<!-- LRW_LaevateinnFirst "unsealed edge": 61 damage / 1.03 s / 34.8 mm / 200 MPa (was 40 / 2 s / 28.6 mm / 120 MPa with Limbus' CE patch and the armor tiers) -->
+	<Operation Class="PatchOperationConditional">
+		<xpath>Defs/ThingDef[defName="LRW_LaevateinnFirst"]/tools/li[label="unsealed edge"]/power</xpath>
+		<match Class="PatchOperationReplace">
+			<xpath>Defs/ThingDef[defName="LRW_LaevateinnFirst"]/tools/li[label="unsealed edge"]/power</xpath>
+			<value><power>61</power></value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>Defs/ThingDef[defName="LRW_LaevateinnFirst"]/tools/li[label="unsealed edge"]</xpath>
+			<value><power>61</power></value>
+		</nomatch>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>Defs/ThingDef[defName="LRW_LaevateinnFirst"]/tools/li[label="unsealed edge"]/cooldownTime</xpath>
+		<match Class="PatchOperationReplace">
+			<xpath>Defs/ThingDef[defName="LRW_LaevateinnFirst"]/tools/li[label="unsealed edge"]/cooldownTime</xpath>
+			<value><cooldownTime>1.03</cooldownTime></value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>Defs/ThingDef[defName="LRW_LaevateinnFirst"]/tools/li[label="unsealed edge"]</xpath>
+			<value><cooldownTime>1.03</cooldownTime></value>
+		</nomatch>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>Defs/ThingDef[defName="LRW_LaevateinnFirst"]/tools/li[label="unsealed edge"]/armorPenetrationBlunt</xpath>
+		<match Class="PatchOperationReplace">
+			<xpath>Defs/ThingDef[defName="LRW_LaevateinnFirst"]/tools/li[label="unsealed edge"]/armorPenetrationBlunt</xpath>
+			<value><armorPenetrationBlunt>200</armorPenetrationBlunt></value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>Defs/ThingDef[defName="LRW_LaevateinnFirst"]/tools/li[label="unsealed edge"]</xpath>
+			<value><armorPenetrationBlunt>200</armorPenetrationBlunt></value>
+		</nomatch>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>Defs/ThingDef[defName="LRW_LaevateinnFirst"]/tools/li[label="unsealed edge"]/armorPenetrationSharp</xpath>
+		<match Class="PatchOperationReplace">
+			<xpath>Defs/ThingDef[defName="LRW_LaevateinnFirst"]/tools/li[label="unsealed edge"]/armorPenetrationSharp</xpath>
+			<value><armorPenetrationSharp>34.8</armorPenetrationSharp></value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>Defs/ThingDef[defName="LRW_LaevateinnFirst"]/tools/li[label="unsealed edge"]</xpath>
+			<value><armorPenetrationSharp>34.8</armorPenetrationSharp></value>
+		</nomatch>
+	</Operation>
+
+	<!-- LRW_LaevateinnSecond "unsealed edge": 74 damage / 1.03 s / 39.2 mm / 200 MPa (was 30 / 2.5 s / 36.4 mm / 100 MPa with Limbus' CE patch and the armor tiers) -->
+	<Operation Class="PatchOperationConditional">
+		<xpath>Defs/ThingDef[defName="LRW_LaevateinnSecond"]/tools/li[label="unsealed edge"]/power</xpath>
+		<match Class="PatchOperationReplace">
+			<xpath>Defs/ThingDef[defName="LRW_LaevateinnSecond"]/tools/li[label="unsealed edge"]/power</xpath>
+			<value><power>74</power></value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>Defs/ThingDef[defName="LRW_LaevateinnSecond"]/tools/li[label="unsealed edge"]</xpath>
+			<value><power>74</power></value>
+		</nomatch>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>Defs/ThingDef[defName="LRW_LaevateinnSecond"]/tools/li[label="unsealed edge"]/cooldownTime</xpath>
+		<match Class="PatchOperationReplace">
+			<xpath>Defs/ThingDef[defName="LRW_LaevateinnSecond"]/tools/li[label="unsealed edge"]/cooldownTime</xpath>
+			<value><cooldownTime>1.03</cooldownTime></value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>Defs/ThingDef[defName="LRW_LaevateinnSecond"]/tools/li[label="unsealed edge"]</xpath>
+			<value><cooldownTime>1.03</cooldownTime></value>
+		</nomatch>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>Defs/ThingDef[defName="LRW_LaevateinnSecond"]/tools/li[label="unsealed edge"]/armorPenetrationBlunt</xpath>
+		<match Class="PatchOperationReplace">
+			<xpath>Defs/ThingDef[defName="LRW_LaevateinnSecond"]/tools/li[label="unsealed edge"]/armorPenetrationBlunt</xpath>
+			<value><armorPenetrationBlunt>200</armorPenetrationBlunt></value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>Defs/ThingDef[defName="LRW_LaevateinnSecond"]/tools/li[label="unsealed edge"]</xpath>
+			<value><armorPenetrationBlunt>200</armorPenetrationBlunt></value>
+		</nomatch>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>Defs/ThingDef[defName="LRW_LaevateinnSecond"]/tools/li[label="unsealed edge"]/armorPenetrationSharp</xpath>
+		<match Class="PatchOperationReplace">
+			<xpath>Defs/ThingDef[defName="LRW_LaevateinnSecond"]/tools/li[label="unsealed edge"]/armorPenetrationSharp</xpath>
+			<value><armorPenetrationSharp>39.2</armorPenetrationSharp></value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>Defs/ThingDef[defName="LRW_LaevateinnSecond"]/tools/li[label="unsealed edge"]</xpath>
+			<value><armorPenetrationSharp>39.2</armorPenetrationSharp></value>
+		</nomatch>
+	</Operation>
+
+	<!-- LRW_LaevateinnSecond "point": 58 damage / 2 s / 200 MPa (was 20 / 2 s / 78 MPa with Limbus' CE patch and the armor tiers) -->
+	<Operation Class="PatchOperationConditional">
+		<xpath>Defs/ThingDef[defName="LRW_LaevateinnSecond"]/tools/li[label="point"]/power</xpath>
+		<match Class="PatchOperationReplace">
+			<xpath>Defs/ThingDef[defName="LRW_LaevateinnSecond"]/tools/li[label="point"]/power</xpath>
+			<value><power>58</power></value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>Defs/ThingDef[defName="LRW_LaevateinnSecond"]/tools/li[label="point"]</xpath>
+			<value><power>58</power></value>
+		</nomatch>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>Defs/ThingDef[defName="LRW_LaevateinnSecond"]/tools/li[label="point"]/armorPenetrationBlunt</xpath>
+		<match Class="PatchOperationReplace">
+			<xpath>Defs/ThingDef[defName="LRW_LaevateinnSecond"]/tools/li[label="point"]/armorPenetrationBlunt</xpath>
+			<value><armorPenetrationBlunt>200</armorPenetrationBlunt></value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>Defs/ThingDef[defName="LRW_LaevateinnSecond"]/tools/li[label="point"]</xpath>
+			<value><armorPenetrationBlunt>200</armorPenetrationBlunt></value>
+		</nomatch>
+	</Operation>
+
+	<!-- LRW_Laevateinn "red hot edge": 85 damage / 0.83 s / 44.2 mm / 8.4 MPa (was 18 / 0.83 s / 44.2 mm / 7.1 MPa with Limbus' CE patch and the armor tiers) -->
+	<Operation Class="PatchOperationConditional">
+		<xpath>Defs/ThingDef[defName="LRW_Laevateinn"]/tools/li[label="red hot edge"]/power</xpath>
+		<match Class="PatchOperationReplace">
+			<xpath>Defs/ThingDef[defName="LRW_Laevateinn"]/tools/li[label="red hot edge"]/power</xpath>
+			<value><power>85</power></value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>Defs/ThingDef[defName="LRW_Laevateinn"]/tools/li[label="red hot edge"]</xpath>
+			<value><power>85</power></value>
+		</nomatch>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>Defs/ThingDef[defName="LRW_Laevateinn"]/tools/li[label="red hot edge"]/armorPenetrationBlunt</xpath>
+		<match Class="PatchOperationReplace">
+			<xpath>Defs/ThingDef[defName="LRW_Laevateinn"]/tools/li[label="red hot edge"]/armorPenetrationBlunt</xpath>
+			<value><armorPenetrationBlunt>8.4</armorPenetrationBlunt></value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>Defs/ThingDef[defName="LRW_Laevateinn"]/tools/li[label="red hot edge"]</xpath>
+			<value><armorPenetrationBlunt>8.4</armorPenetrationBlunt></value>
+		</nomatch>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>Defs/ThingDef[defName="LRW_Laevateinn"]/tools/li[label="red hot edge"]/armorPenetrationSharp</xpath>
+		<match Class="PatchOperationReplace">
+			<xpath>Defs/ThingDef[defName="LRW_Laevateinn"]/tools/li[label="red hot edge"]/armorPenetrationSharp</xpath>
+			<value><armorPenetrationSharp>44.2</armorPenetrationSharp></value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>Defs/ThingDef[defName="LRW_Laevateinn"]/tools/li[label="red hot edge"]</xpath>
+			<value><armorPenetrationSharp>44.2</armorPenetrationSharp></value>
+		</nomatch>
+	</Operation>
+
+	<!-- LRW_Laevateinn "red hot point": 43 damage / 0.94 s / 61.4 mm / 3.8 MPa (was 8 / 0.94 s / 61.4 mm / 3.1 MPa with Limbus' CE patch and the armor tiers) -->
+	<Operation Class="PatchOperationConditional">
+		<xpath>Defs/ThingDef[defName="LRW_Laevateinn"]/tools/li[label="red hot point"]/power</xpath>
+		<match Class="PatchOperationReplace">
+			<xpath>Defs/ThingDef[defName="LRW_Laevateinn"]/tools/li[label="red hot point"]/power</xpath>
+			<value><power>43</power></value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>Defs/ThingDef[defName="LRW_Laevateinn"]/tools/li[label="red hot point"]</xpath>
+			<value><power>43</power></value>
+		</nomatch>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>Defs/ThingDef[defName="LRW_Laevateinn"]/tools/li[label="red hot point"]/armorPenetrationBlunt</xpath>
+		<match Class="PatchOperationReplace">
+			<xpath>Defs/ThingDef[defName="LRW_Laevateinn"]/tools/li[label="red hot point"]/armorPenetrationBlunt</xpath>
+			<value><armorPenetrationBlunt>3.8</armorPenetrationBlunt></value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>Defs/ThingDef[defName="LRW_Laevateinn"]/tools/li[label="red hot point"]</xpath>
+			<value><armorPenetrationBlunt>3.8</armorPenetrationBlunt></value>
+		</nomatch>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>Defs/ThingDef[defName="LRW_Laevateinn"]/tools/li[label="red hot point"]/armorPenetrationSharp</xpath>
+		<match Class="PatchOperationReplace">
+			<xpath>Defs/ThingDef[defName="LRW_Laevateinn"]/tools/li[label="red hot point"]/armorPenetrationSharp</xpath>
+			<value><armorPenetrationSharp>61.4</armorPenetrationSharp></value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>Defs/ThingDef[defName="LRW_Laevateinn"]/tools/li[label="red hot point"]</xpath>
+			<value><armorPenetrationSharp>61.4</armorPenetrationSharp></value>
 		</nomatch>
 	</Operation>
 

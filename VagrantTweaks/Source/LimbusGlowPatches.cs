@@ -21,6 +21,9 @@ namespace VagrantTweaks
     ///    stored recoil offset and muzzle jump), so when CE is loaded those are read (reflection) and applied too.
     ///  - On the ground: a comp prints it into the map mesh with the item (weapons are MapMeshOnly), with the item's
     ///    random tilt.
+    /// A weapon can also have a "paint" texture: flat colour drawn with the normal Transparent shader on the weapon,
+    /// under its glow (the fully unsealed Lævateinn's blade base, filled with the colours the user picked on a mockup,
+    /// 2026-12-13; an additive glow can't darken the grey highlights there).
     /// Undrafted pawns carry the blade on the back through Limbus' sheath render node: no glow there.
     /// </summary>
     public static class LimbusGlowPatches
@@ -30,7 +33,7 @@ namespace VagrantTweaks
 
         private sealed class Entry
         {
-            public string defName, texture;
+            public string defName, texture, paint;
             public BoolTweak toggle;
         }
 
@@ -38,14 +41,14 @@ namespace VagrantTweaks
         {
             new Entry { defName = "LRW_LaevateinnFirst", texture = "VagrantTweaks/Laevateinn/LaevateinnFirstGlow", toggle = Tweaks.LaevateinnGlowingBlade },
             new Entry { defName = "LRW_LaevateinnSecond", texture = "VagrantTweaks/Laevateinn/LaevateinnSecondGlow", toggle = Tweaks.LaevateinnGlowingBlade },
-            new Entry { defName = "LRW_Laevateinn", texture = "VagrantTweaks/Laevateinn/LaevateinnGlow", toggle = Tweaks.LaevateinnGlowingBlade },
+            new Entry { defName = "LRW_Laevateinn", texture = "VagrantTweaks/Laevateinn/LaevateinnGlow", paint = "VagrantTweaks/Laevateinn/LaevateinnPaint", toggle = Tweaks.LaevateinnGlowingBlade },
             new Entry { defName = "LRW_ArayashikiUnsheathed", texture = "VagrantTweaks/Tiansha/TianshaStarBladeUnsheathedGlow", toggle = Tweaks.TianshaGlowingBlade },
         };
 
         private sealed class Glow
         {
-            public Material handMat;
-            public Graphic groundGraphic;
+            public Material handMat, paintHandMat;
+            public Graphic groundGraphic, paintGroundGraphic;
             public BoolTweak toggle;
         }
 
@@ -69,16 +72,13 @@ namespace VagrantTweaks
             {
                 ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(e.defName);
                 if (def?.graphicData == null || ContentFinder<Texture2D>.Get(e.texture, false) == null) continue;
-                Graphic ground = GraphicDatabase.Get<Graphic_Single>(e.texture, ShaderDatabase.MoteGlow,
-                    def.graphicData.drawSize, Color.white);
-                // Weapons lie on the ground tilted by a per-item angle (BaseWeapon's onGroundRandomRotateAngle, 35) and
-                // turned on shelves: wrap the glow the same way GraphicData does, so it gets the item's exact angle.
-                if (def.graphicData.onGroundRandomRotateAngle > 0.01f)
-                    ground = new Graphic_RandomRotated(ground, def.graphicData.onGroundRandomRotateAngle);
+                bool paint = e.paint != null && ContentFinder<Texture2D>.Get(e.paint, false) != null;
                 glows[def] = new Glow
                 {
                     handMat = MaterialPool.MatFrom(e.texture, ShaderDatabase.MoteGlow, Color.white),
-                    groundGraphic = ground,
+                    groundGraphic = GroundGraphic(def, e.texture, ShaderDatabase.MoteGlow),
+                    paintHandMat = paint ? MaterialPool.MatFrom(e.paint, ShaderDatabase.Transparent, Color.white) : null,
+                    paintGroundGraphic = paint ? GroundGraphic(def, e.paint, ShaderDatabase.Transparent) : null,
                     toggle = e.toggle,
                 };
                 if (def.comps == null) def.comps = new List<CompProperties>();
@@ -110,6 +110,16 @@ namespace VagrantTweaks
             harmony.Patch(draw, postfix: new HarmonyMethod(typeof(LimbusGlowPatches), nameof(DrawEquipmentAiming_Postfix)));
         }
 
+        private static Graphic GroundGraphic(ThingDef def, string texture, Shader shader)
+        {
+            Graphic ground = GraphicDatabase.Get<Graphic_Single>(texture, shader, def.graphicData.drawSize, Color.white);
+            // Weapons lie on the ground tilted by a per-item angle (BaseWeapon's onGroundRandomRotateAngle, 35) and
+            // turned on shelves: wrap the overlay the same way GraphicData does, so it gets the item's exact angle.
+            if (def.graphicData.onGroundRandomRotateAngle > 0.01f)
+                ground = new Graphic_RandomRotated(ground, def.graphicData.onGroundRandomRotateAngle);
+            return ground;
+        }
+
         /// <summary>Refreshes the map mesh of the weapons on the ground whose toggle changed.</summary>
         public static void ApplySettings()
         {
@@ -129,6 +139,9 @@ namespace VagrantTweaks
 
         internal static Graphic GroundGraphicFor(ThingDef def) =>
             glows.TryGetValue(def, out Glow g) && g.toggle.Value ? g.groundGraphic : null;
+
+        internal static Graphic GroundPaintFor(ThingDef def) =>
+            glows.TryGetValue(def, out Glow g) && g.toggle.Value ? g.paintGroundGraphic : null;
 
         // Mirrors the vanilla method (melee weapons have no recoil), then Combat Extended's replacement draw call.
         private static void DrawEquipmentAiming_Postfix(Thing eq, Vector3 drawLoc, float aimAngle)
@@ -168,9 +181,17 @@ namespace VagrantTweaks
                     pos += new Vector3(offset.x, 0f, offset.y).RotatedBy(y) + (Vector3)ceRecoilOffset.GetValue(null);
                     angle = y + (float)ceMuzzleJump.GetValue(null);
                 }
-                pos.y += 0.0004f;
-                Matrix4x4 matrix = Matrix4x4.TRS(pos, Quaternion.AngleAxis(angle, Vector3.up), new Vector3(size.x, 1f, size.y));
-                GenDraw.DrawMeshNowOrLater(mesh, matrix, glow.handMat, false);
+                Quaternion rot = Quaternion.AngleAxis(angle, Vector3.up);
+                var scale = new Vector3(size.x, 1f, size.y);
+                if (glow.paintHandMat != null)
+                {
+                    pos.y += 0.0002f;
+                    GenDraw.DrawMeshNowOrLater(mesh, Matrix4x4.TRS(pos, rot, scale), glow.paintHandMat, false);
+                    pos.y += 0.0002f;
+                }
+                else
+                    pos.y += 0.0004f;
+                GenDraw.DrawMeshNowOrLater(mesh, Matrix4x4.TRS(pos, rot, scale), glow.handMat, false);
             }
             catch (Exception e)
             {
@@ -193,6 +214,7 @@ namespace VagrantTweaks
         public override void PostPrintOnto(SectionLayer layer)
         {
             base.PostPrintOnto(layer);
+            LimbusGlowPatches.GroundPaintFor(parent.def)?.Print(layer, parent, 0f);
             LimbusGlowPatches.GroundGraphicFor(parent.def)?.Print(layer, parent, 0f);
         }
     }

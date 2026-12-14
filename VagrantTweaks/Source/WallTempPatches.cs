@@ -79,13 +79,33 @@ namespace VagrantTweaks
             Available = true;
         }
 
+        // IsWall's answer per ThingDef, indexed by def.index: 0 not asked yet, 1 wall, 2 not a wall. Filled on first ask
+        // (in play, after every mod's def changes); byte writes are atomic, so a race only computes an answer twice.
+        private static byte[] wallCache;
+
         /// <summary>
         /// A wall something can be mounted on, by VEF's rule (any wall, smoothed stone included) plus a full fill so
-        /// half-height walls like embrasures don't count.
+        /// half-height walls like embrasures don't count. Cached per def.
         /// </summary>
         internal static bool IsWall(ThingDef def)
         {
-            if (def == null || !def.IsEdifice() || def.Fillage != FillCategory.Full) return false;
+            if (def == null) return false;
+            int i = def.index;
+            byte[] cache = wallCache;
+            if (cache == null || i >= cache.Length)
+            {
+                int count = DefDatabase<ThingDef>.DefCount;
+                if (i >= count) return ComputeIsWall(def); // not in the database (a def made at runtime)
+                wallCache = cache = new byte[count];
+            }
+            byte known = cache[i];
+            if (known == 0) cache[i] = known = ComputeIsWall(def) ? (byte)1 : (byte)2;
+            return known == 1;
+        }
+
+        private static bool ComputeIsWall(ThingDef def)
+        {
+            if (!def.IsEdifice() || def.Fillage != FillCategory.Full) return false;
             return def.IsSmoothed || def.defName.IndexOf("wall", StringComparison.OrdinalIgnoreCase) >= 0 ||
                    (def.graphicData != null && (def.graphicData.linkFlags & LinkFlags.Wall) != 0) ||
                    (def.building != null && def.building.supportsWallAttachments);
@@ -115,8 +135,8 @@ namespace VagrantTweaks
             if (!__result) return;
             try
             {
-                if (constructible?.def != null && t?.def != null && IsWall(t.def) &&
-                    IsMount(GenConstruct.BuiltDefOf(constructible.def)))
+                if (constructible?.def != null && t?.def != null &&
+                    IsMount(GenConstruct.BuiltDefOf(constructible.def)) && IsWall(t.def))
                     __result = false;
             }
             catch (Exception e)

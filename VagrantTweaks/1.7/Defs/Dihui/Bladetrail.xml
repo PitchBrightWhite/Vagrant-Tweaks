@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<!-- Dihui Star's Blade's bladetrails carried by a pawn (Limbus Relic Weapons; "Bladetrails follow pawns" setting,
+	     user, 2026-12-13). Hediff_DihuiBladetrail holds one entry per hit; DihuiBladetrailPatches draws them on the
+	     pawn and pops them when the wielder sheathes Dihui. Unused without Limbus Relic Weapons. -->
+	<HediffDef>
+		<defName>VT_DihuiBladetrail</defName>
+		<label>bladetrail</label>
+		<description>It is not simply a faint shade left in passing. It is the shadow of times past, cruelly drawn across bygone days.</description>
+		<hediffClass>VagrantTweaks.Hediff_DihuiBladetrail</hediffClass>
+		<defaultLabelColor>(0.6, 0.8, 1)</defaultLabelColor>
+		<isBad>false</isBad>
+		<everCurableByItem>false</everCurableByItem>
+		<initialSeverity>1</initialSeverity>
+	</HediffDef>
+</Defs>

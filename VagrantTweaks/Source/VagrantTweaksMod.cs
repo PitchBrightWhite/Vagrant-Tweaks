@@ -81,6 +81,15 @@ namespace VagrantTweaks
                 return;
             }
 
+            if (SimpleSidearmsPatches.Present)
+                Note(l, "Fix (always on, with Simple Sidearms): unsheathing, sheathing, unsealing, re-sealing or a seal " +
+                        "reverting no longer leaves a missing sidearm and an unwanted new weapon; the pawn's sidearm memory " +
+                        "follows the weapon's new form, and a memory still naming another form heals itself (no more " +
+                        "swapping back and forth between two Laevateinns).");
+            if (WeaponFormPatches.Available && ModsConfig.IdeologyActive)
+                Note(l, "Fix (always on): a relic weapon stays the relic when it changes form (unseal, re-seal, sheathe, " +
+                        "unsheathe) instead of counting as destroyed.");
+
             if (CombatExtendedPatches.IsActive)
                 Note(l, "Combat Extended is active: the per-attack values below are not applied. The weapons keep the " +
                         "stats from Limbus Relic Weapons' own Combat Extended patch.");
@@ -93,12 +102,23 @@ namespace VagrantTweaks
             CombatExtendedNote(l, "armor penetration raised (against excellent-quality body armor): Laevateinn's sealed " +
                 "form pierces recon armor, the first unsealed form marine armor, the second cataphract armor, the final form more " +
                 "(edge 44 mm, point 61 mm). The Moonlit Azure Blade and Dihui unsheathed pierce recon armor.");
+            CombatExtendedNote(l, "Laevateinn measured against the persona weapons: sealed, an excellent persona zeushammer " +
+                "(70 damage, 2.19 s, 240 MPa); with the first seal removed, a normal persona zeushammer's blunt attack (added " +
+                "back) and an excellent persona plasmasword's edge (61, 1.03 s, 34.8 mm); with the second, the same blunt and a " +
+                "masterwork plasmasword's edge (74, 1.03 s, 39.2 mm); unsealed, above a legendary persona plasmasword even " +
+                "without the burn (edge 85 every 0.83 s, point 43).");
 
             if (Foldout(l, "laevateinn", "Laevateinn"))
             {
                 l.Indent(Indent);
                 Field(l, Tweaks.LaevateinnChargePerAttack);
                 Field(l, Tweaks.LaevateinnUnsealWarmup);
+                Note(l, "Always on: the fully unsealed form stays unsealed until its wielder uses \"Re-seal Lævateinn\" " +
+                    "(10 seconds); it no longer loses charge or reverts by itself.");
+                if (LaevateinnHeatPatches.NoFireRainAvailable)
+                    Note(l, "Always on: while the fully unsealed form is on the map, large fires don't bring rain.");
+                if (LimbusPatches.UnsealSoundsAvailable) Toggle(l, Tweaks.LaevateinnUnsealSounds);
+                if (LimbusPatches.HitSoundsAvailable) Toggle(l, Tweaks.LaevateinnHitSounds);
                 if (LaevateinnHeatPatches.Available) Toggle(l, Tweaks.LaevateinnSpecialHeat);
                 if (LimbusGlowPatches.LaevateinnAvailable) Toggle(l, Tweaks.LaevateinnGlowingBlade);
                 l.Outdent(Indent);
@@ -109,6 +129,8 @@ namespace VagrantTweaks
             {
                 l.Indent(Indent);
                 Field(l, Tweaks.DihuiUnsheatheWarmup);
+                if (DihuiBladetrailPatches.Available) Toggle(l, Tweaks.DihuiBladetrailsFollowPawns);
+                if (DihuiBladetrailPatches.Available) Toggle(l, Tweaks.DihuiHitsAdjacent);
                 l.Outdent(Indent);
                 DrawAttacks(l, Tweaks.DihuiAttacks);
             }
@@ -610,6 +632,28 @@ namespace VagrantTweaks
                 else if (BioticorPatches.Present && !BioticorPatches.Available)
                     Note(l, "The bioticor's skill and research fixes could not be applied to this game version (see the log).");
             }
+            l.Outdent(Indent);
+
+            H2(l, "Caduceus");
+            l.Indent(Indent);
+            Toggle(l, Tweaks.CaduceusEnabled);
+            if (CaduceusPatches.Present)
+            {
+                Toggle(l, Tweaks.CaduceusLimbusSounds);
+                Toggle(l, Tweaks.CaduceusSwapSound);
+            }
+            if (CaduceusPatches.Present && SimpleSidearmsPatches.Present)
+                Note(l, "Fix (always on, with Simple Sidearms): the bearer's sidearm memory follows Caduceus' shifts, so " +
+                        "the vial is never a missing sidearm and a form never an unwanted weapon.");
+            if (CaduceusPatches.Present && WeaponFormPatches.Available && ModsConfig.IdeologyActive)
+                Note(l, "Fix (always on): a relic Caduceus stays the relic through its shifts instead of counting as destroyed.");
+            if (CaduceusPatches.Present)
+                CombatExtendedNote(l, "CE melee tools, Bulk 1 and the base weapons' crit, parry and dodge on every form; " +
+                    "Indulgence in the prescripts also adds crit, parry and counter-parry chance per stack.");
+            if (Tweaks.CaduceusEnabled.Value != CaduceusPatches.Present)
+                Note(l, "Restart RimWorld to apply this change.");
+            else if (CaduceusPatches.Present && !CaduceusPatches.Available)
+                Note(l, "Caduceus' shifting could not be set up in this game version (see the log).");
             l.Outdent(Indent);
 
             H2(l, "Over-the-wall industrial cooler and wall-mounted industrial heater");

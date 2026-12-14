@@ -1,0 +1,703 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   width="575"
+   height="140"
+   viewBox="0 0 575 140"
+   version="1.1"
+   id="svg1"
+   sodipodi:docname="final_bastard.svg"
+   inkscape:version="1.4 (86a8ad7, 2024-10-11)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview1"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     showguides="true"
+     inkscape:zoom="12.333913"
+     inkscape:cx="85.617596"
+     inkscape:cy="75.239706"
+     inkscape:window-width="1245"
+     inkscape:window-height="1020"
+     inkscape:window-x="1267"
+     inkscape:window-y="2160"
+     inkscape:window-maximized="0"
+     inkscape:current-layer="caduceus-layer">
+    <sodipodi:guide
+       position="66.848209,73.516638"
+       orientation="1,0"
+       id="guide1"
+       inkscape:locked="false" />
+  </sodipodi:namedview>
+  <defs
+     id="defs1">
+    <linearGradient
+       id="swatch242"
+       inkscape:swatch="solid"
+       inkscape:label="Pitch">
+      <stop
+         style="stop-color:#000000;stop-opacity:1;"
+         offset="0"
+         id="stop242" />
+    </linearGradient>
+    <linearGradient
+       id="swatch241"
+       inkscape:swatch="solid"
+       inkscape:label="MainBrass">
+      <stop
+         style="stop-color:#a3955c;stop-opacity:1;"
+         offset="0"
+         id="stop241" />
+    </linearGradient>
+    <linearGradient
+       id="swatch240"
+       inkscape:swatch="solid"
+       inkscape:label="Highlight 2">
+      <stop
+         style="stop-color:#a6a5a6;stop-opacity:1;"
+         offset="0"
+         id="stop240" />
+    </linearGradient>
+    <linearGradient
+       id="swatch239"
+       inkscape:swatch="solid"
+       inkscape:label="highlight">
+      <stop
+         style="stop-color:#585758;stop-opacity:1;"
+         offset="0"
+         id="stop239" />
+    </linearGradient>
+    <linearGradient
+       id="swatch238"
+       inkscape:swatch="solid"
+       inkscape:label="Gray">
+      <stop
+         style="stop-color:#292929;stop-opacity:1;"
+         offset="0"
+         id="stop238" />
+    </linearGradient>
+    <linearGradient
+       id="swatch237"
+       inkscape:swatch="solid"
+       inkscape:label="Dark">
+      <stop
+         style="stop-color:#131012;stop-opacity:1;"
+         offset="0"
+         id="stop237" />
+    </linearGradient>
+  </defs>
+  <g
+     id="bastard-sword"
+     inkscape:label="Bastard Sword"
+     inkscape:groupmode="layer"
+     transform="translate(1.3759269)">
+    <g
+       id="bastard-sword-pitch"
+       inkscape:label="Pitch"
+       inkscape:groupmode="layer">
+      <path
+         d="m 167.13536,40.4 c 11.1,8 24.6,9.3 37.9,10.8 l 277.9,2.7 45.7,17.4 -46,16.4 -282,2.1 c -12.1,0.4 -23.5,2 -33.5,9.2 -3.2,-5.5 -6.9,-10.8 -9.1,-16.9 l -4.10581,-0.5 c 0,-6.5 -0.2,-13.7 -0.2,-20.3 l 4.10581,-0.5 0.6,-5.3 z M 58.9,54.681175 65.470644,65.824842 83.68345,66.201344 85.565947,77.585 65.5,77.781175 l -6.5,10.5 C 51.207004,73.922217 48.175012,76.594437 32.370728,71.781175 50.338033,65.250167 49.28306,70.364184 58.9,54.681175 Z"
+         style="fill:#000000;fill-rule:nonzero;stroke:none"
+         id="bastard-sword-path-pitch"
+         sodipodi:nodetypes="ccccccccccccccccccccc" />
+    </g>
+    <g
+       id="bastard-sword-dark"
+       inkscape:label="Dark"
+       inkscape:groupmode="layer">
+      <path
+         d="m 167.93536,46.1 c 11.2,5.5 24.6,7.2 37.1,8.6 l 277,2.6 c 11.6,4.3 23.6,9.1 34.6,13.7 -0.2,0.1 -0.4,1.3 -1,1.6 -10.5,4.9 -22.6,7.7 -33.5,11.6 l -281.5,2.1 c -11.3,0.3 -22.7,2.2 -32.8,7 -2.6,-4.5 -6,-8.9 -7.2,-13.9 l 0.14867,-1.5 -0.1,-12.9 0.15133,-1.8 c 0.3,-2.4 1.1,-4.7 1.2,-7.3 z M 59,63.281175 c 1.8,3 4.1,6.7 5.7,10 l -5.6,6.7 c -2.3,-0.6 -2.8,-2.7 -4.2,-4.5 -1.8,-1.4 -4,-1.9 -4.6,-4.1 l 4.5,-3.6 c 1.982316,-0.701392 3.958885,0.689682 4.2,-4.5 z"
+         style="fill:#131012;fill-rule:nonzero;stroke:none"
+         id="bastard-sword-path-dark"
+         sodipodi:nodetypes="ccccccccccccccccccccc" />
+    </g>
+    <g
+       id="bastard-sword-gray"
+       inkscape:label="Gray"
+       inkscape:groupmode="layer">
+      <path
+         d="m 172.63536,48.1 c 10.2,4.1 21.4,5.4 32.2,6.6 l 249.9,2.3 c 8.1,0.4 16.5,1.2 24.1,2.2 l -5.1,10.7 5.6,1.5 c -6,0.6 -12.1,1.3 -18.3,1.6 l -280.5,-0.8 c -4.8,-0.2 -17.2,1.3 -21,-0.3 -0.6,-0.3 0,-1.6 -0.6,-1.8 0.5,-0.1 0.2,-1.4 0.8,-1.5 6.4,-1.7 28.6,-0.4 36.4,-0.4 -2.9,-3 -6.2,-7 -9.1,-10.4 -0.2,-0.3 -0.8,-0.8 -0.5,-1.3 0.5,-0.8 1.8,-0.2 2.2,-0.9 -8.2,-2.1 -14.3,-3.9 -22.2,-2.1 -1,4.3 -2.3,9.1 -3,13.4 -0.9,-4.2 -1.3,-7.2 -0.9,-12 l 3.3,-5.5 c 2.3,-0.5 4.3,-1.1 6.7,-1.3 z M 59,63.281175 c 1.3,2.1 3.3,5.4 4.6,7.8 l -4.3,1.043982 c 0,2.5 -1.1,5.856018 -1.1,7.656018 -7.889683,-7.889683 -14.832107,-8.4 -14.832107,-8.4 l 11.432107,-3.6 z"
+         style="fill:#292929;fill-rule:nonzero;stroke:none"
+         id="bastard-sword-path-gray"
+         sodipodi:nodetypes="ccccccccccccccccccccccccccc" />
+    </g>
+    <g
+       id="bastard-sword-highlight"
+       inkscape:label="Highlight"
+       inkscape:groupmode="layer">
+      <path
+         d="m 172.63536,48.1 c 10.2,4.1 21.4,5.4 32.2,6.6 l 249.9,2.3 c 6.9,0.3 14,1 20.7,1.7 -16.2,1.4 -32.9,1.7 -49.3,1.5 l -16.3,8.6 c 22.8,0.3 46.9,-0.4 69.4,2.7 l -18.3,1.5 -280.4,-0.8 c -4.6,-0.2 -17.6,1.3 -21,-0.3 -0.6,-0.3 0,-1.6 -0.6,-1.8 0.5,-0.1 0.3,-1.4 0.8,-1.5 5.6,-1.4 13.3,-0.1 19,-0.1 17.6,0 35.6,0 52.8,-0.3 l -15,-9.8 c -14.9,-0.7 -37.1,-7.2 -49.6,-5.2 -1.3,4.3 -2.6,9.2 -3.4,13.7 -0.9,-4.3 -1.3,-7.2 -0.9,-12 l 3.3,-5.5 c 2.3,-0.5 4.3,-1.1 6.7,-1.3 z M 59,63.281175 c 1.3,2.1 3.3,5.5 4.6,7.8 -4.3,0.2 -16.132107,0 -20.032107,-0.1 C 57.549512,67.234811 59,63.281175 59,63.281175 Z"
+         style="fill:#585758;fill-rule:nonzero;stroke:none"
+         id="bastard-sword-path-highlight"
+         sodipodi:nodetypes="ccccccccccccsccccccccccc" />
+    </g>
+    <g
+       id="bastard-sword-highlight2"
+       inkscape:label="Highlight 2"
+       inkscape:groupmode="layer">
+      <path
+         d="m 409.23536,57.9 -5.4,0.6 -95,-0.3 -86.5,-1.2 -9.4,-0.9 9,-0.6 83,0.3 c 34.7,1.8 69.7,-0.7 104.3,2.1 z M 59.127353,63.280519 c 0.200775,0.702711 3.220565,5.856018 3.220565,5.856018 -0.2,-0.6 -2.589932,-0.242013 -2.789932,-0.842013 -0.8,-2 -0.330633,-3.814005 -0.430633,-5.014005 z M 453.53536,71.4 l -15.9,0.6 h -129.6 l -105.5,-0.8 -23.8,-0.9 25.4,-0.8 h 90.1 l 124,0.8 z"
+         style="fill:#a6a5a6;fill-rule:nonzero;stroke:none"
+         id="bastard-sword-path-highlight2"
+         sodipodi:nodetypes="ccccccccccccccccccccc" />
+    </g>
+  </g>
+  <g
+     id="caduceus-layer"
+     inkscape:label="Caduceus"
+     inkscape:groupmode="layer"
+     transform="matrix(-1,0,0,1,239.2702,0)">
+    <g
+       id="caduceus-placement"
+       transform="matrix(1,0,0,-1,-424.3649,554.22046)">
+      <g
+         id="g232"
+         inkscape:label="Caduceus"
+         style="display:inline"
+         transform="matrix(1,0,0,-1,0,965.48719)">
+        <g
+           id="g213"
+           style="display:none">
+          <ellipse
+             cx="516.09998"
+             cy="471.60001"
+             rx="4"
+             ry="2.8"
+             transform="rotate(-82.7,516.1,471.6)"
+             fill="none"
+             stroke="#000000"
+             stroke-width="4.5"
+             id="ellipse202" />
+          <rect
+             x="514.29999"
+             y="462.5"
+             width="8"
+             height="3"
+             rx="1.5"
+             transform="rotate(-61.8,518.3,464)"
+             fill="#000000"
+             stroke="#000000"
+             stroke-width="3"
+             id="rect202" />
+          <ellipse
+             cx="522.79999"
+             cy="458.10001"
+             rx="4"
+             ry="2.8"
+             transform="rotate(-42.2,522.8,458.1)"
+             fill="none"
+             stroke="#000000"
+             stroke-width="4.5"
+             id="ellipse203" />
+          <rect
+             x="524.90002"
+             y="452.39999"
+             width="8"
+             height="3"
+             rx="1.5"
+             transform="rotate(-25.6,528.9,453.9)"
+             fill="#000000"
+             stroke="#000000"
+             stroke-width="3"
+             id="rect203" />
+          <ellipse
+             cx="536.20001"
+             cy="451.29999"
+             rx="4"
+             ry="2.8"
+             transform="rotate(-11.8,536.2,451.3)"
+             fill="none"
+             stroke="#000000"
+             stroke-width="4.5"
+             id="ellipse204" />
+          <rect
+             x="540"
+             y="449"
+             width="8"
+             height="3"
+             rx="1.5"
+             transform="rotate(0.7,544,450.5)"
+             fill="#000000"
+             stroke="#000000"
+             stroke-width="3"
+             id="rect204" />
+          <ellipse
+             cx="551.79999"
+             cy="451.29999"
+             rx="4"
+             ry="2.8"
+             transform="rotate(13.2,551.8,451.3)"
+             fill="none"
+             stroke="#000000"
+             stroke-width="4.5"
+             id="ellipse205" />
+          <rect
+             x="555.09998"
+             y="452.39999"
+             width="8"
+             height="3"
+             rx="1.5"
+             transform="rotate(27.2,559.1,453.9)"
+             fill="#000000"
+             stroke="#000000"
+             stroke-width="3"
+             id="rect205" />
+          <ellipse
+             cx="565.20001"
+             cy="458.10001"
+             rx="4"
+             ry="2.8"
+             transform="rotate(44.2,565.2,458.1)"
+             fill="none"
+             stroke="#000000"
+             stroke-width="4.5"
+             id="ellipse206" />
+          <rect
+             x="565.70001"
+             y="462.5"
+             width="8"
+             height="3"
+             rx="1.5"
+             transform="rotate(64.1,569.7,464)"
+             fill="#000000"
+             stroke="#000000"
+             stroke-width="3"
+             id="rect206" />
+          <ellipse
+             cx="571.90002"
+             cy="471.60001"
+             rx="4"
+             ry="2.8"
+             transform="rotate(84.9,571.9,471.6)"
+             fill="none"
+             stroke="#000000"
+             stroke-width="4.5"
+             id="ellipse207" />
+          <ellipse
+             cx="516.09998"
+             cy="471.60001"
+             rx="4"
+             ry="2.8"
+             transform="rotate(-82.7,516.1,471.6)"
+             fill="none"
+             stroke="#a3955c"
+             stroke-width="1.8"
+             id="ellipse208" />
+          <rect
+             x="514.29999"
+             y="462.5"
+             width="8"
+             height="3"
+             rx="1.5"
+             transform="rotate(-61.8,518.3,464)"
+             fill="#695f37"
+             id="rect208" />
+          <ellipse
+             cx="522.79999"
+             cy="458.10001"
+             rx="4"
+             ry="2.8"
+             transform="rotate(-42.2,522.8,458.1)"
+             fill="none"
+             stroke="#a3955c"
+             stroke-width="1.8"
+             id="ellipse209" />
+          <rect
+             x="524.90002"
+             y="452.39999"
+             width="8"
+             height="3"
+             rx="1.5"
+             transform="rotate(-25.6,528.9,453.9)"
+             fill="#695f37"
+             id="rect209" />
+          <ellipse
+             cx="536.20001"
+             cy="451.29999"
+             rx="4"
+             ry="2.8"
+             transform="rotate(-11.8,536.2,451.3)"
+             fill="none"
+             stroke="#a3955c"
+             stroke-width="1.8"
+             id="ellipse210" />
+          <rect
+             x="540"
+             y="449"
+             width="8"
+             height="3"
+             rx="1.5"
+             transform="rotate(0.7,544,450.5)"
+             fill="#695f37"
+             id="rect210" />
+          <ellipse
+             cx="551.79999"
+             cy="451.29999"
+             rx="4"
+             ry="2.8"
+             transform="rotate(13.2,551.8,451.3)"
+             fill="none"
+             stroke="#a3955c"
+             stroke-width="1.8"
+             id="ellipse211" />
+          <rect
+             x="555.09998"
+             y="452.39999"
+             width="8"
+             height="3"
+             rx="1.5"
+             transform="rotate(27.2,559.1,453.9)"
+             fill="#695f37"
+             id="rect211" />
+          <ellipse
+             cx="565.20001"
+             cy="458.10001"
+             rx="4"
+             ry="2.8"
+             transform="rotate(44.2,565.2,458.1)"
+             fill="none"
+             stroke="#a3955c"
+             stroke-width="1.8"
+             id="ellipse212" />
+          <rect
+             x="565.70001"
+             y="462.5"
+             width="8"
+             height="3"
+             rx="1.5"
+             transform="rotate(64.1,569.7,464)"
+             fill="#695f37"
+             id="rect212" />
+          <ellipse
+             cx="571.90002"
+             cy="471.60001"
+             rx="4"
+             ry="2.8"
+             transform="rotate(84.9,571.9,471.6)"
+             fill="none"
+             stroke="#a3955c"
+             stroke-width="1.8"
+             id="ellipse213" />
+        </g>
+        <g
+           id="g225"
+           style="display:inline;stroke-width:0.965"
+           transform="matrix(1.0738541,0,0,1,-39.66387,7.171691)"
+           inkscape:label="NewChain">
+          <ellipse
+             cx="516.09998"
+             cy="471.60001"
+             rx="4"
+             ry="2.8"
+             transform="rotate(-82.7,516.1,471.6)"
+             fill="none"
+             stroke="#000000"
+             stroke-width="4.3425"
+             id="ellipse214" />
+          <rect
+             x="514.29999"
+             y="462.5"
+             width="8"
+             height="3"
+             rx="1.5"
+             transform="rotate(-61.8,518.3,464)"
+             fill="#000000"
+             stroke="#000000"
+             stroke-width="2.895"
+             id="rect214" />
+          <ellipse
+             cx="522.79999"
+             cy="458.10001"
+             rx="4"
+             ry="2.8"
+             transform="rotate(-42.2,522.8,458.1)"
+             fill="none"
+             stroke="#000000"
+             stroke-width="4.3425"
+             id="ellipse215" />
+          <rect
+             x="524.90002"
+             y="452.39999"
+             width="8"
+             height="3"
+             rx="1.5"
+             transform="rotate(-25.6,528.9,453.9)"
+             fill="#000000"
+             stroke="#000000"
+             stroke-width="2.895"
+             id="rect215" />
+          <ellipse
+             cx="536.20001"
+             cy="451.29999"
+             rx="4"
+             ry="2.8"
+             transform="rotate(-11.8,536.2,451.3)"
+             fill="none"
+             stroke="#000000"
+             stroke-width="4.3425"
+             id="ellipse216" />
+          <rect
+             x="540"
+             y="449"
+             width="8"
+             height="3"
+             rx="1.5"
+             transform="rotate(0.7,544,450.5)"
+             fill="#000000"
+             stroke="#000000"
+             stroke-width="2.895"
+             id="rect216" />
+          <ellipse
+             cx="551.79999"
+             cy="451.29999"
+             rx="4"
+             ry="2.8"
+             transform="rotate(13.2,551.8,451.3)"
+             fill="none"
+             stroke="#000000"
+             stroke-width="4.3425"
+             id="ellipse217" />
+          <rect
+             x="555.09998"
+             y="452.39999"
+             width="8"
+             height="3"
+             rx="1.5"
+             transform="rotate(27.2,559.1,453.9)"
+             fill="#000000"
+             stroke="#000000"
+             stroke-width="2.895"
+             id="rect217" />
+          <ellipse
+             cx="565.20001"
+             cy="458.10001"
+             rx="4"
+             ry="2.8"
+             transform="rotate(44.2,565.2,458.1)"
+             fill="none"
+             stroke="#000000"
+             stroke-width="4.3425"
+             id="ellipse218" />
+          <rect
+             x="565.70001"
+             y="462.5"
+             width="8"
+             height="3"
+             rx="1.5"
+             transform="rotate(64.1,569.7,464)"
+             fill="#000000"
+             stroke="#000000"
+             stroke-width="2.895"
+             id="rect218" />
+          <ellipse
+             cx="571.90002"
+             cy="471.60001"
+             rx="4"
+             ry="2.8"
+             transform="rotate(84.9,571.9,471.6)"
+             fill="none"
+             stroke="#000000"
+             stroke-width="4.3425"
+             id="ellipse219" />
+          <ellipse
+             cx="516.09998"
+             cy="471.60001"
+             rx="4"
+             ry="2.8"
+             transform="rotate(-82.7,516.1,471.6)"
+             fill="none"
+             stroke="#a3955c"
+             stroke-width="1.737"
+             id="ellipse220" />
+          <rect
+             x="514.29999"
+             y="462.5"
+             width="8"
+             height="3"
+             rx="1.5"
+             transform="rotate(-61.8,518.3,464)"
+             fill="#695f37"
+             id="rect220"
+             style="stroke-width:0.965" />
+          <ellipse
+             cx="522.79999"
+             cy="458.10001"
+             rx="4"
+             ry="2.8"
+             transform="rotate(-42.2,522.8,458.1)"
+             fill="none"
+             stroke="#a3955c"
+             stroke-width="1.737"
+             id="ellipse221" />
+          <rect
+             x="524.90002"
+             y="452.39999"
+             width="8"
+             height="3"
+             rx="1.5"
+             transform="rotate(-25.6,528.9,453.9)"
+             fill="#695f37"
+             id="rect221"
+             style="stroke-width:0.965" />
+          <ellipse
+             cx="536.20001"
+             cy="451.29999"
+             rx="4"
+             ry="2.8"
+             transform="rotate(-11.8,536.2,451.3)"
+             fill="none"
+             stroke="#a3955c"
+             stroke-width="1.737"
+             id="ellipse222" />
+          <rect
+             x="540"
+             y="449"
+             width="8"
+             height="3"
+             rx="1.5"
+             transform="rotate(0.7,544,450.5)"
+             fill="#695f37"
+             id="rect222"
+             style="stroke-width:0.965" />
+          <ellipse
+             cx="551.79999"
+             cy="451.29999"
+             rx="4"
+             ry="2.8"
+             transform="rotate(13.2,551.8,451.3)"
+             fill="none"
+             stroke="#a3955c"
+             stroke-width="1.737"
+             id="ellipse223" />
+          <rect
+             x="555.09998"
+             y="452.39999"
+             width="8"
+             height="3"
+             rx="1.5"
+             transform="rotate(27.2,559.1,453.9)"
+             fill="#695f37"
+             id="rect223"
+             style="stroke-width:0.965" />
+          <ellipse
+             cx="565.20001"
+             cy="458.10001"
+             rx="4"
+             ry="2.8"
+             transform="rotate(44.2,565.2,458.1)"
+             fill="none"
+             stroke="#a3955c"
+             stroke-width="1.737"
+             id="ellipse224" />
+          <rect
+             x="565.70001"
+             y="462.5"
+             width="8"
+             height="3"
+             rx="1.5"
+             transform="rotate(64.1,569.7,464)"
+             fill="#695f37"
+             id="rect224"
+             style="stroke-width:0.965" />
+          <ellipse
+             cx="571.90002"
+             cy="471.60001"
+             rx="4"
+             ry="2.8"
+             transform="rotate(84.9,571.9,471.6)"
+             fill="none"
+             stroke="#a3955c"
+             stroke-width="1.737"
+             id="ellipse225" />
+        </g>
+        <g
+           id="g233"
+           inkscape:label="Body">
+          <rect
+             x="506"
+             y="-489.41269"
+             width="76"
+             height="13.412678"
+             rx="3"
+             fill="#000000"
+             stroke="#000000"
+             stroke-width="7"
+             id="rect225"
+             style="display:inline"
+             transform="scale(1,-1)" />
+          <rect
+             x="506"
+             y="-489.41269"
+             width="76"
+             height="13.412678"
+             rx="3"
+             fill="#a3955c"
+             id="rect226"
+             style="stroke-width:1"
+             transform="scale(1,-1)" />
+          <rect
+             x="506"
+             y="-480.19147"
+             width="76"
+             height="4.191462"
+             rx="2"
+             fill="#695f37"
+             id="rect227"
+             style="stroke-width:1"
+             transform="scale(1,-1)" />
+          <rect
+             x="509"
+             y="-486.8978"
+             width="70"
+             height="1.6765847"
+             rx="1"
+             fill="#ddd39c"
+             id="rect228"
+             style="stroke-width:1"
+             transform="scale(1,-1)" />
+          <rect
+             x="512.93011"
+             y="476"
+             width="3"
+             height="13.412678"
+             fill="#3d3720"
+             id="rect229"
+             style="stroke-width:1" />
+          <rect
+             x="570"
+             y="-489.41269"
+             width="3"
+             height="13.412678"
+             fill="#3d3720"
+             id="rect230"
+             style="stroke-width:1"
+             transform="scale(1,-1)" />
+          <rect
+             x="528"
+             y="481.02975"
+             width="32"
+             height="3.3531694"
+             rx="2"
+             fill="#141218"
+             id="rect231"
+             style="stroke-width:1" />
+          <rect
+             x="518.51874"
+             y="476"
+             width="3"
+             height="13.412678"
+             fill="#3d3720"
+             id="rect232"
+             style="stroke-width:1" />
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

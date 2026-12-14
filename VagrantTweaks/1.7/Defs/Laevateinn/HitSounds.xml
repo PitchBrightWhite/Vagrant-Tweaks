@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<!-- Laevateinn's hit sounds (user, 2026-12-14): Limbus Company's Middlefather battle sounds from limbus-archive.com,
+	     three per stage, converted to Ogg Vorbis. Set as each stage's meleeHitSound by LimbusPatches ("Hit sounds" setting). -->
+	<SoundDef>
+		<defName>VT_LaevateinnHit_Sealed</defName>
+		<!-- middlefather_0_1, middlefather_0_3, middlefather_1_1 -->
+		<context>MapOnly</context>
+		<maxSimultaneous>2</maxSimultaneous>
+		<subSounds>
+			<li>
+				<grains>
+					<li Class="AudioGrain_Clip">
+						<clipPath>VagrantTweaks/Laevateinn/Hit_Sealed_1</clipPath>
+					</li>
+					<li Class="AudioGrain_Clip">
+						<clipPath>VagrantTweaks/Laevateinn/Hit_Sealed_2</clipPath>
+					</li>
+					<li Class="AudioGrain_Clip">
+						<clipPath>VagrantTweaks/Laevateinn/Hit_Sealed_3</clipPath>
+					</li>
+				</grains>
+				<volumeRange>35~35</volumeRange>
+			</li>
+		</subSounds>
+	</SoundDef>
+	<SoundDef>
+		<defName>VT_LaevateinnHit_First</defName>
+		<!-- middlefather_0_7-1, middlefather_0_7-2, middlefather_1_2-1 -->
+		<context>MapOnly</context>
+		<maxSimultaneous>2</maxSimultaneous>
+		<subSounds>
+			<li>
+				<grains>
+					<li Class="AudioGrain_Clip">
+						<clipPath>VagrantTweaks/Laevateinn/Hit_First_1</clipPath>
+					</li>
+					<li Class="AudioGrain_Clip">
+						<clipPath>VagrantTweaks/Laevateinn/Hit_First_2</clipPath>
+					</li>
+					<li Class="AudioGrain_Clip">
+						<clipPath>VagrantTweaks/Laevateinn/Hit_First_3</clipPath>
+					</li>
+				</grains>
+				<volumeRange>35~35</volumeRange>
+			</li>
+		</subSounds>
+	</SoundDef>
+	<SoundDef>
+		<defName>VT_LaevateinnHit_Second</defName>
+		<!-- middlefather_0_9-1, middlefather_0_9-2, middlefather_0_8 -->
+		<context>MapOnly</context>
+		<maxSimultaneous>2</maxSimultaneous>
+		<subSounds>
+			<li>
+				<grains>
+					<li Class="AudioGrain_Clip">
+						<clipPath>VagrantTweaks/Laevateinn/Hit_Second_1</clipPath>
+					</li>
+					<li Class="AudioGrain_Clip">
+						<clipPath>VagrantTweaks/Laevateinn/Hit_Second_2</clipPath>
+					</li>
+					<li Class="AudioGrain_Clip">
+						<clipPath>VagrantTweaks/Laevateinn/Hit_Second_3</clipPath>
+					</li>
+				</grains>
+				<volumeRange>35~35</volumeRange>
+			</li>
+		</subSounds>
+	</SoundDef>
+	<SoundDef>
+		<defName>VT_LaevateinnHit_Final</defName>
+		<!-- middlefather_f_1, middlefather_f_1-2, middlefather_f_1-1 -->
+		<context>MapOnly</context>
+		<maxSimultaneous>2</maxSimultaneous>
+		<subSounds>
+			<li>
+				<grains>
+					<li Class="AudioGrain_Clip">
+						<clipPath>VagrantTweaks/Laevateinn/Hit_Final_1</clipPath>
+					</li>
+					<li Class="AudioGrain_Clip">
+						<clipPath>VagrantTweaks/Laevateinn/Hit_Final_2</clipPath>
+					</li>
+					<li Class="AudioGrain_Clip">
+						<clipPath>VagrantTweaks/Laevateinn/Hit_Final_3</clipPath>
+					</li>
+				</grains>
+				<volumeRange>35~35</volumeRange>
+			</li>
+		</subSounds>
+	</SoundDef>
+</Defs>

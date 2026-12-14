@@ -130,10 +130,8 @@ namespace VagrantTweaks
             foreach (MethodInfo m in skillUsers) harmony.Patch(m, transpiler: skillTranspiler);
             if (skillCalls == 0)
                 Log.Warning("[Vagrant Tweaks] The research-type jobs changed. Bioticors may fail at them.");
-            harmony.Patch(canUse,
-                prefix: new HarmonyMethod(typeof(BioticorPatches), nameof(PawnCanUseWorkGiver_Prefix)),
-                postfix: new HarmonyMethod(typeof(BioticorPatches), nameof(PawnCanUseWorkGiver_Postfix)),
-                finalizer: new HarmonyMethod(typeof(BioticorPatches), nameof(PawnCanUseWorkGiver_Finalizer)));
+            MechWorkGiverPatches.Register(harmony, bioticor, IsAllowedResearchGiver);
+            harmony.Patch(canUse, postfix: new HarmonyMethod(typeof(BioticorPatches), nameof(PawnCanUseWorkGiver_Postfix)));
             harmony.Patch(canHack, postfix: new HarmonyMethod(typeof(BioticorPatches), nameof(IsCapableOfHacking_Postfix)));
             Available = true;
         }
@@ -306,21 +304,7 @@ namespace VagrantTweaks
             giver.def.workType == WorkTypeDefOf.Research && AllowedResearchGivers.Contains(giver.GetType());
 
         // Vanilla rejects mechs on work givers flagged canBeDoneByMechs = false, which is every vanilla research work
-        // giver but hacking. For the Bioticor on an allowed one the flag is lifted for this one check.
-        public static void PawnCanUseWorkGiver_Prefix(Pawn pawn, WorkGiver giver, out bool __state)
-        {
-            __state = false;
-            if (pawn?.def != bioticor || giver?.def == null || giver.def.canBeDoneByMechs || !IsAllowedResearchGiver(giver))
-                return;
-            giver.def.canBeDoneByMechs = true;
-            __state = true;
-        }
-
-        public static void PawnCanUseWorkGiver_Finalizer(WorkGiver giver, bool __state)
-        {
-            if (__state) giver.def.canBeDoneByMechs = false;
-        }
-
+        // giver but hacking. MechWorkGiverPatches lifts the flag for the Bioticor on an allowed one, for that one check.
         public static void PawnCanUseWorkGiver_Postfix(Pawn pawn, WorkGiver giver, ref bool __result)
         {
             if (!__result || pawn.def != bioticor) return;

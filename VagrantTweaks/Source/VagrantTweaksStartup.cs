@@ -22,6 +22,7 @@ namespace VagrantTweaks
             Safe("Limbus Relic Weapons", () => LimbusPatches.Init(harmony));
             Safe("Limbus Relic Weapons (Laevateinn heat)", () => LaevateinnHeatPatches.Init(harmony));
             Safe("Limbus Relic Weapons (glowing blades)", () => LimbusGlowPatches.Init(harmony));
+            Safe("Limbus Relic Weapons (Dihui bladetrails)", () => DihuiBladetrailPatches.Init(harmony));
             Safe("Combat Extended", () => CombatExtendedPatches.Init(harmony));
             Safe("Vanilla Gravship Expanded", () => GravshipPatches.Init(harmony));
             Safe("Vanilla Gravship Expanded (vac roof)", () => VacRoofPatches.Init(harmony));
@@ -43,6 +44,10 @@ namespace VagrantTweaks
             Safe("Additions (wall cooler and heater)", () => WallTempPatches.Init(harmony));
             Safe("Additions (tunneler deep drills)", () => TunnelerPatches.Init(harmony));
             Safe("Additions (cryptosleep casket)", CryptosleepCasketPatches.Init);
+            Safe("Additions (Caduceus)", () => CaduceusPatches.Init(harmony));
+            Safe("Weapons that change form (relics, sidearms)", () => WeaponFormPatches.Init(harmony));
+            Safe("Simple Sidearms (Limbus and Caduceus forms)", () => SimpleSidearmsPatches.Init(harmony));
+            Safe("Hitting adjacent enemies (Caduceus' scythe, greatsword and whip)", () => MeleeCleavePatches.Init(harmony));
             Safe("Additions (orbital trader scaling)", () => OrbitalTraderPatches.Init(harmony));
             Safe("[sbz] Fridge", () => FridgePatches.Init(harmony));
             Safe("Vanilla Psycasts Expanded (psychic coma)", () => PsycastComaPatches.Init(harmony));
@@ -75,6 +80,7 @@ namespace VagrantTweaks
                 Safe("Vanilla Psycasts Expanded (psychic coma)", PsycastComaPatches.ApplySettings);
             if (AlloypackSplitterPatches.Available) Safe("Vanilla Recycling Expanded (alloypack splitter)", AlloypackSplitterPatches.ApplySettings);
             if (HazardHelmetPatches.Available) Safe("Vanilla Factions Expanded - Pirates (hazard helmet)", HazardHelmetPatches.ApplySettings);
+            if (CaduceusPatches.Available) Safe("Additions (Caduceus)", CaduceusPatches.ApplySettings);
         }
 
         internal static void Safe(string what, Action action)

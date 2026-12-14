@@ -1,5 +1,61 @@
 # Vagrant Tweaks changelog
 
+## 1.3 (2026-12-14)
+
+Everything added since 1.2.
+
+### New: Caduceus (Vagrant Tweaks - Additions; toggle, needs a restart)
+
+- Rien's vial from Limbus Company: a relic-class melee weapon, found like Limbus Relic Weapons' relics (exotic
+  goods traders, quest rewards, ideoligion relics).
+- While its bearer fights it shifts between nine forms (hatchet, stiletto, bastard sword, rapier, hammer,
+  greatsword, lance, whip, scythe), each with its own art, pose and Limbus Company hit sounds.
+- It takes a new form every few strikes that land. Misses, dodges and parries don't count, and one swing that hits
+  several enemies counts once.
+- Psychically deaf bearers get the deadliest forms more often and hold them longer; the info card shows the
+  bearer's affinity.
+- Every scythe attack also hits all enemies next to the bearer; every greatsword or whip hit on a pawn also hits
+  two more. The scythe is drawn at half weight.
+- It returns to the vial when its bearer stands down. Drafting them again within two hours brings back the same
+  form with the strikes it had left.
+- Furioso replica, once all nine shapes are taken: the bearer dashes between targets within 15 tiles, striking
+  3-6 times with a different form each dash, every hit stunning, then finishes with 4-8 scythe strikes. The meter
+  drains one per dash. During the run the bearer can't be stunned and dodges every melee attack (200%, applied
+  after the dodge curve); under Combat Extended they can't be suppressed and every strike suppresses nearby
+  enemies. A full run ends on the scythe with 5 strikes; a run cut short keeps the unused charge and the form in
+  hand.
+- Grants Indulgence in the prescripts: up to 3 stacks of mood, move speed, melee speed, melee dodge and 10% ranged
+  dodge (with or without Vanilla Expanded Framework); under CE also crit, parry and counter-parry chance.
+- Raiders can use it, Furioso replica included.
+- Settings: Limbus Company hit sounds for the forms, and the swap sound. God mode: "DEV: Fill Caduceus".
+- Combat Extended: CE melee tools and stats for every form.
+
+### Limbus Relic Weapons
+
+- Laevateinn's final form stays unsealed until it is re-sealed: no charge drain, no revert (always on; the
+  setting was removed).
+- No fire rain while the fully unsealed Laevateinn is on the map (always on; the setting was removed).
+- Re-seal Laevateinn takes 10 seconds and sounds like sheathing Dihui.
+- Laevateinn special heat: a fire about every 2 seconds (was 4), at full fire size.
+- New Laevateinn unseal sounds (toggle) and hit sounds (toggle): Middlefather's battle sounds from Limbus Company,
+  three hit sounds per stage.
+- Glowing Laevateinn: the fully unsealed blade gets a hand-painted base under its glow, and its tang stays
+  visible.
+- Dihui's bladetrails follow pawns (toggle): a hit puts the trail on the pawn, and it pops for the sheathe damage
+  when Dihui is sheathed, after 5 hours, or when the pawn dies. At most 5 are drawn per pawn; past that the
+  oldest are drawn larger.
+- Dihui, unsheathed: its bladetrails also land on up to 3 enemies next to the wielder (toggle).
+- Combat Extended: Laevateinn rebalanced against the persona weapons (sealed like an excellent persona zeushammer,
+  up to fully unsealed above a legendary persona plasmasword).
+- Fix (Simple Sidearms): sidearm memory follows weapons that change form (Laevateinn, Dihui, Tiansha, Caduceus);
+  pawns no longer get stuck swapping between two Laevateinns.
+- Fix (Ideology): a relic weapon stays the relic when it changes form.
+
+### Other
+
+- Performance: one shared mech work patch for the bioticor and tunnelers, a cached wall check for the
+  over-the-wall cooler and heater, and fewer allocations when drawing vac roof borders.
+
 ## 1.2 (2026-12-08)
 
 Everything added since 1.1.1.

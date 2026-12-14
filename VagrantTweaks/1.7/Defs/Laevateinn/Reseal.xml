@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<!-- Re-sealing the fully unsealed Lævateinn takes 10 seconds (user, 2026-12-14; 5 s from 2026-12-13, instant before). Started by the
+	     "Re-seal Lævateinn" button (LaevateinnHeatPatches); does nothing without Limbus Relic Weapons. -->
+	<JobDef>
+		<defName>VT_ResealLaevateinn</defName>
+		<driverClass>VagrantTweaks.JobDriver_ResealLaevateinn</driverClass>
+		<reportString>re-sealing Lævateinn.</reportString>
+		<casualInterruptible>false</casualInterruptible>
+		<suspendable>false</suspendable>
+		<alwaysShowWeapon>true</alwaysShowWeapon>
+	</JobDef>
+</Defs>

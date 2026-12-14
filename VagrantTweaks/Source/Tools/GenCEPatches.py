@@ -11,6 +11,7 @@ Rule used everywhere: CE value of the closest vanilla match  x  (target mod valu
 Vanilla tools without an explicit armorPenetration use the game default, power x 0.015.
 Run:  python -I GenCEPatches.py   (writes into ../../1.7/CombatExtended)
 """
+import math
 import os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -430,6 +431,8 @@ def set_tool_field(tool_xp, field, value):
 def limbus_penetration_ops():
     ops = []
     for d, label, old_s, old_b, s, bl in limbus_penetration():
+        if d.startswith('LRW_Laevateinn'):
+            continue   # written with the rest of Laevateinn's stats (laevateinn_ops)
         tool = f'Defs/ThingDef[defName="{d}"]/tools/li[label="{label}"]'
         was = f'was {str(old_s) + " mm" if old_s is not None else "no sharp"} / {old_b} MPa'
         now = f'{r(s, 1) + " mm" if s is not None else "sharp unchanged"} / {r(bl, 1) + " MPa" if bl is not None else "unchanged"}'
@@ -442,9 +445,118 @@ def limbus_penetration_ops():
     return ops
 
 
+# Laevateinn against the persona weapons (user, 2026-12-13: its CE stats were far below them). The persona
+# plasmasword's and persona zeushammer's tools from CE's Royalty patch (Weapons_RoyaltyBladelinkMelee.xml), scaled
+# by quality: damage by MeleeWeapon_DamageMultiplier, penetration by CE's MeleePenetrationFactor; cooldowns don't
+# change with quality, and Laevateinn has no quality. The user's targets:
+#  - sealed: an excellent persona zeushammer's head (its damage properties, not the EMP);
+#  - first seal removed: blunt attacks and penetration on par with a normal persona zeushammer, the edge around an
+#    excellent persona plasmasword. Limbus' CE patch dropped this form's blunt "sealed edge" (the vanilla def has
+#    it, as likely as the unsealed edge), so it is added back as that blunt attack;
+#  - second seal removed: the same blunt, the edge around a masterwork persona plasmasword;
+#  - final: stronger than a legendary persona plasmasword even without the burn: each attack above its counterpart's
+#    damage and penetration (the cooldowns are already shorter).
+# "Blunt penetration" of the edges is what a deflected cut hits with; on par with the zeushammer too.
+# Upgrades only: damage and penetration take the higher, cooldown the shorter, of the current value (Limbus' CE
+# patch, then the armor tiers above) and the target. "On par": damage to 1, penetration to 0.1; "above": the next
+# 1 or 0.1 up.
+PERSONA_ZEUS_HEAD = dict(power=58, cooldown=2.19, sharp=0, blunt=200)
+PERSONA_PLASMA_EDGE = dict(power=51, cooldown=1.03, sharp=29.04, blunt=5.576)
+PERSONA_PLASMA_POINT = dict(power=26, cooldown=0.96, sharp=38.72, blunt=2.478)
+QUALITY_DAMAGE = dict(normal=1.0, excellent=1.2, masterwork=1.45, legendary=1.65)
+QUALITY_PEN = dict(normal=1.0, excellent=1.2, masterwork=1.35, legendary=1.5)
+
+
+def persona(tool, quality):
+    return dict(power=tool['power'] * QUALITY_DAMAGE[quality], cooldown=tool['cooldown'],
+                sharp=tool['sharp'] * QUALITY_PEN[quality], blunt=tool['blunt'] * QUALITY_PEN[quality])
+
+
+def on_par(t):
+    return dict(power=round(t['power']), cooldown=t['cooldown'], sharp=round(t['sharp'], 1), blunt=round(t['blunt'], 1))
+
+
+def above(t):
+    up = lambda x, step: round((math.floor(x / step + 1e-9) + 1) * step, 1)
+    return dict(power=up(t['power'], 1), cooldown=t['cooldown'], sharp=up(t['sharp'], 0.1), blunt=up(t['blunt'], 0.1))
+
+
+def laevateinn_tools():
+    """(def, tool label, Limbus CE values, target, new tool?) with values power/cooldown/sharp/blunt; sharp None = the
+    tool has no sharp penetration field and isn't given one (blunt attacks)."""
+    tiers = {(d, label): (s, b) for d, label, _, _, s, b in limbus_penetration()}
+    zeus = on_par(persona(PERSONA_ZEUS_HEAD, 'normal'))
+    blunt_attack = dict(zeus, sharp=None)
+
+    def edge(quality):
+        t = on_par(persona(PERSONA_PLASMA_EDGE, quality))
+        return dict(t, blunt=max(t['blunt'], zeus['blunt']))
+
+    def cur(d, label, power, cooldown, sharp, blunt):
+        s, b = tiers.get((d, label), (None, None))
+        return dict(power=power, cooldown=cooldown, sharp=s if s is not None else sharp, blunt=max(blunt, b or 0))
+
+    return [
+        ('LRW_LaevateinnSealed', '"edge"', cur('LRW_LaevateinnSealed', '"edge"', 50, 3.0, None, 160),
+         dict(on_par(persona(PERSONA_ZEUS_HEAD, 'excellent')), sharp=None), False),
+        ('LRW_LaevateinnFirst', 'sealed edge', None, blunt_attack, True),
+        ('LRW_LaevateinnFirst', 'unsealed edge', cur('LRW_LaevateinnFirst', 'unsealed edge', 40, 2.0, 0, 120),
+         edge('excellent'), False),
+        ('LRW_LaevateinnSecond', 'unsealed edge', cur('LRW_LaevateinnSecond', 'unsealed edge', 30, 2.5, 0, 100),
+         edge('masterwork'), False),
+        ('LRW_LaevateinnSecond', 'point', cur('LRW_LaevateinnSecond', 'point', 20, 2.0, None, 10), blunt_attack, False),
+        ('LRW_Laevateinn', 'red hot edge', cur('LRW_Laevateinn', 'red hot edge', 18, 0.83, 18, 2.88),
+         above(persona(PERSONA_PLASMA_EDGE, 'legendary')), False),
+        ('LRW_Laevateinn', 'red hot point', cur('LRW_Laevateinn', 'red hot point', 8, 0.94, 25, 1.28),
+         above(persona(PERSONA_PLASMA_POINT, 'legendary')), False),
+    ]
+
+
+def laevateinn_ops():
+    ops = []
+    for d, label, now, target, new_tool in laevateinn_tools():
+        if new_tool:
+            t = target
+            tools = f'Defs/ThingDef[defName="{d}"]/tools'
+            li = (f'<li Class="CombatExtended.ToolCE">\n\t<label>{label}</label>\n\t<capacities>\n'
+                  f'\t\t<li>LRW_LaevateinnBlunt</li>\n\t</capacities>\n\t<power>{r(t["power"], 1)}</power>\n'
+                  f'\t<cooldownTime>{r(t["cooldown"])}</cooldownTime>\n'
+                  f'\t<armorPenetrationBlunt>{r(t["blunt"], 1)}</armorPenetrationBlunt>\n'
+                  f'\t<linkedBodyPartsGroup>Head</linkedBodyPartsGroup>\n\t<chanceFactor>1</chanceFactor>\n</li>')
+            ops.append(
+                f'\n\t<!-- {d} "{label}" (blunt), added back: {r(t["power"], 1)} damage / {r(t["cooldown"])} s / '
+                f'{r(t["blunt"], 1)} MPa -->\n'
+                f'\t<Operation Class="PatchOperationConditional">\n\t\t<xpath>{tools}/li[label="{label}"]</xpath>\n'
+                f'\t\t<nomatch Class="PatchOperationAdd">\n\t\t\t<xpath>{tools}</xpath>\n\t\t\t<value>\n'
+                + ''.join('\t\t\t\t' + line + '\n' for line in li.split('\n'))
+                + '\t\t\t</value>\n\t\t</nomatch>\n\t</Operation>\n')
+            continue
+        new = dict(power=max(now['power'], target['power']), cooldown=min(now['cooldown'], target['cooldown']),
+                   sharp=None if target['sharp'] is None else max(now['sharp'] or 0, target['sharp']),
+                   blunt=max(now['blunt'], target['blunt']))
+        q = "'" if '"' in label else '"'
+        tool = f'Defs/ThingDef[defName="{d}"]/tools/li[label={q}{label}{q}]'
+        desc = (f'{r(new["power"], 1)} damage / {r(new["cooldown"])} s / '
+                + (f'{r(new["sharp"], 1)} mm / ' if new['sharp'] is not None else '')
+                + f'{r(new["blunt"], 1)} MPa')
+        was = (f'{r(now["power"], 1)} / {r(now["cooldown"])} s / '
+               + (f'{r(now["sharp"], 1)} mm / ' if now['sharp'] is not None else '')
+               + f'{r(now["blunt"], 1)} MPa')
+        o = f'\n\t<!-- {d} "{label}": {desc} (was {was} with Limbus\' CE patch and the armor tiers) -->\n'
+        if new['power'] != now['power']:
+            o += set_tool_field(tool, 'power', r(new['power'], 1))
+        if new['cooldown'] != now['cooldown']:
+            o += set_tool_field(tool, 'cooldownTime', r(new['cooldown']))
+        o += set_tool_field(tool, 'armorPenetrationBlunt', r(new['blunt'], 1))
+        if new['sharp'] is not None:
+            o += set_tool_field(tool, 'armorPenetrationSharp', r(new['sharp'], 1))
+        ops.append(o)
+    return ops
+
+
 def limbus():
     dmg = 'Defs/DamageDef[defName="LRW_BladetrailCut"]'
-    return limbus_penetration_ops() + [
+    return limbus_penetration_ops() + laevateinn_ops() + [
         op('PatchOperationReplace', 'Defs/ManeuverDef[defName="LRW_Rend"]/verb/verbClass',
            '<verbClass>CombatExtended.Verb_MeleeAttackCE</verbClass>',
            '========== Dihui point/edge (LRW_Rend): CE melee verb, so the ToolCE armor penetration and ripostes work. =========='),
@@ -606,6 +718,77 @@ def vagrant_tweaks_astronaut_beam():
     ]
 
 
+# ------------------------------------------------------------------ Vagrant Tweaks Caduceus (Additions)
+# Caduceus' nine forms (1.7/Patches/Caduceus.xml; that file sorts before this one, case-insensitively, so the defs
+# exist when this runs; off by the toggle, the conditional skips everything). Tools from the design's CE table
+# (docs/superpowers/specs/2026-12-12-caduceus-design.md, made by Source/Tools/CaduceusStats.py): each base weapon's
+# CE tool scaled by plasteel and tier, penetrations set to the form's armor tier. Bulk 1 on every form and the vial.
+# Check after a change: python -I tests/check_ce_caduceus.py (every xpath must match; a sequence stops at a miss).
+# Equipped crit / parry / dodge copied from each form's base weapon under CE (CE's Core and Royalty melee patches):
+CE_MELEE_OFFSETS = {  # (MeleeCritChance, MeleeParryChance, MeleeDodgeChance)
+    'axe': (0.13, 0.2, 0.2),         # MeleeWeapon_Axe (Royalty/Patches/Royalty/ThingDefs_Misc/Weapons_RoyaltyMelee.xml)
+    'knife': (0.5, 0.15, 0.05),      # MeleeWeapon_Knife (Patches/Core/ThingDefs_Misc/Weapons_Melee.xml)
+    'longsword': (0.5, 0.6, 0.4),    # MeleeWeapon_LongSword (same)
+    'gladius': (0.2, 0.35, 0.2),     # MeleeWeapon_Gladius (same)
+    'warhammer': (1.25, 0.36, 0.3),  # MeleeWeapon_Warhammer (Royalty)
+    'spear': (0.17, 1.45, 0.9),      # MeleeWeapon_Spear (Core)
+}
+# (form, base weapon, tools[(label, capacity, power, cooldown, sharp mm, blunt MPa, chanceFactor)])
+CADUCEUS = [
+    ('Hatchet', 'axe', [('handle', 'Poke', 3.0, 1.66, None, 44.2, 0.1), ('blade', 'Cut', 30.3, 2.47, 20.8, 3.3, None)]),
+    ('Stiletto', 'knife', [('handle', 'Blunt', 1.0, 1.26, None, 44.2, 0.33), ('point', 'Stab', 13.3, 1.20, 22.9, 1.2, None)]),
+    ('BastardSword', 'longsword', [('handle', 'Blunt', 4.0, 1.78, None, 44.2, 0.1), ('point', 'Stab', 21.8, 1.78, 22.9, 1.2, None),
+                                   ('edge', 'Cut', 48.4, 1.64, 20.8, 3.3, None)]),
+    ('Rapier', 'gladius', [('handle', 'Blunt', 2.2, 1.44, None, 58.5, 0.33), ('point', 'Stab', 35.6, 1.44, 28.6, 1.5, None),
+                           ('edge', 'Cut', 26.4, 1.34, 26.0, 4.2, 0.5)]),
+    ('Hammer', 'warhammer', [('handle', 'Poke', 4.3, 1.89, None, 58.5, 0.1), ('head', 'Blunt', 29.2, 2.45, None, 58.5, None)]),
+    ('Greatsword', 'longsword', [('handle', 'Blunt', 4.3, 1.78, None, 58.5, 0.1), ('point', 'Stab', 30.9, 2.23, 28.6, 1.5, None),
+                                 ('edge', 'Cut', 68.6, 2.05, 26.0, 4.2, None)]),
+    ('Lance', 'spear', [('shaft', 'Blunt', 8.2, 1.35, None, 78.0, 0.15), ('point', 'Stab', 41.2, 1.19, 40.0, 2.1, None)]),
+    ('Whip', 'warhammer', [('handle', 'Poke', 4.7, 1.89, None, 78.0, 0.1), ('lash', 'Blunt', 31.6, 2.45, None, 78.0, None)]),
+    ('Scythe', 'longsword', [('snath', 'Blunt', 5.0, 1.26, None, 94.9, 0.1), ('tip', 'Stab', 27.7, 1.20, 48.6, 2.5, None),
+                             ('blade', 'Cut', 61.6, 1.18, 44.2, 7.1, None)]),
+]
+# Indulgence in the prescripts, per stack (user, 2026-12-12): +5% crit, parry and counter-parry chance (CE-only stats).
+INDULGENCE_PER_STACK = 0.05
+
+
+def caduceus():
+    inner = []
+    def xp(d): return f'Defs/ThingDef[defName="{d}"]'
+    for form, base, tools in CADUCEUS:
+        d = xp('VT_Caduceus_' + form)
+        crit, parry, dodge = CE_MELEE_OFFSETS[base]
+        inner.append(op('PatchOperationReplace', d + '/tools',
+                        '<tools>\n' + ''.join('\t' + line + '\n' for t in tools for line in
+                                             tool_ce(t[0], [t[1]], t[2], t[3], sharp=t[4], blunt=t[5], cf=t[6]).rstrip('\n').split('\n'))
+                        + '</tools>', f'{form} (base weapon under CE: {base})'))
+        inner.append(op('PatchOperationAdd', d,
+                        f'<equippedStatOffsets>\n\t<MeleeCritChance>{r(crit)}</MeleeCritChance>\n'
+                        f'\t<MeleeParryChance>{r(parry)}</MeleeParryChance>\n\t<MeleeDodgeChance>{r(dodge)}</MeleeDodgeChance>\n'
+                        '</equippedStatOffsets>'))
+    vial = xp('VT_Caduceus')
+    inner.append(op('PatchOperationReplace', vial + '/tools',
+                    '<tools>\n' + ''.join('\t' + line + '\n' for line in
+                                         tool_ce('vial', ['Blunt'], 1, 2, blunt=1).rstrip('\n').split('\n')) + '</tools>',
+                    'The vial: it never strikes (the first attack shifts it into a form); placeholder tool'))
+    # Patches run on the raw XML: only the abstract base has statBases, and the vial and forms inherit them.
+    inner.append(op('PatchOperationAdd', 'Defs/ThingDef[@Name="VT_CaduceusBase"]/statBases', '<Bulk>1</Bulk>',
+                    'Bulk 1 on the vial and every form (inherited from VT_CaduceusBase)'))
+    for n in (1, 2, 3):
+        v = INDULGENCE_PER_STACK * n
+        inner.append(op('PatchOperationAdd', f'Defs/HediffDef[defName="VT_IndulgenceInThePrescripts"]/stages/li[{n}]/statOffsets',
+                        f'<MeleeCritChance>{r(v)}</MeleeCritChance>\n<MeleeParryChance>{r(v)}</MeleeParryChance>\n'
+                        f'<MeleeCounterParryBonus>{r(v)}</MeleeCounterParryBonus>',
+                        'Indulgence in the prescripts: +5% crit, parry and counter-parry chance per stack' if n == 1 else None))
+    # Indent the inner operations one level inside the conditional's sequence.
+    body = ''.join(inner).replace('\n\t', '\n\t\t\t\t')
+    return ['\n\t<Operation Class="PatchOperationConditional">\n\t\t<xpath>Defs/ThingDef[defName="VT_Caduceus"]</xpath>\n'
+            '\t\t<match Class="PatchOperationSequence">\n\t\t\t<operations>' +
+            body.replace('<Operation Class=', '<li Class=').replace('</Operation>', '</li>') +
+            '\t\t\t</operations>\n\t\t</match>\n\t</Operation>\n']
+
+
 if __name__ == '__main__':
     ops = []
     for c in CREATURES:
@@ -625,3 +808,5 @@ if __name__ == '__main__':
           'Vagrant Tweaks bioticor mech: what CE gives Alpha Mechs\' geneticor, which it copies.')
     write(os.path.join('VagrantTweaks', 'Patches', 'CE_AstronautBeam.xml'), vagrant_tweaks_astronaut_beam(),
           'Vagrant Tweaks astronaut beam emitter: CE gun, one mech beam repeater laser per shot.')
+    write(os.path.join('VagrantTweaks', 'Patches', 'CE_Caduceus.xml'), caduceus(),
+          'Vagrant Tweaks Caduceus: CE tools, Bulk and melee stats for its forms; CE stats for Indulgence in the prescripts.')

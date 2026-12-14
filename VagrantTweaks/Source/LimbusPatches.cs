@@ -4,6 +4,7 @@ using HarmonyLib;
 using RimWorld;
 using UnityEngine;
 using Verse;
+using Verse.Sound;
 
 namespace VagrantTweaks
 {
@@ -12,11 +13,35 @@ namespace VagrantTweaks
     ///  1. Seal fix: replaces ThingComp_Laevateinn.CompTickLong so a Laevateinn that reverts to a previous
     ///     seal stage while stored in a container (stockpile shelf, caravan, transporter, ...) is swapped
     ///     inside that container instead of being destroyed with nothing spawned in its place.
+    ///     With "Final form stays unsealed" on, the final form (LRW_Laevateinn) skips the tick: no charge drain,
+    ///     no revert; it changes back only through the re-seal job (LaevateinnHeatPatches).
     ///  2. Pushes the configurable values from settings onto the weapon / ability Defs.
+    ///  3. Unseal sounds: a postfix on AbilityComp_LaevateinnTransform.Apply plays VT_LaevateinnUnseal_<stage>.
     /// </summary>
     public static class LimbusPatches
     {
         public static bool Present { get; private set; }
+        public static bool UnsealSoundsAvailable { get; private set; }
+        public static bool HitSoundsAvailable { get; private set; }
+
+        private const string FinalDefName = "LRW_Laevateinn";
+        private static AccessTools.FieldRef<object, ThingDef> nextLaevateinnRef;
+        private static readonly Dictionary<string, string> unsealSounds = new Dictionary<string, string>
+        {
+            { "LRW_LaevateinnFirst", "VT_LaevateinnUnseal_First" },
+            { "LRW_LaevateinnSecond", "VT_LaevateinnUnseal_Second" },
+            { "LRW_Laevateinn", "VT_LaevateinnUnseal_Final" },
+        };
+        // Each stage's own meleeHitSound (the monosword's) and its Limbus one (user, 2026-12-14).
+        private static readonly Dictionary<string, string> hitSoundNames = new Dictionary<string, string>
+        {
+            { "LRW_LaevateinnSealed", "VT_LaevateinnHit_Sealed" },
+            { "LRW_LaevateinnFirst", "VT_LaevateinnHit_First" },
+            { "LRW_LaevateinnSecond", "VT_LaevateinnHit_Second" },
+            { "LRW_Laevateinn", "VT_LaevateinnHit_Final" },
+        };
+        private static readonly Dictionary<ThingDef, SoundDef> originalHitSounds = new Dictionary<ThingDef, SoundDef>();
+        private static readonly Dictionary<ThingDef, SoundDef> limbusHitSounds = new Dictionary<ThingDef, SoundDef>();
 
         private static Type compType;
         private static Type propsType;
@@ -49,6 +74,7 @@ namespace VagrantTweaks
             previousLaevateinnRef = AccessTools.FieldRefAccess<ThingDef>(propsType, "previousLaevateinn");
 
             Present = true;
+            InitHitSounds();
 
             var tick = AccessTools.Method(compType, "CompTickLong");
             if (tick == null)
@@ -57,6 +83,58 @@ namespace VagrantTweaks
                 return;
             }
             harmony.Patch(tick, prefix: new HarmonyMethod(typeof(LimbusPatches), nameof(CompTickLong_Prefix)));
+
+            InitUnsealSounds(harmony);
+        }
+
+        // ───────────────────────── Hit sounds ─────────────────────────
+
+        // Vanilla and Combat Extended melee both play the weapon's meleeHitSound first, so swapping it is enough.
+        private static void InitHitSounds()
+        {
+            foreach (KeyValuePair<string, string> kv in hitSoundNames)
+            {
+                ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(kv.Key);
+                SoundDef sound = DefDatabase<SoundDef>.GetNamedSilentFail(kv.Value);
+                if (def == null || sound == null) continue;
+                originalHitSounds[def] = def.meleeHitSound;
+                limbusHitSounds[def] = sound;
+            }
+            HitSoundsAvailable = limbusHitSounds.Count > 0;
+        }
+
+        // ───────────────────────── Unseal sounds ─────────────────────────
+
+        private static void InitUnsealSounds(Harmony harmony)
+        {
+            Type transform = AccessTools.TypeByName("LimbusWeapons.AbilityComp_LaevateinnTransform");
+            Type transformProps = AccessTools.TypeByName("LimbusWeapons.CompProperties_LaevateinnTransform");
+            var apply = transform == null ? null : AccessTools.DeclaredMethod(transform, "Apply",
+                new[] { typeof(LocalTargetInfo), typeof(LocalTargetInfo) });
+            if (apply == null || transformProps == null || AccessTools.Field(transformProps, "nextLaevateinn") == null)
+            {
+                Log.Warning("[Vagrant Tweaks] Laevateinn's unseal ability changed shape. Unseal sounds skipped.");
+                return;
+            }
+            nextLaevateinnRef = AccessTools.FieldRefAccess<ThingDef>(transformProps, "nextLaevateinn");
+            harmony.Patch(apply, postfix: new HarmonyMethod(typeof(LimbusPatches), nameof(TransformApply_Postfix)));
+            UnsealSoundsAvailable = true;
+        }
+
+        public static void TransformApply_Postfix(CompAbilityEffect __instance)
+        {
+            try
+            {
+                if (!Tweaks.LaevateinnUnsealSounds.Value) return;
+                Pawn pawn = __instance.parent?.pawn;
+                ThingDef next = nextLaevateinnRef(__instance.props);
+                if (pawn?.Map == null || next == null || !unsealSounds.TryGetValue(next.defName, out string soundName)) return;
+                DefDatabase<SoundDef>.GetNamedSilentFail(soundName)?.PlayOneShot(new TargetInfo(pawn.Position, pawn.Map));
+            }
+            catch (Exception e)
+            {
+                Log.ErrorOnce("[Vagrant Tweaks] Laevateinn unseal sound failed: " + e, 0x56A61A20);
+            }
         }
 
         // ───────────────────────── Seal fix ─────────────────────────
@@ -76,6 +154,13 @@ namespace VagrantTweaks
 
         private static void SealTick(ThingComp comp)
         {
+            // The final form holds until it is re-sealed by hand (always on; user, 2026-12-14): no drain, no revert.
+            if (comp.parent?.def?.defName == FinalDefName)
+            {
+                skipTickRef(comp) = false;
+                return;
+            }
+
             if (skipTickRef(comp))
             {
                 skipTickRef(comp) = false;
@@ -103,8 +188,10 @@ namespace VagrantTweaks
             // 1) Equipped by a pawn
             if (comp.ParentHolder is Pawn_EquipmentTracker equipment)
             {
+                WeaponFormPatches.Begin(parent);
                 parent.Destroy();
                 equipment.pawn.equipment.AddEquipment((ThingWithComps)replacement);
+                WeaponFormPatches.End(equipment.pawn, parent, replacement);
                 return;
             }
 
@@ -113,8 +200,10 @@ namespace VagrantTweaks
             {
                 IntVec3 pos = parent.Position;
                 Map map = parent.Map;
+                WeaponFormPatches.Begin(parent);
                 parent.Destroy();
                 GenSpawn.Spawn(replacement, pos, map);
+                WeaponFormPatches.End(null, parent, replacement);
                 return;
             }
 
@@ -124,12 +213,16 @@ namespace VagrantTweaks
             holdingOwner.Remove(parent);
             if (holdingOwner.TryAdd(replacement, canMergeWithExistingStacks: false))
             {
+                WeaponFormPatches.Begin(parent);
                 parent.Destroy();
+                WeaponFormPatches.End((holdingOwner.Owner as Pawn_InventoryTracker)?.pawn, parent, replacement);
             }
             else if (heldMap != null)
             {
+                WeaponFormPatches.Begin(parent);
                 parent.Destroy();
                 GenSpawn.Spawn(replacement, heldPos, heldMap);
+                WeaponFormPatches.End(null, parent, replacement);
             }
             else
             {
@@ -150,13 +243,7 @@ namespace VagrantTweaks
             if (comp != null) SetProgress(comp, value);
         }
 
-        private static ThingComp FindLaevateinnComp(Thing thing)
-        {
-            if (thing is ThingWithComps twc && twc.AllComps != null)
-                foreach (ThingComp c in twc.AllComps)
-                    if (compType.IsInstanceOfType(c)) return c;
-            return null;
-        }
+        private static ThingComp FindLaevateinnComp(Thing thing) => SoftDependencyUtil.CompOf(thing, compType);
 
         // ───────────────────────── Def values ─────────────────────────
 
@@ -172,6 +259,11 @@ namespace VagrantTweaks
                     if (propsType.IsInstanceOfType(cp))
                         progressPerAttackRef(cp) = perAttack;
             }
+
+            // Hit sounds (live: read on every hit)
+            bool limbusHits = Tweaks.LaevateinnHitSounds.Value;
+            foreach (KeyValuePair<ThingDef, SoundDef> kv in limbusHitSounds)
+                kv.Key.meleeHitSound = limbusHits ? kv.Value : originalHitSounds[kv.Key];
 
             // Warmups
             foreach (string abilityName in Tweaks.LaevateinnUnsealAbilities)

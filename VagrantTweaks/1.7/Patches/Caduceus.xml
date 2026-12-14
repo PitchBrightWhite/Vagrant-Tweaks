@@ -1,0 +1,830 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+	<!-- "Caduceus" (Vagrant Tweaks - Additions > Caduceus). Rien's vial from Limbus Company: VT_Caduceus (the vial, the
+	     only findable item: exotic traders, quest rewards, ideoligion relics, like Limbus Relic Weapons' relics) and the
+	     nine forms it shifts into while its bearer fights (VT_Caduceus_<Form>, never generated, traded, rewarded or
+	     relic-eligible, and never left on the ground), the Furioso replica ability, the Indulgence in the prescripts
+	     status effect and its mood line, and the hidden per-pawn state (VT_CaduceusState). The logic is in
+	     Source/CaduceusPatches.cs and Source/Caduceus/; the textures come from Source/Tools/GenCaduceusTextures.py.
+	     Vanilla stats from Source/Tools/CaduceusStats.py; the Combat Extended ones are in
+	     1.7/CombatExtended/VagrantTweaks/CE_Caduceus.xml. Settings are read at startup, so a change needs a restart;
+	     off, none of this is added (Caduceus is lost from saves, which still load). -->
+	<Operation Class="VagrantTweaks.PatchOperationTweakEnabled">
+		<tweak>additions.caduceus.enabled</tweak>
+		<match Class="PatchOperationAdd">
+			<xpath>Defs</xpath>
+			<value>
+				<ThingDef Name="VT_CaduceusBase" ParentName="BaseWeapon" Abstract="True">
+					<techLevel>Archotech</techLevel>
+					<useHitPoints>false</useHitPoints>
+					<smeltable>false</smeltable>
+					<burnableByRecipe>false</burnableByRecipe>
+					<equippedAngleOffset>0</equippedAngleOffset>
+					<soundInteract>Interact_MonoSword</soundInteract>
+						<meleeHitSound>MeleeHit_MonoSword</meleeHitSound>
+					<statBases>
+						<MarketValue>10000</MarketValue>
+						<Mass>1</Mass>
+						<DeteriorationRate>0</DeteriorationRate>
+						<Flammability>0</Flammability>
+						<Beauty>0</Beauty>
+					</statBases>
+					<weaponClasses>
+						<li>Melee</li>
+						<li>Ultratech</li>
+					</weaponClasses>
+					<graphicData>
+						<graphicClass>Graphic_Single</graphicClass>
+					</graphicData>
+					<comps Inherit="False">
+						<li Class="CompProperties_Forbiddable" />
+						<li Class="CompProperties_EquippableAbility">
+							<abilityDef>VT_FuriosoReplica</abilityDef>
+						</li>
+						<li Class="CompProperties_Styleable" />
+					</comps>
+				</ThingDef>
+
+				<!-- The vial. It never strikes as the vial: the first melee attack shifts it into a form first. The tool is a
+				     placeholder so the game treats it as a melee weapon. -->
+				<ThingDef ParentName="VT_CaduceusBase">
+					<defName>VT_Caduceus</defName>
+					<label>Caduceus</label>
+					<description>A golden vial of what looks like liquid metal capable of changing its shape and mass, its qualities potentially archotech in nature.\n\nThe form the fluid takes is contingent on its wielder: the firmer the bearer's will, the more often it takes its deadliest shapes and the longer it holds them. Those who are psychically deaf hear nothing but their faith, while the psychically sensitive find the vial fickle.\n\nOnce the fluid has taken all nine shapes, its bearer can perform a flurry of attacks.</description>
+					<!-- Square canvas and a square 50-degree icon, so the inventory icon isn't squished (user, 2026-12-12). -->
+					<graphicData>
+						<texPath>VagrantTweaks/Caduceus/VialGround</texPath>
+						<drawSize>(0.8, 0.8)</drawSize>
+					</graphicData>
+					<uiIconPath>VagrantTweaks/Caduceus/Icon_Vial</uiIconPath>
+					<thingCategories>
+						<li>WeaponsMelee</li>
+					</thingCategories>
+					<tradeability>Buyable</tradeability>
+					<tradeTags>
+						<li>ExoticMisc</li>
+					</tradeTags>
+					<thingSetMakerTags>
+						<li>RewardStandardLowFreq</li>
+					</thingSetMakerTags>
+					<generateCommonality>0.1</generateCommonality>
+					<generateAllowChance>0.1</generateAllowChance>
+					<relicChance>3</relicChance>
+					<tools>
+						<li>
+							<label>vial</label>
+							<capacities>
+								<li>Blunt</li>
+							</capacities>
+							<power>1</power>
+							<cooldownTime>2</cooldownTime>
+						</li>
+					</tools>
+					<comps>
+						<li Class="VagrantTweaks.Caduceus.CompProperties_Caduceus">
+							<formIndex>9</formIndex>
+						</li>
+					</comps>
+				</ThingDef>
+
+				<!-- The nine forms. No thingCategories (they never exist outside a bearer's hands, so they stay out of storage
+				     filters), never traded, generated, rewarded or chosen as a relic. Their graphic is the square inventory icon
+				     (Icon_<Form>, the art turned 50 degrees; user, 2026-12-12): it is only seen in the gear tab and info card,
+				     since CaduceusDraw draws the forms in hand from the full canvases. Each description starts with the vial's
+				     first two paragraphs (user, 2026-12-12). -->
+				<ThingDef ParentName="VT_CaduceusBase">
+					<defName>VT_Caduceus_Hatchet</defName>
+					<label>Caduceus (Hatchet)</label>
+					<description>A golden vial of what looks like liquid metal capable of changing its shape and mass, its qualities potentially archotech in nature.\n\nThe form the fluid takes is contingent on its wielder: the firmer the bearer's will, the more often it takes its deadliest shapes and the longer it holds them. Those who are psychically deaf hear nothing but their faith, while the psychically sensitive find the vial fickle.\n\n"Cry the waterfall like the scent of fallen leaves..."\n\nCaduceus's fluid, hardened into a short-handled hatchet with a heavy chopping blade. One of the vial's most common and humblest shapes.\n\nAfter a few strikes, the fluid flows into a different shape. When its bearer stands down or lets go, it returns to the vial.</description>
+					<graphicData>
+						<texPath>VagrantTweaks/Caduceus/Icon_Hatchet</texPath>
+						<drawSize>(1, 1)</drawSize>
+					</graphicData>
+					<tradeability>None</tradeability>
+					<generateCommonality>0</generateCommonality>
+					<generateAllowChance>0</generateAllowChance>
+					<relicChance>0</relicChance>
+					<tools>
+						<li>
+							<label>handle</label>
+							<capacities>
+								<li>Poke</li>
+							</capacities>
+							<power>8.9</power>
+							<cooldownTime>2</cooldownTime>
+							<armorPenetration>0.52</armorPenetration>
+							<chanceFactor>0.1</chanceFactor>
+						</li>
+						<li>
+							<label>blade</label>
+							<capacities>
+								<li>Cut</li>
+							</capacities>
+							<power>18.2</power>
+							<cooldownTime>2</cooldownTime>
+							<armorPenetration>1.2</armorPenetration>
+						</li>
+					</tools>
+					<comps>
+						<li Class="VagrantTweaks.Caduceus.CompProperties_Caduceus">
+							<formIndex>0</formIndex>
+						</li>
+					</comps>
+				</ThingDef>
+				<ThingDef ParentName="VT_CaduceusBase">
+					<defName>VT_Caduceus_Stiletto</defName>
+					<label>Caduceus (Stiletto)</label>
+					<description>A golden vial of what looks like liquid metal capable of changing its shape and mass, its qualities potentially archotech in nature.\n\nThe form the fluid takes is contingent on its wielder: the firmer the bearer's will, the more often it takes its deadliest shapes and the longer it holds them. Those who are psychically deaf hear nothing but their faith, while the psychically sensitive find the vial fickle.\n\n"Enwrap 330 times in long swaths of frozen blood..."\n\nA slender, edgeless spike of black fluid, made for slipping between armor plates. One of the vial's most common and humblest shapes.\n\nAfter a few strikes, the fluid flows into a different shape. When its bearer stands down or lets go, it returns to the vial.</description>
+					<graphicData>
+						<texPath>VagrantTweaks/Caduceus/Icon_Stiletto</texPath>
+						<drawSize>(1, 1)</drawSize>
+					</graphicData>
+					<tradeability>None</tradeability>
+					<generateCommonality>0</generateCommonality>
+					<generateAllowChance>0</generateAllowChance>
+					<relicChance>0</relicChance>
+					<tools>
+						<li>
+							<label>handle</label>
+							<capacities>
+								<li>Blunt</li>
+							</capacities>
+							<power>8.9</power>
+							<cooldownTime>2</cooldownTime>
+							<armorPenetration>0.52</armorPenetration>
+							<chanceFactor>0.33</chanceFactor>
+						</li>
+						<li>
+							<label>point</label>
+							<capacities>
+								<li>Stab</li>
+							</capacities>
+							<power>15.7</power>
+							<cooldownTime>2</cooldownTime>
+							<armorPenetration>1.32</armorPenetration>
+						</li>
+					</tools>
+					<comps>
+						<li Class="VagrantTweaks.Caduceus.CompProperties_Caduceus">
+							<formIndex>1</formIndex>
+						</li>
+					</comps>
+				</ThingDef>
+				<ThingDef ParentName="VT_CaduceusBase">
+					<defName>VT_Caduceus_BastardSword</defName>
+					<label>Caduceus (Bastard Sword)</label>
+					<description>A golden vial of what looks like liquid metal capable of changing its shape and mass, its qualities potentially archotech in nature.\n\nThe form the fluid takes is contingent on its wielder: the firmer the bearer's will, the more often it takes its deadliest shapes and the longer it holds them. Those who are psychically deaf hear nothing but their faith, while the psychically sensitive find the vial fickle.\n\n"With tempered secret, sever the form..."\n\nA hand-and-a-half sword of black fluid, as ready to thrust as to cut. One of the vial's most common and humblest shapes.\n\nAfter a few strikes, the fluid flows into a different shape. When its bearer stands down or lets go, it returns to the vial.</description>
+					<graphicData>
+						<texPath>VagrantTweaks/Caduceus/Icon_BastardSword</texPath>
+						<drawSize>(1, 1)</drawSize>
+					</graphicData>
+					<tradeability>None</tradeability>
+					<generateCommonality>0</generateCommonality>
+					<generateAllowChance>0</generateAllowChance>
+					<relicChance>0</relicChance>
+					<tools>
+						<li>
+							<label>handle</label>
+							<capacities>
+								<li>Blunt</li>
+							</capacities>
+							<power>8.9</power>
+							<cooldownTime>2</cooldownTime>
+							<armorPenetration>0.52</armorPenetration>
+							<chanceFactor>0.1</chanceFactor>
+						</li>
+						<li>
+							<label>point</label>
+							<capacities>
+								<li>Stab</li>
+							</capacities>
+							<power>27.8</power>
+							<cooldownTime>2.6</cooldownTime>
+							<armorPenetration>1.32</armorPenetration>
+						</li>
+						<li>
+							<label>edge</label>
+							<capacities>
+								<li>Cut</li>
+							</capacities>
+							<power>27.8</power>
+							<cooldownTime>2.6</cooldownTime>
+							<armorPenetration>1.2</armorPenetration>
+						</li>
+					</tools>
+					<comps>
+						<li Class="VagrantTweaks.Caduceus.CompProperties_Caduceus">
+							<formIndex>2</formIndex>
+						</li>
+					</comps>
+				</ThingDef>
+				<ThingDef ParentName="VT_CaduceusBase">
+					<defName>VT_Caduceus_Rapier</defName>
+					<label>Caduceus (Rapier)</label>
+					<description>A golden vial of what looks like liquid metal capable of changing its shape and mass, its qualities potentially archotech in nature.\n\nThe form the fluid takes is contingent on its wielder: the firmer the bearer's will, the more often it takes its deadliest shapes and the longer it holds them. Those who are psychically deaf hear nothing but their faith, while the psychically sensitive find the vial fickle.\n\n"Raise and laugh the blade..."\n\nA long, needle-pointed sword of black fluid, made for precise thrusts. One of the vial's less common shapes.\n\nAfter a few strikes, the fluid flows into a different shape. When its bearer stands down or lets go, it returns to the vial.</description>
+					<graphicData>
+						<texPath>VagrantTweaks/Caduceus/Icon_Rapier</texPath>
+						<drawSize>(1, 1)</drawSize>
+					</graphicData>
+					<tradeability>None</tradeability>
+					<generateCommonality>0</generateCommonality>
+					<generateAllowChance>0</generateAllowChance>
+					<relicChance>0</relicChance>
+					<tools>
+						<li>
+							<label>handle</label>
+							<capacities>
+								<li>Blunt</li>
+							</capacities>
+							<power>9.7</power>
+							<cooldownTime>2</cooldownTime>
+							<armorPenetration>0.59</armorPenetration>
+							<chanceFactor>0.33</chanceFactor>
+						</li>
+						<li>
+							<label>point</label>
+							<capacities>
+								<li>Stab</li>
+							</capacities>
+							<power>21.1</power>
+							<cooldownTime>2</cooldownTime>
+							<armorPenetration>1.52</armorPenetration>
+						</li>
+						<li>
+							<label>edge</label>
+							<capacities>
+								<li>Cut</li>
+							</capacities>
+							<power>21.1</power>
+							<cooldownTime>2</cooldownTime>
+							<armorPenetration>1.38</armorPenetration>
+							<chanceFactor>0.5</chanceFactor>
+						</li>
+					</tools>
+					<comps>
+						<li Class="VagrantTweaks.Caduceus.CompProperties_Caduceus">
+							<formIndex>3</formIndex>
+						</li>
+					</comps>
+				</ThingDef>
+				<ThingDef ParentName="VT_CaduceusBase">
+					<defName>VT_Caduceus_Hammer</defName>
+					<label>Caduceus (Hammer)</label>
+					<description>A golden vial of what looks like liquid metal capable of changing its shape and mass, its qualities potentially archotech in nature.\n\nThe form the fluid takes is contingent on its wielder: the firmer the bearer's will, the more often it takes its deadliest shapes and the longer it holds them. Those who are psychically deaf hear nothing but their faith, while the psychically sensitive find the vial fickle.\n\n"Destroy the sound, crush flat the thought..."\n\nA heavy-headed war hammer of black fluid that breaks armor and bone alike. One of the vial's less common shapes.\n\nAfter a few strikes, the fluid flows into a different shape. When its bearer stands down or lets go, it returns to the vial.</description>
+					<graphicData>
+						<texPath>VagrantTweaks/Caduceus/Icon_Hammer</texPath>
+						<drawSize>(1, 1)</drawSize>
+					</graphicData>
+					<tradeability>None</tradeability>
+					<generateCommonality>0</generateCommonality>
+					<generateAllowChance>0</generateAllowChance>
+					<relicChance>0</relicChance>
+					<tools>
+						<li>
+							<label>handle</label>
+							<capacities>
+								<li>Poke</li>
+							</capacities>
+							<power>11.9</power>
+							<cooldownTime>2.6</cooldownTime>
+							<armorPenetration>0.59</armorPenetration>
+							<chanceFactor>0.1</chanceFactor>
+						</li>
+						<li>
+							<label>head</label>
+							<capacities>
+								<li>Blunt</li>
+							</capacities>
+							<power>21.6</power>
+							<cooldownTime>2.6</cooldownTime>
+							<armorPenetration>0.59</armorPenetration>
+						</li>
+					</tools>
+					<comps>
+						<li Class="VagrantTweaks.Caduceus.CompProperties_Caduceus">
+							<formIndex>4</formIndex>
+						</li>
+					</comps>
+				</ThingDef>
+				<ThingDef ParentName="VT_CaduceusBase">
+					<defName>VT_Caduceus_Greatsword</defName>
+					<label>Caduceus (Greatsword)</label>
+					<description>A golden vial of what looks like liquid metal capable of changing its shape and mass, its qualities potentially archotech in nature.\n\nThe form the fluid takes is contingent on its wielder: the firmer the bearer's will, the more often it takes its deadliest shapes and the longer it holds them. Those who are psychically deaf hear nothing but their faith, while the psychically sensitive find the vial fickle.\n\n"Slam down with weight, topple the body..."\n\nA massive two-handed blade of black fluid. It's slow to swing, but every blow lands with crushing weight. One of the vial's less common shapes.\n\nAfter a few strikes, the fluid flows into a different shape. When its bearer stands down or lets go, it returns to the vial.</description>
+					<graphicData>
+						<texPath>VagrantTweaks/Caduceus/Icon_Greatsword</texPath>
+						<drawSize>(1, 1)</drawSize>
+					</graphicData>
+					<tradeability>None</tradeability>
+					<generateCommonality>0</generateCommonality>
+					<generateAllowChance>0</generateAllowChance>
+					<relicChance>0</relicChance>
+					<tools>
+						<li>
+							<label>handle</label>
+							<capacities>
+								<li>Blunt</li>
+							</capacities>
+							<power>9.7</power>
+							<cooldownTime>2</cooldownTime>
+							<armorPenetration>0.59</armorPenetration>
+							<chanceFactor>0.1</chanceFactor>
+						</li>
+						<li>
+							<label>point</label>
+							<capacities>
+								<li>Stab</li>
+							</capacities>
+							<power>39.5</power>
+							<cooldownTime>3.25</cooldownTime>
+							<armorPenetration>1.52</armorPenetration>
+						</li>
+						<li>
+							<label>edge</label>
+							<capacities>
+								<li>Cut</li>
+							</capacities>
+							<power>39.5</power>
+							<cooldownTime>3.25</cooldownTime>
+							<armorPenetration>1.38</armorPenetration>
+						</li>
+					</tools>
+					<comps>
+						<li Class="VagrantTweaks.Caduceus.CompProperties_Caduceus">
+							<formIndex>5</formIndex>
+						</li>
+					</comps>
+				</ThingDef>
+				<ThingDef ParentName="VT_CaduceusBase">
+					<defName>VT_Caduceus_Lance</defName>
+					<label>Caduceus (Lance)</label>
+					<description>A golden vial of what looks like liquid metal capable of changing its shape and mass, its qualities potentially archotech in nature.\n\nThe form the fluid takes is contingent on its wielder: the firmer the bearer's will, the more often it takes its deadliest shapes and the longer it holds them. Those who are psychically deaf hear nothing but their faith, while the psychically sensitive find the vial fickle.\n\n"Impale in voiceless sorrow..."\n\nA long lance of black fluid that drives through even the heaviest armor. One of the vial's rarest shapes, given more readily to those of unshaken faith.\n\nAfter a few strikes, the fluid flows into a different shape. When its bearer stands down or lets go, it returns to the vial.</description>
+					<graphicData>
+						<texPath>VagrantTweaks/Caduceus/Icon_Lance</texPath>
+						<drawSize>(1, 1)</drawSize>
+					</graphicData>
+					<tradeability>None</tradeability>
+					<generateCommonality>0</generateCommonality>
+					<generateAllowChance>0</generateAllowChance>
+					<relicChance>0</relicChance>
+					<tools>
+						<li>
+							<label>shaft</label>
+							<capacities>
+								<li>Blunt</li>
+							</capacities>
+							<power>15.2</power>
+							<cooldownTime>2.6</cooldownTime>
+							<armorPenetration>0.65</armorPenetration>
+							<chanceFactor>0.15</chanceFactor>
+						</li>
+						<li>
+							<label>point</label>
+							<capacities>
+								<li>Stab</li>
+							</capacities>
+							<power>52.6</power>
+							<cooldownTime>2.6</cooldownTime>
+							<armorPenetration>1.72</armorPenetration>
+						</li>
+					</tools>
+					<comps>
+						<li Class="VagrantTweaks.Caduceus.CompProperties_Caduceus">
+							<formIndex>6</formIndex>
+						</li>
+					</comps>
+				</ThingDef>
+				<ThingDef ParentName="VT_CaduceusBase">
+					<defName>VT_Caduceus_Whip</defName>
+					<label>Caduceus (Whip)</label>
+					<description>A golden vial of what looks like liquid metal capable of changing its shape and mass, its qualities potentially archotech in nature.\n\nThe form the fluid takes is contingent on its wielder: the firmer the bearer's will, the more often it takes its deadliest shapes and the longer it holds them. Those who are psychically deaf hear nothing but their faith, while the psychically sensitive find the vial fickle.\n\n"Lash clean, an absence of mind..."\n\nA heavy whip of black fluid whose lash lands like a war hammer. One of the vial's rarest shapes, given more readily to those of unshaken faith.\n\nAfter a few strikes, the fluid flows into a different shape. When its bearer stands down or lets go, it returns to the vial.</description>
+					<graphicData>
+						<texPath>VagrantTweaks/Caduceus/Icon_Whip</texPath>
+						<drawSize>(1, 1)</drawSize>
+					</graphicData>
+					<tradeability>None</tradeability>
+					<generateCommonality>0</generateCommonality>
+					<generateAllowChance>0</generateAllowChance>
+					<relicChance>0</relicChance>
+					<tools>
+						<li>
+							<label>handle</label>
+							<capacities>
+								<li>Poke</li>
+							</capacities>
+							<power>12.9</power>
+							<cooldownTime>2.6</cooldownTime>
+							<armorPenetration>0.65</armorPenetration>
+							<chanceFactor>0.1</chanceFactor>
+						</li>
+						<li>
+							<label>lash</label>
+							<capacities>
+								<li>Blunt</li>
+							</capacities>
+							<power>23.4</power>
+							<cooldownTime>2.6</cooldownTime>
+							<armorPenetration>0.65</armorPenetration>
+						</li>
+					</tools>
+					<comps>
+						<li Class="VagrantTweaks.Caduceus.CompProperties_Caduceus">
+							<formIndex>7</formIndex>
+						</li>
+					</comps>
+				</ThingDef>
+				<ThingDef ParentName="VT_CaduceusBase">
+					<defName>VT_Caduceus_Scythe</defName>
+					<label>Caduceus (Scythe)</label>
+					<description>A golden vial of what looks like liquid metal capable of changing its shape and mass, its qualities potentially archotech in nature.\n\nThe form the fluid takes is contingent on its wielder: the firmer the bearer's will, the more often it takes its deadliest shapes and the longer it holds them. Those who are psychically deaf hear nothing but their faith, while the psychically sensitive find the vial fickle.\n\n"Revel with soundless Applause..."\n\nA great scythe of black fluid, both swift and heavy, reaping through any armor. The rarest and deadliest of the vial's shapes, given most readily to those of unshaken faith.\n\nAfter a few strikes, the fluid flows into a different shape. When its bearer stands down or lets go, it returns to the vial.</description>
+					<graphicData>
+						<texPath>VagrantTweaks/Caduceus/Icon_Scythe</texPath>
+						<drawSize>(1, 1)</drawSize>
+					</graphicData>
+					<tradeability>None</tradeability>
+					<generateCommonality>0</generateCommonality>
+					<generateAllowChance>0</generateAllowChance>
+					<relicChance>0</relicChance>
+					<tools>
+						<li>
+							<label>snath</label>
+							<capacities>
+								<li>Blunt</li>
+							</capacities>
+							<power>11.3</power>
+							<cooldownTime>2</cooldownTime>
+							<armorPenetration>0.72</armorPenetration>
+							<chanceFactor>0.1</chanceFactor>
+						</li>
+						<li>
+							<label>tip</label>
+							<capacities>
+								<li>Stab</li>
+							</capacities>
+							<power>35.4</power>
+							<cooldownTime>2</cooldownTime>
+							<armorPenetration>1.92</armorPenetration>
+						</li>
+						<li>
+							<label>blade</label>
+							<capacities>
+								<li>Cut</li>
+							</capacities>
+							<power>35.4</power>
+							<cooldownTime>1.5</cooldownTime>
+							<armorPenetration>1.74</armorPenetration>
+						</li>
+					</tools>
+					<comps>
+						<li Class="VagrantTweaks.Caduceus.CompProperties_Caduceus">
+							<formIndex>8</formIndex>
+						</li>
+					</comps>
+				</ThingDef>
+
+				<!-- Furioso replica: Caduceus' equipped ability. Usable while the meter is at 9 (CompAbilityEffect_FuriosoReplica);
+				     its effect runs over the next ticks from the bearer's VT_CaduceusState. -->
+				<AbilityDef>
+					<defName>VT_FuriosoReplica</defName>
+					<label>Furioso replica</label>
+					<description>Revel in the waltz of blades and hammers, let them know your faith...\n\nNeeds Caduceus to have taken all nine of its shapes. Each use grants a stack of Indulgence in the prescripts.</description>
+					<iconPath>VagrantTweaks/Caduceus/FuriosoIcon</iconPath>
+					<jobDef>CastAbilityOnThing</jobDef>
+					<hostile>true</hostile>
+					<casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+					<showPsycastEffects>false</showPsycastEffects>
+					<stunTargetWhileCasting>false</stunTargetWhileCasting>
+					<displayGizmoWhileUndrafted>false</displayGizmoWhileUndrafted>
+					<disableGizmoWhileUndrafted>true</disableGizmoWhileUndrafted>
+					<aiCanUse>false</aiCanUse>
+					<verbProperties>
+						<verbClass>Verb_CastAbility</verbClass>
+						<warmupTime>0</warmupTime>
+						<range>15</range>
+						<requireLineOfSight>false</requireLineOfSight>
+						<targetParams>
+							<canTargetSelf>false</canTargetSelf>
+							<canTargetLocations>false</canTargetLocations>
+							<canTargetBuildings>false</canTargetBuildings>
+							<canTargetPawns>true</canTargetPawns>
+							<canTargetHumans>true</canTargetHumans>
+							<canTargetAnimals>true</canTargetAnimals>
+							<canTargetMechs>true</canTargetMechs>
+						</targetParams>
+					</verbProperties>
+					<comps>
+						<li Class="CompProperties_AbilityEffect">
+							<compClass>VagrantTweaks.Caduceus.CompAbilityEffect_FuriosoReplica</compClass>
+						</li>
+					</comps>
+				</AbilityDef>
+
+				<!-- Caduceus changing shape: Limbus Company's indexfather_1_1-1 (user's pick, from limbus-archive.com),
+				     converted from Ogg Opus to Ogg Vorbis. Played on every swap (CaduceusSwap.SwapTo). -->
+				<SoundDef>
+					<defName>VT_CaduceusShift</defName>
+					<context>MapOnly</context>
+					<maxSimultaneous>2</maxSimultaneous>
+					<subSounds>
+						<li>
+							<grains>
+								<li Class="AudioGrain_Clip">
+									<clipPath>VagrantTweaks/Caduceus/FormSwitch</clipPath>
+								</li>
+							</grains>
+							<volumeRange>45~45</volumeRange>
+						</li>
+					</subSounds>
+				</SoundDef>
+
+				<!-- Caduceus' hit sounds while "Limbus sounds" is on (user, 2026-12-13): Limbus Company's indexfather sounds
+				     (limbus-archive.com, user's picks; plain "1_1" doesn't exist there, so the bastard sword uses 1_1-2, my
+				     call: 1_1-1 is the swap sound), converted from Ogg Opus to Ogg Vorbis. One clip at random per hit.
+				     CaduceusPatches.ApplySettings puts them in the forms' meleeHitSound. The user's list named the 4_ sounds
+				     for the dagger at first; they are the rapier's, and 5_1 and 5_3 the stiletto's (user, 2026-12-13). Volume (user,
+				     2026-12-13): 31.5 for most, a step (3.5) up for the greatsword, lance and hammer (35) and the scythe (38.5). -->
+				<SoundDef>
+					<defName>VT_CaduceusHit_BastardSword</defName>
+					<!-- indexfather_1_1-2, indexfather_1_2, indexfather_1_3 -->
+					<context>MapOnly</context>
+					<maxSimultaneous>2</maxSimultaneous>
+					<subSounds>
+						<li>
+							<grains>
+								<li Class="AudioGrain_Clip">
+									<clipPath>VagrantTweaks/Caduceus/Hit/BastardSword_1</clipPath>
+								</li>
+								<li Class="AudioGrain_Clip">
+									<clipPath>VagrantTweaks/Caduceus/Hit/BastardSword_2</clipPath>
+								</li>
+								<li Class="AudioGrain_Clip">
+									<clipPath>VagrantTweaks/Caduceus/Hit/BastardSword_3</clipPath>
+								</li>
+							</grains>
+							<volumeRange>31.5~31.5</volumeRange>
+						</li>
+					</subSounds>
+				</SoundDef>
+				<SoundDef>
+					<defName>VT_CaduceusHit_Hatchet</defName>
+					<!-- indexfather_2_1, indexfather_2_2-2, indexfather_2_3 -->
+					<context>MapOnly</context>
+					<maxSimultaneous>2</maxSimultaneous>
+					<subSounds>
+						<li>
+							<grains>
+								<li Class="AudioGrain_Clip">
+									<clipPath>VagrantTweaks/Caduceus/Hit/Hatchet_1</clipPath>
+								</li>
+								<li Class="AudioGrain_Clip">
+									<clipPath>VagrantTweaks/Caduceus/Hit/Hatchet_2</clipPath>
+								</li>
+								<li Class="AudioGrain_Clip">
+									<clipPath>VagrantTweaks/Caduceus/Hit/Hatchet_3</clipPath>
+								</li>
+							</grains>
+							<volumeRange>31.5~31.5</volumeRange>
+						</li>
+					</subSounds>
+				</SoundDef>
+				<SoundDef>
+					<defName>VT_CaduceusHit_Scythe</defName>
+					<!-- indexfather_3_1, indexfather_3_2, indexfather_3_5 -->
+					<context>MapOnly</context>
+					<maxSimultaneous>2</maxSimultaneous>
+					<subSounds>
+						<li>
+							<grains>
+								<li Class="AudioGrain_Clip">
+									<clipPath>VagrantTweaks/Caduceus/Hit/Scythe_1</clipPath>
+								</li>
+								<li Class="AudioGrain_Clip">
+									<clipPath>VagrantTweaks/Caduceus/Hit/Scythe_2</clipPath>
+								</li>
+								<li Class="AudioGrain_Clip">
+									<clipPath>VagrantTweaks/Caduceus/Hit/Scythe_3</clipPath>
+								</li>
+							</grains>
+							<volumeRange>38.5~38.5</volumeRange>
+						</li>
+					</subSounds>
+				</SoundDef>
+				<SoundDef>
+					<defName>VT_CaduceusHit_Rapier</defName>
+					<!-- indexfather_4_1, indexfather_4_1-2, indexfather_4_3 -->
+					<context>MapOnly</context>
+					<maxSimultaneous>2</maxSimultaneous>
+					<subSounds>
+						<li>
+							<grains>
+								<li Class="AudioGrain_Clip">
+									<clipPath>VagrantTweaks/Caduceus/Hit/Rapier_1</clipPath>
+								</li>
+								<li Class="AudioGrain_Clip">
+									<clipPath>VagrantTweaks/Caduceus/Hit/Rapier_2</clipPath>
+								</li>
+								<li Class="AudioGrain_Clip">
+									<clipPath>VagrantTweaks/Caduceus/Hit/Rapier_3</clipPath>
+								</li>
+							</grains>
+							<volumeRange>31.5~31.5</volumeRange>
+						</li>
+					</subSounds>
+				</SoundDef>
+				<SoundDef>
+					<defName>VT_CaduceusHit_Stiletto</defName>
+					<!-- indexfather_5_1, indexfather_5_3 -->
+					<context>MapOnly</context>
+					<maxSimultaneous>2</maxSimultaneous>
+					<subSounds>
+						<li>
+							<grains>
+								<li Class="AudioGrain_Clip">
+									<clipPath>VagrantTweaks/Caduceus/Hit/Stiletto_1</clipPath>
+								</li>
+								<li Class="AudioGrain_Clip">
+									<clipPath>VagrantTweaks/Caduceus/Hit/Stiletto_2</clipPath>
+								</li>
+							</grains>
+							<volumeRange>31.5~31.5</volumeRange>
+						</li>
+					</subSounds>
+				</SoundDef>
+				<SoundDef>
+					<defName>VT_CaduceusHit_Lance</defName>
+					<!-- indexfather_6_1, indexfather_6_3-2 -->
+					<context>MapOnly</context>
+					<maxSimultaneous>2</maxSimultaneous>
+					<subSounds>
+						<li>
+							<grains>
+								<li Class="AudioGrain_Clip">
+									<clipPath>VagrantTweaks/Caduceus/Hit/Lance_1</clipPath>
+								</li>
+								<li Class="AudioGrain_Clip">
+									<clipPath>VagrantTweaks/Caduceus/Hit/Lance_2</clipPath>
+								</li>
+							</grains>
+							<volumeRange>35~35</volumeRange>
+						</li>
+					</subSounds>
+				</SoundDef>
+				<SoundDef>
+					<defName>VT_CaduceusHit_Hammer</defName>
+					<!-- indexfather_7_1, indexfather_7_2, indexfather_7_3 -->
+					<context>MapOnly</context>
+					<maxSimultaneous>2</maxSimultaneous>
+					<subSounds>
+						<li>
+							<grains>
+								<li Class="AudioGrain_Clip">
+									<clipPath>VagrantTweaks/Caduceus/Hit/Hammer_1</clipPath>
+								</li>
+								<li Class="AudioGrain_Clip">
+									<clipPath>VagrantTweaks/Caduceus/Hit/Hammer_2</clipPath>
+								</li>
+								<li Class="AudioGrain_Clip">
+									<clipPath>VagrantTweaks/Caduceus/Hit/Hammer_3</clipPath>
+								</li>
+							</grains>
+							<volumeRange>35~35</volumeRange>
+						</li>
+					</subSounds>
+				</SoundDef>
+				<SoundDef>
+					<defName>VT_CaduceusHit_Greatsword</defName>
+					<!-- indexfather_8_1, indexfather_8_2, indexfather_8_3 -->
+					<context>MapOnly</context>
+					<maxSimultaneous>2</maxSimultaneous>
+					<subSounds>
+						<li>
+							<grains>
+								<li Class="AudioGrain_Clip">
+									<clipPath>VagrantTweaks/Caduceus/Hit/Greatsword_1</clipPath>
+								</li>
+								<li Class="AudioGrain_Clip">
+									<clipPath>VagrantTweaks/Caduceus/Hit/Greatsword_2</clipPath>
+								</li>
+								<li Class="AudioGrain_Clip">
+									<clipPath>VagrantTweaks/Caduceus/Hit/Greatsword_3</clipPath>
+								</li>
+							</grains>
+							<volumeRange>35~35</volumeRange>
+						</li>
+					</subSounds>
+				</SoundDef>
+				<SoundDef>
+					<defName>VT_CaduceusHit_Whip</defName>
+					<!-- indexfather_9_1, indexfather_9_2, indexfather_9_5 -->
+					<context>MapOnly</context>
+					<maxSimultaneous>2</maxSimultaneous>
+					<subSounds>
+						<li>
+							<grains>
+								<li Class="AudioGrain_Clip">
+									<clipPath>VagrantTweaks/Caduceus/Hit/Whip_1</clipPath>
+								</li>
+								<li Class="AudioGrain_Clip">
+									<clipPath>VagrantTweaks/Caduceus/Hit/Whip_2</clipPath>
+								</li>
+								<li Class="AudioGrain_Clip">
+									<clipPath>VagrantTweaks/Caduceus/Hit/Whip_3</clipPath>
+								</li>
+							</grains>
+							<volumeRange>31.5~31.5</volumeRange>
+						</li>
+					</subSounds>
+				</SoundDef>
+
+				<!-- The bearer's hidden Caduceus state (shapes taken, the draw pool, strikes left). Never shown. -->
+				<HediffDef>
+					<defName>VT_CaduceusState</defName>
+					<label>Caduceus</label>
+					<description>Caduceus' state.</description>
+					<hediffClass>VagrantTweaks.Caduceus.Hediff_CaduceusState</hediffClass>
+					<isBad>false</isBad>
+					<everCurableByItem>false</everCurableByItem>
+					<keepOnBodyPartRestoration>true</keepOnBodyPartRestoration>
+				</HediffDef>
+
+				<!-- Indulgence in the prescripts: one stack per Furioso replica use, up to 3 (severity = stacks); lasts a day from
+				     the latest stack. The Combat Extended patch adds crit, parry and counter-parry per stack. -->
+				<HediffDef>
+					<defName>VT_IndulgenceInThePrescripts</defName>
+					<label>Indulgence in the prescripts</label>
+					<description>This person has obeyed Caduceus. Their faith quickens their step and steadies the vial in their hands.</description>
+					<hediffClass>HediffWithComps</hediffClass>
+					<isBad>false</isBad>
+					<defaultLabelColor>(0.85, 0.75, 0.45)</defaultLabelColor>
+					<initialSeverity>1</initialSeverity>
+					<minSeverity>0</minSeverity>
+					<maxSeverity>3</maxSeverity>
+					<comps>
+						<li Class="HediffCompProperties_Disappears">
+							<disappearsAfterTicks>60000~60000</disappearsAfterTicks>
+							<showRemainingTime>true</showRemainingTime>
+						</li>
+					</comps>
+					<stages>
+						<li>
+							<minSeverity>0</minSeverity>
+							<label>x1</label>
+							<statOffsets>
+								<MeleeCooldownFactor>-0.1</MeleeCooldownFactor>
+								<MeleeDodgeChance>0.05</MeleeDodgeChance>
+							</statOffsets>
+							<statFactors>
+								<MoveSpeed>1.1</MoveSpeed>
+							</statFactors>
+						</li>
+						<li>
+							<minSeverity>1.5</minSeverity>
+							<label>x2</label>
+							<statOffsets>
+								<MeleeCooldownFactor>-0.2</MeleeCooldownFactor>
+								<MeleeDodgeChance>0.10</MeleeDodgeChance>
+							</statOffsets>
+							<statFactors>
+								<MoveSpeed>1.2</MoveSpeed>
+							</statFactors>
+						</li>
+						<li>
+							<minSeverity>2.5</minSeverity>
+							<label>x3</label>
+							<statOffsets>
+								<MeleeCooldownFactor>-0.3</MeleeCooldownFactor>
+								<MeleeDodgeChance>0.15</MeleeDodgeChance>
+							</statOffsets>
+							<statFactors>
+								<MoveSpeed>1.3</MoveSpeed>
+							</statFactors>
+						</li>
+					</stages>
+				</HediffDef>
+
+				<ThoughtDef>
+					<defName>VT_IndulgingInThePrescripts</defName>
+					<workerClass>ThoughtWorker_Hediff</workerClass>
+					<hediff>VT_IndulgenceInThePrescripts</hediff>
+					<validWhileDespawned>true</validWhileDespawned>
+					<stages>
+						<li>
+							<label>Indulging in the prescripts</label>
+							<description>Through the vial I may indulge in all the suffering and pleasures of the world...</description>
+							<baseMoodEffect>3</baseMoodEffect>
+						</li>
+						<li>
+							<label>Indulging in the prescripts</label>
+							<description>Through the vial I may indulge in all the suffering and pleasures of the world...</description>
+							<baseMoodEffect>6</baseMoodEffect>
+						</li>
+						<li>
+							<label>Indulging in the prescripts</label>
+							<description>Through the vial I may indulge in all the suffering and pleasures of the world...</description>
+							<baseMoodEffect>9</baseMoodEffect>
+						</li>
+					</stages>
+				</ThoughtDef>
+			</value>
+		</match>
+	</Operation>
+</Patch>

@@ -132,13 +132,31 @@ namespace VagrantTweaks
             "laevateinn.unsealWarmup", "Unseal ability warmup (s)", 0f, 0f, 10f,
             "Applies to all three unseal abilities. Original mod: 0.3.");
 
-        // Read live by LaevateinnHeatPatches (every 250 ticks).
+        // Retired keys (the user, 2026-12-14: always on, no setting): "laevateinn.noFireRain" and
+        // "laevateinn.finalStaysUnsealed". Never reuse them.
+
+        // Read live by LimbusPatches when an unseal ability finishes.
+        public static readonly BoolTweak LaevateinnUnsealSounds = new BoolTweak(
+            "laevateinn.unsealSounds", "Unseal sounds", true,
+            "Removing a seal plays a sound from Limbus Company (Middlefather's battle sounds), on top of the original " +
+            "warmup sound: rl1 for the first seal, 0_4-1 for the second, middlefather_4_1 for the final unseal.\n\n" +
+            "Not in the original mod. Applies immediately.");
+
+        // Live (LimbusPatches.ApplySettings swaps each stage's meleeHitSound; user, 2026-12-14).
+        public static readonly BoolTweak LaevateinnHitSounds = new BoolTweak(
+            "laevateinn.hitSounds", "Hit sounds", true,
+            "Each Lævateinn stage's hits play Limbus Company sounds (Middlefather's battle sounds), one of three picked " +
+            "at random: sealed middlefather_0_1, 0_3 and 1_1; first seal removed 0_7-1, 0_7-2 and 1_2-1; second seal " +
+            "removed 0_9-1, 0_9-2 and 0_8; fully unsealed f_1, f_1-2 and f_1-1.\n\n" +
+            "Original mod: the monosword's hit sound. Applies immediately.");
+
+        // Read live by LaevateinnHeatPatches (every 125 ticks).
         public static readonly BoolTweak LaevateinnSpecialHeat = new BoolTweak(
             "laevateinn.specialHeatEffects", "Special heat effects", true,
             "The fully unsealed Lævateinn, lying on the map, in a pawn's hands or in a pawn's inventory:\n" +
             "- heats the room it is in by 600 heat per second (an industrial heater gives 63), with no temperature " +
             "limit, so a closed room keeps getting hotter;\n" +
-            "- every ~4 seconds sets one random flammable cell or pawn within 7 tiles on fire. The wielder, the cell " +
+            "- every ~2 seconds sets one random flammable cell or pawn within 7 tiles on fire, at the largest fire size. The wielder, the cell " +
             "they stand in and what they wear or carry are spared.\n" +
             "- in a pawn's inventory it does the same, and also sets the pawn carrying it on fire.\n\n" +
             "Not in the original mod. Applies immediately. The \"Re-seal Lævateinn\" button on its wielder is always there.");
@@ -168,6 +186,25 @@ namespace VagrantTweaks
         public static readonly FloatTweak DihuiUnsheatheWarmup = new FloatTweak(
             "dihui.unsheatheWarmup", "Unsheathe ability warmup (s)", 0.3f, 0f, 10f,
             "Original mod: 0.3.");
+
+        // Read live by DihuiBladetrailPatches.
+        public static readonly BoolTweak DihuiBladetrailsFollowPawns = new BoolTweak(
+            "dihui.bladetrailsFollowPawns", "Bladetrails follow pawns", true,
+            "A hit on a pawn leaves no bladetrail on the ground: the pawn carries it instead (a \"bladetrail\" health " +
+            "entry, drawn on them), harmless until the wielder sheathes Dihui, when every trail on a pawn pops for the " +
+            "sheathe's bladetrail damage, wherever they went. A trail also pops when its time runs out (5 hours, as on the " +
+            "ground) and when the pawn dies (then it hits what lies in the corpse's cell). " +
+            "A hit on a building always leaves the big bladetrail.\n\n" +
+            "Original mod: every hit leaves a small, medium or big trail on the target's cell, which only hurts what " +
+            "stands in it when the blade is sheathed. Applies to new hits.");
+
+        // Read live by DihuiBladetrailPatches.Spread. (Key kept from the first version, which also hit them.)
+        public static readonly BoolTweak DihuiHitsAdjacent = new BoolTweak(
+            "dihui.hitsAdjacentEnemies", "Unsheathed: bladetrails on adjacent enemies", true,
+            "When the unsheathed Dihui Star's Blade leaves a bladetrail on what it hit, up to 3 enemy pawns standing next " +
+            "to the wielder (picked at random, not downed ones) get a bladetrail too. They take no damage until Dihui is sheathed and " +
+            "the trails pop; the attack itself still hits only its target.\n\n" +
+            "Not in the original mod. Applies immediately.");
 
         public static readonly List<AttackGroup> DihuiAttacks = new List<AttackGroup>
         {
@@ -544,6 +581,36 @@ namespace VagrantTweaks
             "gravtech and cryptosleep research. Same cost and use as the original.\n\n" +
             "Takes effect after restarting RimWorld. Turning it off removes the building from the game: built ones in a " +
             "save are lost when it loads, along with anyone sleeping in them.");
+
+        public const string CaduceusDef = "VT_Caduceus";
+
+        // Read at load by Patches/Caduceus.xml (PatchOperationTweakEnabled), so a change needs a restart.
+        public static readonly BoolTweak CaduceusEnabled = new BoolTweak(
+            "additions.caduceus.enabled", "Caduceus", true,
+            "Adds Caduceus, Rien's vial from Limbus Company: a relic-class melee weapon found like Limbus Relic " +
+            "Weapons' relics (exotic traders, quest rewards, ideoligion relics). In a fight the vial shifts into nine " +
+            "weapon forms, a different one every few strikes; psychically deaf bearers get the deadliest forms more " +
+            "often. Once it has taken all nine shapes, its bearer can use Furioso replica, a flurry of dashes and " +
+            "strikes that grants Indulgence in the prescripts.\n\n" +
+            "Takes effect after restarting RimWorld. Turning it off removes Caduceus from the game: any in a save are " +
+            "lost when it loads.");
+
+        // Live (CaduceusPatches.ApplySettings swaps the forms' meleeHitSound; user, 2026-12-13).
+        public static readonly BoolTweak CaduceusLimbusSounds = new BoolTweak(
+            "additions.caduceus.limbusSounds", "Limbus sounds", true,
+            "Caduceus' forms hit with Limbus Company's sounds, a few per form picked at random. Off, every form " +
+            "hits with the monosword's sound.");
+
+        // Live (CaduceusSwap.SwapTo; CaduceusPatches.ApplySettings for the equip sound).
+        public static readonly BoolTweak CaduceusSwapSound = new BoolTweak(
+            "additions.caduceus.swapSound", "Swap sound", true,
+            "Plays Limbus Company's shape-changing sound whenever Caduceus changes form (and back to the vial, and at " +
+            "every set of Furioso replica), and silences the monosword's equip sound Caduceus otherwise makes when " +
+            "picked up. Off, swaps make no sound, whatever the Limbus sounds setting, and equipping it plays the " +
+            "monosword's equip sound.");
+
+        // Retired keys (user, 2026-12-13: the Furioso replica delays are fixed now, CaduceusMath), never reuse:
+        // "additions.caduceus.furiosoDelay", "additions.caduceus.furiosoStrikeDelay".
 
         // Read when an orbital trade ship arrives (OrbitalTraderPatches), so it applies to the next ship.
         public static readonly BoolTweak OrbitalTraderScaling = new BoolTweak(

@@ -124,9 +124,6 @@ namespace VagrantTweaks
 
         // Dihui bladetrails
         private static bool bladetrailCode;
-        private static FieldInfo spawnedByPawnField;   // static Dictionary<Pawn, List<ThingClass_Bladetrail>>
-        private static PropertyInfo trailPawnProp;
-        private static Type trailListType;
 
         // Laevateinn charge
         private static Type laevateinnCompType;
@@ -156,15 +153,8 @@ namespace VagrantTweaks
                 return false;
             }
 
-            Type trail = AccessTools.TypeByName("LimbusWeapons.ThingClass_Bladetrail");
-            Type component = AccessTools.TypeByName("LimbusWeapons.GameComponentLimbusWeapons");
-            spawnedByPawnField = component == null ? null : AccessTools.Field(component, "SpawnedBladetrailsByPawn");
-            trailPawnProp = trail == null ? null : AccessTools.Property(trail, "Pawn");
-            bladetrailCode = spawnedByPawnField != null && spawnedByPawnField.IsStatic
-                && typeof(IDictionary).IsAssignableFrom(spawnedByPawnField.FieldType) && trailPawnProp?.CanWrite == true;
-            if (bladetrailCode)
-                trailListType = typeof(System.Collections.Generic.List<>).MakeGenericType(trail);
-            else
+            bladetrailCode = LimbusBladetrails.Available;
+            if (!bladetrailCode)
                 CombatExtendedPatches.Warn("Limbus bladetrail code not found; Dihui hits under CE leave no bladetrails.");
 
             laevateinnCompType = AccessTools.TypeByName("LimbusWeapons.ThingComp_Laevateinn");
@@ -275,20 +265,12 @@ namespace VagrantTweaks
             {
                 Pawn caster = verb.CasterPawn;
                 if (hit == null || caster == null || hit.MapHeld == null) return;
+                // "Unsheathed: bladetrails on adjacent enemies", then "Bladetrails follow pawns".
+                DihuiBladetrailPatches.Spread(caster, hit, p => SpawnBladetrail(verb, p));
+                if (DihuiBladetrailPatches.TryPlace(caster, hit)) return;
 
                 ThingDef size = Rand.Chance(0.3f) ? big : Rand.Chance(0.3f) ? medium : small;
-                Thing trail = ThingMaker.MakeThing(size);
-                trailPawnProp.SetValue(trail, caster);
-                trail.Rotation = Rot4.Random;
-
-                var byPawn = (IDictionary)spawnedByPawnField.GetValue(null);
-                if (!(byPawn[caster] is IList list))
-                {
-                    list = (IList)Activator.CreateInstance(trailListType);
-                    byPawn[caster] = list;
-                }
-                list.Add(trail);
-                GenSpawn.Spawn(trail, hit.Position, hit.MapHeld);
+                LimbusBladetrails.Spawn(size, caster, hit);
             }
             catch (Exception e)
             {
@@ -301,16 +283,8 @@ namespace VagrantTweaks
         {
             try
             {
-                ThingWithComps primary = caster?.equipment?.Primary;
-                if (primary == null) return;
-                foreach (ThingComp comp in primary.AllComps)
-                {
-                    if (laevateinnCompType.IsInstanceOfType(comp))
-                    {
-                        attackedMethod.Invoke(comp, null);
-                        return;
-                    }
-                }
+                ThingComp comp = SoftDependencyUtil.CompOf(caster?.equipment?.Primary, laevateinnCompType);
+                if (comp != null) attackedMethod.Invoke(comp, null);
             }
             catch (Exception e)
             {

@@ -96,6 +96,8 @@ namespace VagrantTweaks
                 map?.mapDrawer?.WholeMapChanged(MapMeshFlagDefOf.Roofs);
         }
 
+        [ThreadStatic] private static Color32[] quadColors;
+
         // __0 = MapDrawLayer mapDrawLayer, __1 = IntVec3 cell
         public static bool Print_Prefix(object __instance, MapDrawLayer __0, IntVec3 __1)
         {
@@ -117,8 +119,11 @@ namespace VagrantTweaks
                 Vector3 center = cell.ToVector3ShiftedWithAltitude(layerRef(__instance)) + offsetRef(__instance);
                 Graphic.TryGetTextureAtlasReplacementInfo(mat, (TextureAtlasGroup)0, false, true,
                     out Material outMat, out Vector2[] uvs, out Color32 vertexColor);
+                // PrintPlane copies the colours into the mesh, so one array per thread serves every cell.
+                Color32[] colors = quadColors ??= new Color32[4];
+                colors[0] = colors[1] = colors[2] = colors[3] = vertexColor;
                 Printer_Plane.PrintPlane(__0, center, drawSizeRef(__instance), outMat, 0f, false, uvs,
-                    new[] { vertexColor, vertexColor, vertexColor, vertexColor }, 0.01f, 0f);
+                    colors, 0.01f, 0f);
                 return false;
             }
             catch (Exception e)
